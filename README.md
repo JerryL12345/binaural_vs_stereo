@@ -245,25 +245,21 @@ system.save_results()
 
 ### 📊 1. Davidson-Bradley-Terry 扩展模型
 
-**问题表述**：给定 N 个样本的两两比较结果矩阵 W, L, T（分别表示胜、负、平的次数），求感知分值向量 β 和平局阈值参数 α。
+**问题表述**：给定 $N$ 个样本的两两比较结果矩阵 $W, L, T \in \mathbb{R}^{N \times N}$（分别表示胜、负、平的次数），求感知分值向量 $\boldsymbol{\beta} = [\beta_1, \ldots, \beta_N]^T$ 和平局阈值参数 $\alpha \in \mathbb{R}^+$。
 
 **概率模型**（三元结果）：
 
-```
-P(i ≻ j | β, α) = exp(β_i) / [exp(β_i) + exp(β_j) + α√(exp(β_i)·exp(β_j))]
+$$P(i \succ j \mid \boldsymbol{\beta}, \alpha) = \frac{\exp(\beta_i)}{\exp(\beta_i) + \exp(\beta_j) + \alpha\sqrt{\exp(\beta_i)\exp(\beta_j)}}$$
 
-P(tie | β, α) = α√(exp(β_i)·exp(β_j)) / [exp(β_i) + exp(β_j) + α√(exp(β_i)·exp(β_j))]
-```
+$$P(\text{tie} \mid \boldsymbol{\beta}, \alpha) = \frac{\alpha\sqrt{\exp(\beta_i)\exp(\beta_j)}}{\exp(\beta_i) + \exp(\beta_j) + \alpha\sqrt{\exp(\beta_i)\exp(\beta_j)}}$$
 
 **最大似然估计**：
 
-```
-L(β, α) = Σᵢ Σⱼ [wᵢⱼ·log P(i≻j) + tᵢⱼ·log P(tie) + lᵢⱼ·log P(j≻i)]
-```
+$$\mathcal{L}(\boldsymbol{\beta}, \alpha) = \sum_{i=1}^{N}\sum_{j=1}^{N} \left[w_{ij}\log P(i\succ j) + t_{ij}\log P(\text{tie}) + l_{ij}\log P(j\succ i)\right]$$
 
-**优化策略**：Adam 算法，学习率 η = 0.01，迭代次数 T_max = 1000，PyTorch 自动微分。
+**优化策略**：Adam 算法，学习率 $\eta = 0.01$，迭代次数 $T_{\max} = 1000$，PyTorch 自动微分。
 
-**标准化**：β_i ← 100 · (β_i - min(β)) / (max(β) - min(β))，映射至 [0, 100] 分数区间。
+**标准化**：$$\beta_i \leftarrow 100 \cdot \frac{\beta_i - \min(\boldsymbol{\beta})}{\max(\boldsymbol{\beta}) - \min(\boldsymbol{\beta})}$$ 映射至 $[0, 100]$ 分数区间。
 
 ---
 
@@ -273,47 +269,41 @@ L(β, α) = Σᵢ Σⱼ [wᵢⱼ·log P(i≻j) + tᵢⱼ·log P(tie) + lᵢⱼ·
 
 时间域互相关系数测量左右声道的相关性：
 
-```
-IACC_t = max(|τ| ≤ τ_max) Σ[L(t,τ')·R(t,τ'+τ)] / √[Σ L(t,τ')² · Σ R(t,τ')²]
-```
+$$\text{IACC}_t = \max_{|\tau| \leq \tau_{\max}} \frac{\sum_{\tau'} L(t, \tau') \cdot R(t, \tau'+\tau)}{\sqrt{\sum L(t, \tau')^2} \sqrt{\sum R(t, \tau')^2}}$$
 
-其中 τ_max = 1 ms 对应最大可听时间差，L/R 为左右声道。
+其中 $\tau_{\max} = 1\text{ ms}$ 对应最大可听时间差，$L/R$ 为左右声道。
 
 **解释**：
-- IACC ≈ 1：声道完全相关 → 立体声特征明显
-- IACC ≈ 0：声道独立 → 空间感强（双耳渲染特征）
+- IACC $\approx 1$：声道完全相关 → 立体声特征明显
+- IACC $\approx 0$：声道独立 → 空间感强（双耳渲染特征）
 
 #### 2.2 Inter-Aural Level Difference (ILD)
 
 频域电平差量化左右声道的能量不对称：
 
-```
-ILD_f = 20·log₁₀(|L_f| / |R_f|)  (dB)，f ∈ [0, 22050] Hz
-```
+$$\text{ILD}_f = 20 \log_{10} \frac{|L_f|}{|R_f|} \quad (\text{dB}), \quad f \in [0, 44100/2] \text{ Hz}$$
 
-其中 |L_f|, |R_f| 为频域幅度。
+其中 $|L_f|, |R_f|$ 为频域幅度。
 
 **聚合**（1s 窗口无重叠）：
-- `iacc_mean`：IACC 时间序列均值
-- `iacc_std`：IACC 时间变异性（移动连续性指标）
-- `ild_mean`：ILD 频率中位数（定位线索强度）
-- `ild_std`：ILD 频率分布展度
+- $\text{iacc\_mean}$：IACC 时间序列均值
+- $\text{iacc\_std}$：IACC 时间变异性（移动连续性指标）
+- $\text{ild\_mean}$：ILD 频率中位数（定位线索强度）
+- $\text{ild\_std}$：ILD 频率分布展度
 
 ---
 
 ### 📈 3. 频谱特征表示
 
-Mel-scale 能量谱 S_mel(f_mel) 计算统计量：
+Mel-scale 能量谱 $S_{\text{mel}}(f_{\text{mel}})$ 计算统计量：
 
-```
-Centroid = Σ[f_mel · S_mel(f_mel)] / Σ S_mel(f_mel)
+$$\text{Centroid} = \frac{\sum f_{\text{mel}} \cdot S_{\text{mel}}(f_{\text{mel}})}{\sum S_{\text{mel}}(f_{\text{mel}})}$$
 
-Flatness = exp(1/K · Σ log S_mel) / (1/K · Σ S_mel)
-```
+$$\text{Flatness} = \exp\left(\frac{1}{K}\sum \log S_{\text{mel}}\right) \bigg/ \left(\frac{1}{K}\sum S_{\text{mel}}\right)$$
 
 **聚合**（1s 窗口）：
-- `spec_centroid_mean/std`：音色亮度的时间均值与变异
-- `spec_flatness_mean/std`：频率展度的时间特性
+- $\text{spec\_centroid\_mean/std}$：音色亮度的时间均值与变异
+- $\text{spec\_flatness\_mean/std}$：频率展度的时间特性
 
 ---
 
@@ -321,20 +311,16 @@ Flatness = exp(1/K · Σ log S_mel) / (1/K · Σ S_mel)
 
 **架构**：Single-hidden-layer MLP，参数化设计
 
-```
-h = ReLU(W₁·x + b₁)，其中 W₁ ∈ ℝ^(16×8)
+$$\mathbf{h} = \text{ReLU}(\mathbf{W}_1 \mathbf{x} + \mathbf{b}_1), \quad \mathbf{W}_1 \in \mathbb{R}^{16 \times 8}$$
 
-ŷ = Dropout(h, p=0.1)·W₂ + b₂，其中 W₂ ∈ ℝ^(12×16)
-```
+$$\hat{\mathbf{y}} = \text{Dropout}(\mathbf{h}, p=0.1) \mathbf{W}_2 + \mathbf{b}_2, \quad \mathbf{W}_2 \in \mathbb{R}^{12 \times 16}$$
 
-**输入**：x ∈ ℝ⁸（8维特征）  
-**输出**：ŷ ∈ ℝ¹²（12维感知维度预测）
+**输入**：$\mathbf{x} \in \mathbb{R}^8$（8维特征）  
+**输出**：$\hat{\mathbf{y}} \in \mathbb{R}^{12}$（12维感知维度预测）
 
 **损失函数**（均方误差）：
 
-```
-L(ŷ, y) = (1/N) · Σᵢ ||ŷᵢ - yᵢ||₂²
-```
+$$\mathcal{L}(\hat{\mathbf{y}}, \mathbf{y}) = \text{MSE}(\hat{\mathbf{y}}, \mathbf{y}) = \frac{1}{N}\sum_{i=1}^{N} \|\hat{\mathbf{y}}_i - \mathbf{y}_i\|_2^2$$
 
 ---
 
@@ -342,15 +328,13 @@ L(ŷ, y) = (1/N) · Σᵢ ||ŷᵢ - yᵢ||₂²
 
 **Leave-One-Out CV (LOOCV)**：确保无数据泄露
 
-```
-r_Pearson = Σᵢ(ŷ₋ᵢ - ȳ₋ᵢ)·(yᵢ - ȳ₋ᵢ) / √[Σ(ŷ₋ᵢ - ȳ₋ᵢ)² · Σ(yᵢ - ȳ₋ᵢ)²]
-```
+$$r_{\text{Pearson}} = \frac{\sum_{i=1}^{N}(\hat{y}_{-i} - \bar{\hat{y}}_{\setminus i})(y_i - \bar{y}_{\setminus i})}{\sqrt{\sum(\hat{y}_{-i} - \bar{\hat{y}}_{\setminus i})^2 \sum(y_i - \bar{y}_{\setminus i})^2}}$$
 
-其中 ŷ₋ᵢ 是用除第 i 样本外的 N-1 个样本训练模型后的预测。
+其中 $\hat{y}_{-i}$ 是用除第 $i$ 样本外的 $N-1$ 个样本训练模型后的预测。
 
 **评估指标**：
-- **Pearson r**：线性相关性（范围 [-1, 1]）
-- **RMSE**：√[1/N · Σ(ŷᵢ - yᵢ)²]，单位为百分制分数
+- **Pearson $r$**：线性相关性（范围 $[-1, 1]$）
+- **RMSE**：$\sqrt{\frac{1}{N}\sum_{i=1}^{N}(\hat{y}_i - y_i)^2}$，单位为百分制分数
 
 ## 📋 输出说明
 
