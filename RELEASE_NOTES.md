@@ -88,7 +88,7 @@ audio_samples/
 └── ...
 ```
 
-**3. 运行完整管道**
+**3. 运行完整程序**
 
 ```python
 import json
