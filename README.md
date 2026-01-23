@@ -209,22 +209,31 @@ system = SpatialAudioPerceptualSystem(
 ---
 
 ## 📊 输出结果说明
-    rmse_values=mlp_results['joint']['rmse']
-)
 
-print(f"✅ 处理完成！结果保存在 {system.output_dir}")
-```
+系统运行完成后，在 `results/` 目录生成以下文件：
 
-### 4️⃣ 结果产物（默认保存在 ./results）
-- `bt_scores_<dimension>.csv`：每维度的 β 分值
-- `feature_matrix.npy` / `feature_names.csv`：客观特征矩阵与列名
-- `mlp_predictions.npy` / `mlp_results_summary.csv` / `mlp_summary.json`
-- 图表：`results/figures/` 下的 BT 对比、预测散点（4×3 含 12 维）、性能柱状图
+### BT 分值文件
+- `bt_scores_Brightness.csv` - 亮度维度的 BT 分值
+- `bt_scores_Clarity.csv` - 清晰度维度的 BT 分值
+- ...（每个维度一个 CSV 文件）
 
-### 5️⃣ 常见对齐检查
-- **样本数对齐**：`len(audio_files) == win_matrix.shape[0]`
-- **维度顺序**：确保 `bt_results` 的键顺序与模型输出维度一致；如需固定顺序，可按照 `PerceptualMLP.PERCEPTUAL_DIM_NAMES` 重排。
-- **单声道音频**：自动复制为双声道，但建议提供真实立体声/双耳渲染文件。
+### 特征和预测文件
+- `feature_matrix.npy` - 提取的客观特征矩阵 (n_samples × 8)
+- `feature_names.csv` - 特征名称列表
+- `mlp_predictions.npy` - MLP 预测值 (n_samples × 12)
+- `mlp_results_summary.csv` - 每个维度的性能指标（相关系数、RMSE）
+- `mlp_summary.json` - 汇总统计信息
+
+### 可视化图表
+- `figures/bt_scores_comparison.pdf` - BT 分值对比图
+- `figures/feature_correlation_heatmap.pdf` - 特征相关性热力图
+- `figures/feature_distributions.pdf` - 特征分布图
+- `figures/prediction_grid.pdf` - 预测值散点图（4×3 网格）
+- `figures/prediction_accuracy.pdf` - 预测精度分析
+- `figures/dimension_performance.pdf` - 各维度性能柱状图
+- `figures/summary_results.pdf` - 综合结果总结
+
+---
 
 ## 🎵 12 个主观感知维度
 
