@@ -396,12 +396,20 @@ $$\mathcal{L}(\hat{\mathbf{y}}, \mathbf{y}) = \text{MSE}(\hat{\mathbf{y}}, \math
 
 $$r_{\text{Pearson}} = \frac{\sum_{i=1}^{N}(\hat{y}_{-i} - \bar{\hat{y}}_{\setminus i})(y_i - \bar{y}_{\setminus i})}{\sqrt{\sum(\hat{y}_{-i} - \bar{\hat{y}}_{\setminus i})^2 \sum(y_i - \bar{y}_{\setminus i})^2}}$$
 
-$\hat{y}_{-i}$ 是用除第 $i$ 样本外的 $N-1$ 个样本训练模型后的预测。
-$\bar{y}_{\setminus i}$ 是指除了第 $i$ 个样本之外，其余所有样本真实得分的平均值。
+$\hat{y}_{-i}$ 
+是用除第 $i$ 样本外的 
+$N-1$
+ 个样本训练模型后的预测。
+$\bar{y}_{\setminus i}$
+ 是指除了第 
+ $i$
+  个样本之外，其余所有样本真实得分的平均值。
 
 **评估指标**：
-- **Pearson $r$**：线性相关性（范围 $[-1, 1]$）
-- **RMSE**：$\sqrt{\frac{1}{N}\sum_{i=1}^{N}(\hat{y}_i - y_i)^2}$，单位为百分制分数
+- **Pearson $r$：** 线性相关性（范围 $[-1, 1]$）
+- **RMSE：** 
+$\sqrt{\frac{1}{N}\sum_{i=1}^{N}(\hat{y}_i - y_i)^2}$
+，单位为百分制分数
 
 ## 📋 输出说明
 
