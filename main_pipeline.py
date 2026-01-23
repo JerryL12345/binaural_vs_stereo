@@ -1,0 +1,396 @@
+"""
+空间音频感知建模系统 - 主管道
+集成 Davidson-BT 模型、特征提取和 MLP 回归。
+
+工作流程:
+1. 加载配对比较结果（胜/负/平局矩阵）
+2. 计算主观维度的 BT 分值
+3. 提取客观音频特征（IACC、ILD、频谱）
+4. 使用 LOOCV 训练 MLP 模型
+5. 分析预测相关性和 RMSE
+"""
+
+import numpy as np
+import pandas as pd
+import logging
+import os
+from pathlib import Path
+from typing import Dict, Tuple
+import json
+
+# Import custom modules
+from davidson_bt_model import DavidsonBTExtended
+from audio_features import AudioFeatureExtractor
+from perceptual_mlp import PerceptualMLPTrainer, PerceptualMLP
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
+
+class SpatialAudioPerceptualSystem:
+    """
+    Complete system for spatial audio perceptual modeling.
+    """
+    
+    def __init__(
+        self,
+        audio_dir: str,
+        output_dir: str = './results',
+        sr: int = 44100,
+        device: str = 'cpu'
+    ):
+        """
+        初始化系统。
+        
+        参数:
+        -----------
+        audio_dir : str
+            包含音频文件的目录
+        output_dir : str
+            输出结果的目录
+        sr : int
+            采样率
+        device : str
+            'cpu' 或 'cuda'
+        """
+        self.audio_dir = Path(audio_dir)
+        self.output_dir = Path(output_dir)
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+        
+        self.sr = sr
+        self.device = device
+        
+        # 初始化特征提取器
+        self.feature_extractor = AudioFeatureExtractor(sr=sr, device=device)
+        
+        # 结果存储
+        self.bt_scores = {}
+        self.features = {}
+        self.mlp_results = {}
+        
+        logger.info(f"初始化 SpatialAudioPerceptualSystem")
+        logger.info(f"  音频目录: {self.audio_dir}")
+        logger.info(f"  输出目录: {self.output_dir}")
+        logger.info(f"  设备: {device}")
+    
+    def fit_bt_models(
+        self,
+        comparison_data: Dict[str, np.ndarray]
+    ) -> Dict:
+        """
+        为每个主观维度拟合 Davidson-BT 模型。
+        
+        参数:
+        -----------
+        comparison_data : dict
+            键: 维度名称
+            值: 包含 'win_matrix'、'lose_matrix'、'tie_matrix' 的字典
+            
+        返回:
+        --------
+        bt_results : dict
+            拟合的 BT 分值和 alpha 参数
+        """
+        logger.info("\n" + "="*70)
+        logger.info("任务 1: DAVIDSON-BT 模型拟合")
+        logger.info("="*70)
+        
+        bt_results = {}
+        
+        for dim_name, matrices in comparison_data.items():
+            logger.info(f"\n为维度拟合 BT 模型: {dim_name}")
+            
+            n_items = matrices['win_matrix'].shape[0]
+            
+            # 创建和拟合模型
+            model = DavidsonBTExtended(
+                n_items=n_items,
+                learning_rate=0.01,
+                max_iterations=1000,
+                device=self.device,
+                verbose=True
+            )
+            
+            beta_scores, alpha = model.fit(
+                matrices['win_matrix'],
+                matrices['lose_matrix'],
+                matrices['tie_matrix']
+            )
+            
+            bt_results[dim_name] = {
+                'beta_scores': beta_scores,
+                'alpha': alpha,
+                'n_items': n_items,
+                'model': model
+            }
+            
+            # 日志总结
+            logger.info(f"  α (平局参数): {alpha:.4f}")
+            logger.info(f"  β 范围: [{beta_scores.min():.2f}, {beta_scores.max():.2f}]")
+        
+        self.bt_scores = bt_results
+        return bt_results
+    
+    def extract_audio_features(
+        self,
+        audio_files: list,
+        is_binaural: bool = True
+    ) -> np.ndarray:
+        """
+        从音频文件中提取客观特征。
+        
+        参数:
+        -----------
+        audio_files : list
+            音频文件路径列表
+        is_binaural : bool
+            音频是否为双声道
+            
+        返回:
+        --------
+        feature_matrix : np.ndarray (n_samples, n_features)
+            提取的特征
+        """
+        logger.info("\n" + "="*70)
+        logger.info("任务 2: 音频特征提取")
+        logger.info("="*70)
+        
+        feature_matrix = self.feature_extractor.extract_batch(
+            audio_files,
+            is_binaural=is_binaural
+        )
+        
+        self.features = {
+            'matrix': feature_matrix,
+            'feature_names': self.feature_extractor.feature_names,
+            'audio_files': audio_files
+        }
+        
+        logger.info(f"\n特征提取完成")
+        logger.info(f"  特征矩阵形状: {feature_matrix.shape}")
+        logger.info(f"  特征名称: {self.feature_extractor.feature_names}")
+        
+        return feature_matrix
+    
+    def train_perceptual_mlp(
+        self,
+        X: np.ndarray,
+        Y: np.ndarray,
+        hidden_dim: int = 16,
+        learning_rate: float = 0.001,
+        max_epochs: int = 500,
+        train_single_dims: bool = False
+    ) -> Dict:
+        """
+        使用 LOOCV 训练 MLP 模型。
+        
+        参数:
+        -----------
+        X : np.ndarray
+            客观特征
+        Y : np.ndarray
+            主观 BT 分值
+        hidden_dim : int
+            隐藏层维度
+        learning_rate : float
+            学习率
+        max_epochs : int
+            最大训练周期数
+        train_single_dims : bool
+            是否训练单个维度模型
+            
+        返回:
+        --------
+        results : dict
+            LOOCV 结果
+        """
+        logger.info("\n" + "="*70)
+        logger.info("任务 3: MLP 回归 WITH LOOCV")
+        logger.info("="*70)
+        
+        # 创建训练器
+        trainer = PerceptualMLPTrainer(
+            input_dim=X.shape[1],
+            hidden_dim=hidden_dim,
+            learning_rate=learning_rate,
+            batch_size=4,
+            max_epochs=max_epochs,
+            device=self.device,
+            verbose=True
+        )
+        
+        # 训练联合模型
+        logger.info("\n为所有 12 个维度训练联合模型...")
+        joint_results = trainer.train_loocv(X, Y)
+        
+        self.mlp_results['joint'] = joint_results
+        
+        # 可选：训练单个维度模型
+        if train_single_dims:
+            logger.info("\n训练单个维度模型...")
+            individual_results = {}
+            
+            for dim_idx, dim_name in enumerate(PerceptualMLP.PERCEPTUAL_DIM_NAMES):
+                logger.info(f"  为以下维度训练模型: {dim_name}")
+                individual_results[dim_name] = trainer.train_single_dimension(
+                    X, Y, dimension_idx=dim_idx, dimension_name=dim_name
+                )
+            
+            self.mlp_results['individual'] = individual_results
+        
+        return self.mlp_results
+    
+    def save_results(self) -> None:
+        """将所有结果保存到磁盘。"""
+        logger.info("\n" + "="*70)
+        logger.info("保存结果")
+        logger.info("="*70)
+        
+        # 保存 BT 分值
+        if self.bt_scores:
+            for dim_name, results in self.bt_scores.items():
+                scores_df = pd.DataFrame({
+                    'item_index': np.arange(len(results['beta_scores'])),
+                    'bt_score': results['beta_scores']
+                })
+                scores_df.to_csv(
+                    self.output_dir / f"bt_scores_{dim_name}.csv",
+                    index=False
+                )
+                logger.info(f"已保存 {dim_name} 的 BT 分值")
+        
+        # 保存特征矩阵
+        if self.features:
+            np.save(
+                self.output_dir / 'feature_matrix.npy',
+                self.features['matrix']
+            )
+            feature_names_df = pd.DataFrame({
+                'feature_index': np.arange(len(self.features['feature_names'])),
+                'feature_name': self.features['feature_names']
+            })
+            feature_names_df.to_csv(
+                self.output_dir / 'feature_names.csv',
+                index=False
+            )
+            logger.info("已保存特征矩阵和名称")
+        
+        # 保存 MLP 结果
+        if self.mlp_results:
+            joint_results = self.mlp_results.get('joint', {})
+            
+            # 预测
+            np.save(
+                self.output_dir / 'mlp_predictions.npy',
+                joint_results.get('predictions', np.array([]))
+            )
+            
+            # 相关系数和 RMSE
+            results_summary = pd.DataFrame({
+                'dimension_idx': np.arange(len(joint_results.get('dimension_names', []))),
+                'dimension_name': joint_results.get('dimension_names', []),
+                'correlation': joint_results.get('correlations', []),
+                'rmse': joint_results.get('rmse', [])
+            })
+            results_summary.to_csv(
+                self.output_dir / 'mlp_results_summary.csv',
+                index=False
+            )
+            
+            # 摘要统计
+            summary_stats = {
+                'mean_correlation': float(joint_results.get('mean_correlation', 0)),
+                'mean_rmse': float(joint_results.get('mean_rmse', 0)),
+                'n_samples': int(joint_results['predictions'].shape[0]),
+                'n_dimensions': int(joint_results['predictions'].shape[1])
+            }
+            
+            with open(self.output_dir / 'mlp_summary.json', 'w') as f:
+                json.dump(summary_stats, f, indent=2)
+            
+            logger.info("已保存 MLP 结果")
+        
+        logger.info(f"所有结果已保存到 {self.output_dir}")
+
+
+def load_dummy_comparison_data(n_items: int = 24) -> Dict:
+    """
+    为演示生成虚拟的配对比较数据。
+    
+    在实践中，这将从实际的人工听音测试中加载。
+    
+    参数:
+    -----------
+    n_items : int
+        音频样本数量
+        
+    返回:
+    --------
+    comparison_data : dict
+        每个维度的比较矩阵
+    """
+    comparison_data = {}
+    
+    # 为所有 12 个感知维度生成虚拟矩阵
+    for dim_name in PerceptualMLP.PERCEPTUAL_DIM_NAMES:
+        # 创建主要对角线上占优的矩阵（模拟实际数据）
+        win_matrix = np.random.poisson(2, (n_items, n_items))
+        lose_matrix = np.random.poisson(2, (n_items, n_items))
+        tie_matrix = np.random.poisson(1, (n_items, n_items))
+        
+        # 确保矩阵有效（无自比较）
+        np.fill_diagonal(win_matrix, 0)
+        np.fill_diagonal(lose_matrix, 0)
+        np.fill_diagonal(tie_matrix, 0)
+        
+        comparison_data[dim_name] = {
+            'win_matrix': win_matrix,
+            'lose_matrix': lose_matrix,
+            'tie_matrix': tie_matrix
+        }
+    
+    return comparison_data
+
+
+if __name__ == '__main__':
+    # 使用示例
+    logger.info("启动空间音频感知建模系统\n")
+    
+    # 初始化系统
+    system = SpatialAudioPerceptualSystem(
+        audio_dir='./audio_samples',
+        output_dir='./results',
+        device='cpu'
+    )
+    
+    # 为演示生成虚拟数据
+    logger.info("为演示生成虚拟比较数据...")
+    comparison_data = load_dummy_comparison_data(n_items=24)
+    
+    # 拟合 BT 模型
+    bt_results = system.fit_bt_models(comparison_data)
+    
+    # 为所有 24 个样本、12 个维度生成虚拟 BT 分值
+    Y_bt = np.random.uniform(0, 100, (24, 12))
+    
+    # 为所有 24 个样本生成虚拟特征
+    X_features = np.random.randn(24, 8)  # 提取 8 个特征
+    
+    # 训练 MLP 模型
+    mlp_results = system.train_perceptual_mlp(
+        X=X_features,
+        Y=Y_bt,
+        hidden_dim=16,
+        learning_rate=0.001,
+        max_epochs=500,
+        train_single_dims=False
+    )
+    
+    # 保存结果
+    system.save_results()
+    
+    logger.info("\n系统管道完成！")
