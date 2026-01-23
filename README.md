@@ -447,7 +447,9 @@ $$r_{\text{Pearson}} = \frac{\sum_{i=1}^{N}(\hat{y}_{-i} - \bar{\hat{y}}_{\setmi
 
 **评估指标**：
 - **Pearson $r$**：线性相关性（范围 $[-1, 1]$）
-- **RMSE**：$\sqrt{\frac{1}{N}\sum_{i=1}^{N}(\hat{y}_i - y_i)^2}$，单位为百分制分数
+- **RMSE**：
+$\sqrt{\frac{1}{N}\sum_{i=1}^{N}(\hat{y}_i - y_i)^2}$
+，单位为百分制分数
 
 ## 📋 输出说明
 
