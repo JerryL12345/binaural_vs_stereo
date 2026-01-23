@@ -142,69 +142,124 @@ python generate_figures.py --mode from-results --results-dir ./results
 
 ---
 
-## 🎯 使用自己的数据
+## 🎯 使用自己的数据（详细指南）
 
-### 📋 第1步：准备配对比较数据
+### 0️⃣ 数据要求一览
+- 样本数必须一致：配对比较矩阵的尺寸 (N×N) 与音频文件数量 N 完全匹配。
+- 维度命名保持一致：使用表格中的 12 个维度名称，或自定义后在代码里同步更新（`PerceptualMLP.PERCEPTUAL_DIM_NAMES`）。
+- 音频格式：建议 44.1 kHz WAV 立体声；若是单声道会自动复制为双声道。
 
-创建 JSON 格式的比较结果文件：
+### 1️⃣ 配对比较数据（主观标注）
+将每个维度的胜/负/平局矩阵写入同一个 JSON 文件。形状均为 (N, N)，对角线为 0，元素为非负整数。
+
+**矩阵含义**：
+- `win[i][j]`：样本 i 相对于样本 j 的**胜利次数**（i 优于 j 的判断次数）
+- `lose[i][j]`：样本 i 相对于样本 j 的**失败次数**（i 劣于 j 的判断次数）
+- `tie[i][j]`：样本 i 与样本 j 的**平局次数**（i ≈ j 的判断次数）
+
+这通常来自**配对比较听音测试**：每对样本 (i, j) 被多个听众进行多次比较，统计其中有多少次听众认为 i 优于 j（记入 `win`），多少次认为 i 劣于 j（记入 `lose`），多少次认为两者相近（记入 `tie`）。
+
+**例解**：
+```
+win[0][1] = 2   → 在样本对 (0, 1) 中，样本 0 在"明亮度"上有 2 次被评为更亮
+lose[0][1] = 1  → 同一维度同一对，样本 0 有 1 次被评为不够亮
+tie[0][1] = 0   → 没有"相当"的评价（即 0+1+0=1 次总判断）
+```
 
 ```json
 {
   "Brightness": {
-    "win": [[0, 2, 1, ...], [1, 0, 2, ...], ...],
-    "lose": [[0, 1, 2, ...], [2, 0, 1, ...], ...],
-    "tie": [[0, 0, 1, ...], [0, 0, 1, ...], ...]
+    "win":  [[0,2,1],[1,0,2],[2,1,0]],
+    "lose": [[0,1,2],[2,0,1],[1,2,0]],
+    "tie":  [[0,0,0],[0,0,1],[0,1,0]]
   },
-  "Clarity": {...},
-  ...
+  "Clarity": {
+    "win":  [[0,1,0],[2,0,1],[1,2,0]],
+    "lose": [[0,2,1],[1,0,2],[0,1,0]],
+    "tie":  [[0,0,1],[0,0,0],[1,0,0]]
+  }
+  // 其余维度同样结构，共 12 个维度
 }
 ```
 
-### 🔊 第2步：准备音频文件
+**对称性提示**：矩阵不必严格对称。`win[i][j]` 通常与 `lose[j][i]` 接近（反映的是同一批判断的相反视角），但不一定相等。
 
-```
-audio_samples/
-├── Binaural/
-│   ├── Film_001.wav
-│   ├── Film_002.wav
-│   └── ...
-└── Stereo/
-    ├── Film_001.wav
-    ├── Film_002.wav
-    └── ...
-```
+加载后应得到 `comparison_data[dim]['win_matrix'].shape == (N, N)`，`lose_matrix`、`tie_matrix` 同样大小。
 
-### 💻 第3步：创建处理脚本
+### 2️⃣ 音频文件（客观输入）
+只需提供音频文件列表 `audio_files`，与矩阵的 N 个样本一一对应。路径可以自由放置，不必按渲染方式分文件夹，但顺序必须与矩阵项一致。
 
 ```python
-from main_pipeline import SpatialAudioPerceptualSystem
-import numpy as np
+audio_files = [
+    "./audio/my_mix_001.wav",
+    "./audio/my_mix_002.wav",
+    # ... 共 N 个
+]
+```
 
-# 初始化系统
+> 若想分组存放（例如 Binaural/ Stereo），请自己组合成一个平面列表；顺序要与配对矩阵的行/列对应。
+
+### 3️⃣ 运行端到端流程（最简示例）
+```python
+import json
+import numpy as np
+from main_pipeline import SpatialAudioPerceptualSystem
+
+# 读取配对比较 JSON
+with open("./comparison.json", "r") as f:
+    comparison_data = json.load(f)
+
+# 音频文件列表，长度 N
+audio_files = ["./audio/my_mix_001.wav", "./audio/my_mix_002.wav", "./audio/my_mix_003.wav"]
+
 system = SpatialAudioPerceptualSystem(
-    audio_dir='./audio_samples',
-    output_dir='./results',
-    device='cuda'  # 使用 GPU 加速
+    audio_dir="./audio",   # 仅作日志展示，可随意
+    output_dir="./results",
+    device="cuda"          # 无 GPU 时可用 "cpu"
 )
 
-# 拟合 BT 模型
+# 1) 拟合 BT 模型（每个维度）
 bt_results = system.fit_bt_models(comparison_data)
 
-# 提取音频特征
+# 2) 特征提取（向量化 IACC/ILD/频谱/RMS）
 X_features = system.extract_audio_features(audio_files)
 
-# 训练 MLP 模型
+# 3) 感知 MLP + LOOCV
+# 将 BT 分值拼成形状 (N, 12) 的矩阵 Y_bt，顺序与维度列表保持一致
+dim_order = system.mlp_results.get('dimension_names', None) or []
+Y_bt = np.stack([
+    bt_results[dim]['beta_scores'] for dim in bt_results.keys()
+], axis=1)
+
 mlp_results = system.train_perceptual_mlp(
     X=X_features,
-    Y=Y_bt_scores,
+    Y=Y_bt,
     hidden_dim=16,
-    learning_rate=0.001,
-    max_epochs=500
+    learning_rate=1e-3,
+    max_epochs=500,
+    train_single_dims=False
 )
 
-# 保存结果
+# 4) 保存结果与图表
 system.save_results()
+system.generate_publication_figures(
+    predictions=mlp_results['joint']['predictions'],
+    actuals=mlp_results['joint']['actual'],
+    correlations=mlp_results['joint']['correlations'],
+    rmse_values=mlp_results['joint']['rmse']
+)
 ```
+
+### 4️⃣ 结果产物（默认保存在 ./results）
+- `bt_scores_<dimension>.csv`：每维度的 β 分值
+- `feature_matrix.npy` / `feature_names.csv`：客观特征矩阵与列名
+- `mlp_predictions.npy` / `mlp_results_summary.csv` / `mlp_summary.json`
+- 图表：`results/figures/` 下的 BT 对比、预测散点（4×3 含 12 维）、性能柱状图
+
+### 5️⃣ 常见对齐检查
+- **样本数对齐**：`len(audio_files) == win_matrix.shape[0]`
+- **维度顺序**：确保 `bt_results` 的键顺序与模型输出维度一致；如需固定顺序，可按照 `PerceptualMLP.PERCEPTUAL_DIM_NAMES` 重排。
+- **单声道音频**：自动复制为双声道，但建议提供真实立体声/双耳渲染文件。
 
 ## 🎵 12 个主观感知维度
 
@@ -399,53 +454,10 @@ system = SpatialAudioPerceptualSystem(
 X_features = system.extract_audio_features(audio_files)
 ```
 
+
 ### 🚀 3. 并行 LOOCV
 
 系统会自动利用多进程处理多个维度
-
-## 📈 预期结果
-
-### 🎯 双耳 vs 立体声对比
-
-| 指标 | 双耳 | 立体声 | 说明 |
-|-----|------|--------|------|
-| **IACC** | 低 ✓ | 高 | 空间性强 |
-| **ILD** | 变异大 | 变异小 | 空间差异 |
-| **定位精准度** | 优秀 ✓ | 一般 | 双耳优势 |
-| **沉浸感** | 优秀 ✓ | 一般 | 双耳优势 |
-
-### 🤖 MLP 模型性能
-
-- **相关系数范围**: 0.3 - 0.7
-- **平均 RMSE**: 10-20 分 (0-100 分数)
-- **影响因素**: 特征与维度的相关性
-
-## 🔧 故障排除
-
-### ❌ 问题 1: IACC 计算缓慢
-**解决方案**: 
-- ✅ 使用 GPU (`device='cuda'`)
-- ✅ 减小 `window_duration`
-- ✅ 增加 `overlap`
-
-### ❌ 问题 2: 低相关性
-**可能原因**:
-- 特征数量不足
-- 样本大小过小
-- 人类评估数据质量问题
-- 模型过度正则化
-
-**改进方案**:
-- ✅ 添加更多音频特征 (梅尔频率倒谱系数等)
-- ✅ 增加样本数量
-- ✅ 调整超参数
-- ✅ 使用更复杂的模型架构
-
-### ❌ 问题 3: 内存不足
-**解决方案**:
-- ✅ 减小 `batch_size`
-- ✅ 减小音频窗口大小
-- ✅ 使用数据生成器而非一次加载全部
 
 ## 📚 引用和参考
 
