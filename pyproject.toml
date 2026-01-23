@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spatial-audio-perceptual-modeling"
+version = "1.0.0"
+description = "空间音频感知建模系统 - 用于分析双耳渲染与立体声渲染的感知差异"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+keywords = ["spatial audio", "binaural rendering", "perceptual modeling", "Bradley-Terry model"]
+authors = [
+    {name = "Jiarui Liang"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Programming Language :: Python :: 3",
+]
+
+dependencies = [
+    "torch>=2.0.0",
+    "librosa>=0.10.0",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "soundfile>=0.12.0",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+    "pandas>=2.0.0",
+    "scikit-learn>=1.3.0",
+    "tqdm>=4.65.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0", "black>=23.0.0", "flake8>=6.0.0"]
+gpu = ["torch>=2.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/JerryL12345/binaural_vs_stereo"
+Repository = "https://github.com/JerryL12345/binaural_vs_stereo"
+Issues = "https://github.com/JerryL12345/binaural_vs_stereo/issues"
+
+[project.scripts]
+spatial-audio-pipeline = "main_pipeline:main"
+
+[tool.setuptools]
+py-modules = [
+    "davidson_bt_model",
+    "audio_features", 
+    "perceptual_mlp",
+    "visualization",
+    "main_pipeline",
+    "generate_figures"
+]
