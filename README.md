@@ -347,6 +347,7 @@ $$\mathcal{L}(\hat{\mathbf{y}}, \mathbf{y}) = \text{MSE}(\hat{\mathbf{y}}, \math
 $$r_{\text{Pearson}} = \frac{\sum_{i=1}^{N}(\hat{y}_{-i} - \bar{\hat{y}}_{\setminus i})(y_i - \bar{y}_{\setminus i})}{\sqrt{\sum(\hat{y}_{-i} - \bar{\hat{y}}_{\setminus i})^2 \sum(y_i - \bar{y}_{\setminus i})^2}}$$
 
 其中 $\hat{y}_{-i}$ 是用除第 $i$ 样本外的 $N-1$ 个样本训练模型后的预测。
+其中 $\bar{y}_{\setminus i}$ 是指除了第 $i$ 个样本之外，其余所有样本真实得分的平均值。
 
 **评估指标**：
 - **Pearson $r$**：线性相关性（范围 $[-1, 1]$）
