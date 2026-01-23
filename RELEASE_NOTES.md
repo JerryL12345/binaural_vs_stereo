@@ -30,19 +30,21 @@
 
 ## 📦 安装方式
 
-### 方式 1：从 Wheel 安装（推荐）
+### 方式 1：从 GitHub Release 直接安装（推荐）
+```bash
+pip install https://github.com/JerryL12345/binaural_vs_stereo/releases/download/v1.0.0/spatial_audio_perceptual_modeling-1.0.0-py3-none-any.whl
+```
+
+### 方式 2：下载后本地安装 - Wheel
+从 [Release 页面](https://github.com/JerryL12345/binaural_vs_stereo/releases/tag/v1.0.0) 下载 `.whl` 文件后：
 ```bash
 pip install spatial_audio_perceptual_modeling-1.0.0-py3-none-any.whl
 ```
 
-### 方式 2：从 Source Distribution 安装
+### 方式 3：下载后本地安装 - Source Distribution
+从 [Release 页面](https://github.com/JerryL12345/binaural_vs_stereo/releases/tag/v1.0.0) 下载 `.tar.gz` 文件后：
 ```bash
 pip install spatial_audio_perceptual_modeling-1.0.0.tar.gz
-```
-
-### 方式 3：从 GitHub Release 直接安装
-```bash
-pip install https://github.com/JerryL12345/binaural_vs_stereo/releases/download/v1.0.0/spatial_audio_perceptual_modeling-1.0.0-py3-none-any.whl
 ```
 
 ## 🚀 快速开始
