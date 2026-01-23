@@ -218,7 +218,7 @@ class AESVisualization:
         超出 11 的维度不绘制，12 宫格剩余格子置空。
         """
         n_dims = predictions.shape[1]
-        n_dims_plot = min(11, n_dims)
+        n_dims_plot = min(12, n_dims)
 
         fig, axes = plt.subplots(4, 3, figsize=(12, 12), sharex=False, sharey=False)
         axes = axes.flatten()
