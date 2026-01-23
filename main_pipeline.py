@@ -22,6 +22,7 @@ import json
 from davidson_bt_model import DavidsonBTExtended
 from audio_features import AudioFeatureExtractor
 from perceptual_mlp import PerceptualMLPTrainer, PerceptualMLP
+from visualization import AESVisualization
 
 # Configure logging
 logging.basicConfig(
@@ -253,12 +254,14 @@ class SpatialAudioPerceptualSystem:
         # 保存 BT 分值
         if self.bt_scores:
             for dim_name, results in self.bt_scores.items():
+                # 清理文件名中的非法字符
+                safe_dim_name = dim_name.replace('/', '_').replace('\\', '_')
                 scores_df = pd.DataFrame({
                     'item_index': np.arange(len(results['beta_scores'])),
                     'bt_score': results['beta_scores']
                 })
                 scores_df.to_csv(
-                    self.output_dir / f"bt_scores_{dim_name}.csv",
+                    self.output_dir / f"bt_scores_{safe_dim_name}.csv",
                     index=False
                 )
                 logger.info(f"已保存 {dim_name} 的 BT 分值")
@@ -315,6 +318,58 @@ class SpatialAudioPerceptualSystem:
             logger.info("已保存 MLP 结果")
         
         logger.info(f"所有结果已保存到 {self.output_dir}")
+    
+    def generate_publication_figures(
+        self,
+        predictions: np.ndarray,
+        actuals: np.ndarray,
+        correlations: np.ndarray,
+        rmse_values: np.ndarray
+    ):
+        """
+        生成AES论文发表级图表。
+        
+        参数:
+        -----------
+        predictions : np.ndarray
+            MLP预测值 (n_samples, n_dimensions)
+        actuals : np.ndarray
+            实际BT分值 (n_samples, n_dimensions)
+        correlations : np.ndarray
+            每个维度的Pearson相关系数
+        rmse_values : np.ndarray
+            每个维度的RMSE
+        """
+        logger.info("\n" + "="*70)
+        logger.info("生成论文发表级可视化")
+        logger.info("="*70)
+        
+        # 初始化可视化器
+        visualizer = AESVisualization(
+            output_dir=str(self.output_dir / 'figures')
+        )
+        
+        # 准备完整的结果字典
+        system_results = {
+            'bt_scores': self.bt_scores,
+            'features': self.features.get('feature_matrix') if self.features else None,
+            'predictions': predictions,
+            'actuals': actuals,
+            'correlations': correlations,
+            'rmse_values': rmse_values,
+            'feature_names': [
+                'IACC_mean', 'IACC_std',
+                'ILD_mean', 'ILD_std',
+                'Centroid_mean', 'Centroid_std',
+                'Flatness_mean', 'Flatness_std'
+            ],
+            'dimension_names': PerceptualMLP.PERCEPTUAL_DIM_NAMES
+        }
+        
+        # 生成所有图表
+        visualizer.generate_all_figures(system_results)
+        
+        logger.info("论文图表生成完成！")
 
 
 def load_dummy_comparison_data(n_items: int = 24) -> Dict:
@@ -356,6 +411,7 @@ def load_dummy_comparison_data(n_items: int = 24) -> Dict:
     return comparison_data
 
 
+
 if __name__ == '__main__':
     # 使用示例
     logger.info("启动空间音频感知建模系统\n")
@@ -393,4 +449,18 @@ if __name__ == '__main__':
     # 保存结果
     system.save_results()
     
+    # 生成AES论文发表级图表
+    logger.info("\n" + "="*70)
+    logger.info("开始生成论文图表...")
+    logger.info("="*70)
+    
+    system.generate_publication_figures(
+        predictions=mlp_results['joint']['predictions'],
+        actuals=mlp_results['joint']['actual'],
+        correlations=mlp_results['joint']['correlations'],
+        rmse_values=mlp_results['joint']['rmse']
+    )
+    
     logger.info("\n系统管道完成！")
+    logger.info(f"结果保存在: {system.output_dir}")
+    logger.info(f"图表保存在: {system.output_dir / 'figures'}")

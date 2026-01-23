@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 结果和输出
+results/
+demo_figures/
+figures/
+*.csv
+*.npy
+*.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 音频文件（如果很大）
+audio_samples/
+*.wav
+*.mp3
+*.flac

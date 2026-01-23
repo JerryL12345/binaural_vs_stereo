@@ -88,7 +88,7 @@ Data Flow:
 | **可追溯性** | 完整的日志记录 | 保存所有中间结果 |
 | **计算效率** | GPU加速可选 | PyTorch GPU后端支持 |
 
-## 📂 项目结构
+## 📂 项目结构（精简版）
 
 ```
 code/
@@ -96,26 +96,16 @@ code/
 │   ├── davidson_bt_model.py      ⭐ Davidson-BT 扩展模型 (TASK 1)
 │   ├── audio_features.py         🔊 音频特征提取器 (TASK 2)
 │   ├── perceptual_mlp.py         🤖 感知 MLP 模型 (TASK 3)
+│   └── visualization.py          📈 AES 论文级可视化
 │
-├── 🔧 集成与工具
-│   ├── main_pipeline.py          主管道集成器
-│   ├── data_utils.py             数据管理和 I/O 工具
-│   └── config.py                 配置管理
-│
-├── 🚀 演示与测试
-│   ├── demo.py                   系统演示脚本
-│   ├── usage_examples.py         5 个完整使用示例
-│   └── test_system.py            单元测试套件
+├── 🔧 集成
+│   └── main_pipeline.py          主管道集成器（端到端）
 │
 ├── 📚 文档
-│   ├── README.md                 本文件
-│   ├── QUICK_START.md            快速启动指南
-│   ├── PROJECT_SUMMARY.md        项目总结
-│   └── INDEX.md                  索引
+│   └── README.md                 本文件
 │
 └── ⚙️ 配置
-    ├── requirements.txt          依赖包列表
-    └── __init__.py               Python 包初始化
+  └── requirements.txt          依赖包列表
 ```
 
 ## 🚀 快速开始 (3 分钟)
@@ -126,24 +116,29 @@ code/
 pip install -r requirements.txt
 ```
 
-### 2️⃣ 运行演示
+### 2️⃣ 运行主管道（端到端）
 
 ```bash
-python demo.py
+python main_pipeline.py
 ```
 
-这将展示：
-- ✅ Davidson-BT 模型拟合
-- ✅ 音频特征提取
-- ✅ MLP 模型训练
-- ✅ 完整系统工作流程
+这将执行：
+- ✅ 拟合 12 个维度的 Davidson-BT 模型
+- ✅ 向量化提取 IACC/ILD/频谱/RMS 特征
+- ✅ 使用 LOOCV 训练感知 MLP
+- ✅ 自动生成 AES 论文级图表（results/figures）
 
-### 3️⃣ 查看更多示例
+### 3️⃣ 生成论文级可视化图表（可选）
 
 ```bash
-python usage_examples.py  # 5 个完整使用示例
-python test_system.py     # 运行单元测试
+# 从已保存的结果重新生成图表
+python generate_figures.py --mode from-results --results-dir ./results
 ```
+
+生成的图表包括：
+- 📊 BT分值对比（双耳vs立体声）
+- 📈 预测准确性散点图（含 4x3 网格）
+- 📊 各维度性能柱状图
 
 ---
 
@@ -351,8 +346,7 @@ $\bar{y}_{\setminus i}$ 是指除了第 $i$ 个样本之外，其余所有样本
 
 **评估指标**：
 - **Pearson $r$**：线性相关性（范围 $[-1, 1]$）
-- **RMSE**：
-  $\sqrt{\frac{1}{N}\sum_{i=1}^{N}(\hat{y}_i - y_i)^2}$，单位为百分制分数
+- **RMSE**：$\sqrt{\frac{1}{N}\sum_{i=1}^{N}(\hat{y}_i - y_i)^2}$，单位为百分制分数
 
 ## 📋 输出说明
 
