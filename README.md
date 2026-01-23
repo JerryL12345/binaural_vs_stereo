@@ -259,9 +259,9 @@ $$\mathcal{L}(\boldsymbol{\beta}, \alpha) = \sum_{i=1}^{N}\sum_{j=1}^{N} \left[w
 
 **优化策略**：Adam 算法，学习率 $\eta = 0.01$，迭代次数 $T_{\max} = 1000$，PyTorch 自动微分。
 
-**标准化**：将 $\beta_i$ 映射至 [0, 100] 分数区间
+**标准化**：将原始分值归一化到 [0, 100] 分数区间
 
-$$\beta_i^{\text{norm}} = 100 \cdot \frac{\beta_i - \min(\boldsymbol{\beta})}{\max(\boldsymbol{\beta}) - \min(\boldsymbol{\beta})}$$
+$$\beta_i^{\text{norm}} = 100 \cdot \frac{\beta_i - \beta_{\min}}{\beta_{\max} - \beta_{\min}}, \quad \beta_i \in [0, 100]$$
 
 ---
 
@@ -287,12 +287,14 @@ $$\text{ILD}_f = 20 \log_{10} \frac{|L_f|}{|R_f|} \quad (\text{dB}), \quad f \in
 
 其中 $|L_f|, |R_f|$ 为频域幅度。
 
-**聚合** (1s 窗口无重叠):
+**聚合** (1s 窗口无重叠)：
 
-- $\text{iacc}_{\text{mean}}$：IACC 时间序列均值
-- $\text{iacc}_{\text{std}}$：IACC 时间变异性（移动连续性指标）
-- $\text{ild}_{\text{mean}}$：ILD 频率中位数（定位线索强度）
-- $\text{ild}_{\text{std}}$：ILD 频率分布展度
+| 特征 | 符号 | 说明 |
+|------|------|------|
+| IACC 均值 | $m_1$ | 时间序列平均值 |
+| IACC 标准差 | $m_2$ | 移动连续性指标 |
+| ILD 中位数 | $m_3$ | 定位线索强度 |
+| ILD 展度 | $m_4$ | 频率分布范围 |
 
 ---
 
@@ -305,8 +307,13 @@ $$\text{Centroid} = \frac{\sum f_{\text{mel}} \cdot S_{\text{mel}}(f_{\text{mel}
 $$\text{Flatness} = \exp\left(\frac{1}{K}\sum \log S_{\text{mel}}\right) \bigg/ \left(\frac{1}{K}\sum S_{\text{mel}}\right)$$
 
 **聚合**（1s 窗口）：
-- $\text{spec}_{\text{centroid}_{\text{mean}}}$, $\text{spec}_{\text{centroid}_{\text{std}}}$：音色亮度的时间均值与变异
-- $\text{spec}_{\text{flatness}_{\text{mean}}}$, $\text{spec}_{\text{flatness}_{\text{std}}}$：频率展度的时间特性
+
+| 特征 | 符号 | 说明 |
+|------|------|------|
+| 频谱质心均值 | $c_1$ | 音色亮度的平均值 |
+| 频谱质心标准差 | $c_2$ | 亮度的时间变异性 |
+| 频谱平坦度均值 | $c_3$ | 谱型均匀度的平均值 |
+| 频谱平坦度标准差 | $c_4$ | 平坦度的时间特性 |
 
 ---
 
