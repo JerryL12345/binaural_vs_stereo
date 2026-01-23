@@ -349,21 +349,33 @@ class SpatialAudioPerceptualSystem:
             output_dir=str(self.output_dir / 'figures')
         )
         
-        # 准备完整的结果字典
+        # 提取特征矩阵与名称（优先使用实际提取的名称）
+        feature_matrix = None
+        feature_names = [
+            'IACC_mean', 'IACC_std',
+            'ILD_mean', 'ILD_std',
+            'Centroid_mean', 'Centroid_std',
+            'Flatness_mean', 'Flatness_std'
+        ]
+
+        if self.features:
+            feature_matrix = self.features.get('matrix')
+            feature_names = self.features.get('feature_names', feature_names)
+
+        # 维度名称（若 mlp_results 中存在则使用，否则回退到默认常量）
+        joint = self.mlp_results.get('joint', {})
+        dimension_names = joint.get('dimension_names', PerceptualMLP.PERCEPTUAL_DIM_NAMES)
+
+        # 准备完整的结果字典传给 generate_all_figures
         system_results = {
             'bt_scores': self.bt_scores,
-            'features': self.features.get('feature_matrix') if self.features else None,
+            'features': feature_matrix,
             'predictions': predictions,
             'actuals': actuals,
             'correlations': correlations,
             'rmse_values': rmse_values,
-            'feature_names': [
-                'IACC_mean', 'IACC_std',
-                'ILD_mean', 'ILD_std',
-                'Centroid_mean', 'Centroid_std',
-                'Flatness_mean', 'Flatness_std'
-            ],
-            'dimension_names': PerceptualMLP.PERCEPTUAL_DIM_NAMES
+            'feature_names': feature_names,
+            'dimension_names': dimension_names
         }
         
         # 生成所有图表
@@ -435,6 +447,18 @@ if __name__ == '__main__':
     
     # 为所有 24 个样本生成虚拟特征
     X_features = np.random.randn(24, 8)  # 提取 8 个特征
+
+    # 注册虚拟特征到系统，供后续可视化使用
+    system.features = {
+        'matrix': X_features,
+        'feature_names': [
+            'IACC_mean', 'IACC_std',
+            'ILD_mean', 'ILD_std',
+            'Centroid_mean', 'Centroid_std',
+            'Flatness_mean', 'Flatness_std'
+        ],
+        'audio_files': []
+    }
     
     # 训练 MLP 模型
     mlp_results = system.train_perceptual_mlp(
