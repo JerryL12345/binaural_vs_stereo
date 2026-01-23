@@ -184,49 +184,91 @@ tie[0][1] = 0   → 没有"相当"的评价（即 0+1+0=1 次总判断）
 
 **对称性提示**：矩阵不必严格对称。`win[i][j]` 通常与 `lose[j][i]` 接近（反映的是同一批判断的相反视角），但不一定相等。
 
+**示例解读（以 Brightness 维度为例）**：对样本对 $(0,1)$ 的判断结果是 `win/lose/tie = 2/1/0`，表示 3 次听音里有 2 人觉得样本 0 更亮、1 人觉得样本 0 更暗、0 人认为两者接近。
+
+**针对 3 类 × 4 原始信号 × 2 处理方式（共 24 条音频）的填写示例**：
+
+1. **音频顺序**（按"类别-原信号-处理"展开），保证索引与矩阵行/列一致：
+   - 类 A：`sig1_A, sig1_B, sig2_A, sig2_B, sig3_A, sig3_B, sig4_A, sig4_B` （索引 0-7）
+   - 类 B：`sig5_A, sig5_B, …, sig8_B` （索引 8-15）
+   - 类 C：`sig9_A, sig9_B, …, sig12_B` （索引 16-23）
+
+2. **矩阵填写特点**：听测只比较"同一原信号的 A/B 处理方式"，因此为**稀疏矩阵**（大部分为 0）。
+   - 原信号 1：索引 0(A) 与 1(B)。若 6 人听测：4 人选 A、1 人选 B、1 人认为无区别，则：
+     - `win[0][1] = 4`（A 胜）、`lose[0][1] = 1`（A 负）、`tie[0][1] = 1`（平）
+     - `win[1][0] = 1`、`lose[1][0] = 4`、`tie[1][0] = 1`（反向视角）
+     - 其他所有位置（如 `win[0][2]`, `win[0][3]` 等）都是 0
+   - 原信号 2-12：相同规则，各占 2 列（索引 i 与 i+1）
+   
+3. **最终数据结构**：
+   ```json
+   {
+     "Brightness": {
+       "win":  [[0,4,0,0,0,0,...], [1,0,0,0,0,0,...], [0,0,0,3,0,0,...], ...],
+       "lose": [[0,1,0,0,0,0,...], [4,0,0,0,0,0,...], [0,0,0,2,0,0,...], ...],
+       "tie":  [[0,1,0,0,0,0,...], [1,0,0,0,0,0,...], [0,0,0,1,0,0,...], ...]
+     },
+     "Clarity": { "win": [...], "lose": [...], "tie": [...] },
+     "Spectral_Balance": { ... },
+     ...
+   }
+   ```
+   每个 `win/lose/tie` 都是 24×24 矩阵。
+
+**对称性提示**：矩阵不必严格对称。`win[i][j]` 通常与 `lose[j][i]` 接近（反映的是同一批判断的相反视角），但不一定相等。
+
 加载后应得到 `comparison_data[dim]['win_matrix'].shape == (N, N)`，`lose_matrix`、`tie_matrix` 同样大小。
 
 ### 2️⃣ 音频文件（客观输入）
-只需提供音频文件列表 `audio_files`，与矩阵的 N 个样本一一对应。路径可以自由放置，不必按渲染方式分文件夹，但顺序必须与矩阵项一致。
 
+提供音频文件列表 `audio_files`，按顺序与矩阵的 N 个样本一一对应（索引 0 对应矩阵第 0 行/列）。**顺序必须与矩阵保持一致**。
+
+例如 24 条音频的顺序：
 ```python
 audio_files = [
-    "./audio/my_mix_001.wav",
-    "./audio/my_mix_002.wav",
-    # ... 共 N 个
+    "./audio/class_A_sig1_A.wav",     # 索引 0 - 第一个 A/B 对
+    "./audio/class_A_sig1_B.wav",     # 索引 1
+    "./audio/class_A_sig2_A.wav",     # 索引 2 - 第二个 A/B 对
+    "./audio/class_A_sig2_B.wav",     # 索引 3
+    # ... 继续到索引 23
 ]
 ```
 
-> 若想分组存放（例如 Binaural/ Stereo），请自己组合成一个平面列表；顺序要与配对矩阵的行/列对应。
+**关键检查**：若 `win[3][7]` 有值（比如处理方式的对比结果），说明第 3 和第 7 条音频被比较过，对应的是 `audio_files[3]` 和 `audio_files[7]`。
 
-### 3️⃣ 运行端到端流程（最简示例）
+### 3️⃣ 运行端到端流程（完整示例）
 ```python
 import json
 import numpy as np
 from main_pipeline import SpatialAudioPerceptualSystem
 
-# 读取配对比较 JSON
+# ===== 第一步：准备数据 =====
+# 读取配对比较 JSON（12 个维度，24×24 矩阵）
 with open("./comparison.json", "r") as f:
     comparison_data = json.load(f)
 
-# 音频文件列表，长度 N
-audio_files = ["./audio/my_mix_001.wav", "./audio/my_mix_002.wav", "./audio/my_mix_003.wav"]
+# 24 条音频文件列表（顺序与矩阵行/列对应）
+audio_files = [
+    "./audio/class_A_sig1_A.wav", "./audio/class_A_sig1_B.wav",
+    "./audio/class_A_sig2_A.wav", "./audio/class_A_sig2_B.wav",
+    # ... 继续到 24 条
+]
 
+# ===== 第二步：初始化系统 =====
 system = SpatialAudioPerceptualSystem(
-    audio_dir="./audio",   # 仅作日志展示，可随意
+    audio_dir="./audio",
     output_dir="./results",
-    device="cuda"          # 无 GPU 时可用 "cpu"
+    device="cuda"  # 或 "cpu"
 )
 
-# 1) 拟合 BT 模型（每个维度）
+# ===== 第三步：三阶段处理 =====
+# 1) 拟合 BT 模型（提取感知分值）
 bt_results = system.fit_bt_models(comparison_data)
 
-# 2) 特征提取（向量化 IACC/ILD/频谱/RMS）
+# 2) 特征提取（计算客观特征）
 X_features = system.extract_audio_features(audio_files)
 
-# 3) 感知 MLP + LOOCV
-# 将 BT 分值拼成形状 (N, 12) 的矩阵 Y_bt，顺序与维度列表保持一致
-dim_order = system.mlp_results.get('dimension_names', None) or []
+# 3) 感知 MLP + LOOCV（建立映射）
 Y_bt = np.stack([
     bt_results[dim]['beta_scores'] for dim in bt_results.keys()
 ], axis=1)
@@ -240,7 +282,7 @@ mlp_results = system.train_perceptual_mlp(
     train_single_dims=False
 )
 
-# 4) 保存结果与图表
+# ===== 第四步：保存结果 =====
 system.save_results()
 system.generate_publication_figures(
     predictions=mlp_results['joint']['predictions'],
@@ -248,6 +290,8 @@ system.generate_publication_figures(
     correlations=mlp_results['joint']['correlations'],
     rmse_values=mlp_results['joint']['rmse']
 )
+
+print(f"✅ 处理完成！结果保存在 {system.output_dir}")
 ```
 
 ### 4️⃣ 结果产物（默认保存在 ./results）
