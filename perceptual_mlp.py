@@ -34,38 +34,36 @@ class PerceptualMLP(nn.Module):
     - 输出层: 11 个主观维度 (每个感知维度一个)
     """
     
-    # Subjective perceptual dimensions
+    # Subjective perceptual dimensions (11 dims)
     PERCEPTUAL_DIMS = {
-        # Timbral Quality (音质)
+        # Timbral Quality (音质) - 4 dims
         'brightness': 0,  # 1.1 明亮度
         'fullness_thickness': 1,  # 1.2 厚重感
         'clarity': 2,  # 1.3 清晰度
         'spectral_balance': 3,  # 1.4 频谱均衡
-        # Localization (定位)
+        # Localization (定位) - 4 dims
         'localization_precision': 4,  # 2.1 定位精准度
         'movement_continuity': 5,  # 2.2 移动连续性
         'source_width': 6,  # 2.3 声源宽度/ASW
         'source_depth': 7,  # 2.4 声源深度
-        # Spatial Impression (空间感)
+        # Spatial Impression (空间感) - 3 dims
         'envelopment_immersion': 8,  # 3.1 包围感/沉浸感
         'externalization': 9,  # 3.2 声音外化感
-        'reverberation_quality': 10,  # 3.3 混响质量
-        'reverberation_energy': 11,  # 3.4 混响能量
+        'reverberation_quality': 10  # 3.3 混响质量
     }
     
     PERCEPTUAL_DIM_NAMES = [
-        "Brightness",  # 1.1
-        "Fullness/Thickness",  # 1.2
-        "Clarity",  # 1.3
-        "Spectral Balance",  # 1.4
-        "Localization Precision",  # 2.1
-        "Movement Continuity",  # 2.2
-        "Source Width",  # 2.3
-        "Source Depth",  # 2.4
-        "Envelopment/Immersion",  # 3.1
-        "Externalization",  # 3.2
-        "Reverberation Quality",  # 3.3
-        "Reverberation Energy",  # 3.4
+        "Brightness",
+        "Fullness/Thickness",
+        "Clarity",
+        "Spectral Balance",
+        "Localization Precision",
+        "Movement Continuity",
+        "Source Width",
+        "Source Depth",
+        "Envelopment/Immersion",
+        "Externalization",
+        "Reverberation Quality"
     ]
     
     def __init__(
@@ -73,7 +71,7 @@ class PerceptualMLP(nn.Module):
         input_dim: int,
         hidden_dim: int = 16,
         dropout_rate: float = 0.1,
-        output_dim: int = 12
+        output_dim: int = 11
     ):
         """
         初始化 MLP。
