@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 import logging
 import os
+import argparse
 from pathlib import Path
 from typing import Dict, Tuple
 import json
@@ -26,7 +27,6 @@ try:
     HAS_V2 = True
 except ImportError:
     HAS_V2 = False
-    logger.warning("audio_features_v2 模块不可用，将使用 v1 特征提取器")
 from perceptual_mlp import PerceptualMLPTrainer, PerceptualMLP
 from visualization import AESVisualization
 
@@ -403,35 +403,49 @@ class SpatialAudioPerceptualSystem:
         logger.info("论文图表生成完成！")
 
 
-def load_dummy_comparison_data(n_items: int = 24) -> Dict:
+def load_comparison_matrices(csv_path: str, n_items: int) -> Dict:
     """
-    为演示生成虚拟的配对比较数据。
-    
-    在实践中，这将从实际的人工听音测试中加载。
+    从 CSV 文件加载配对比较矩阵。
     
     参数:
     -----------
+    csv_path : str
+        CSV 文件路径，包含比较结果
     n_items : int
-        音频样本数量
+        样本数量
         
     返回:
     --------
     comparison_data : dict
-        每个维度的比较矩阵
+        每个维度的 (win_matrix, lose_matrix, tie_matrix)
     """
+    logger.info(f"从 {csv_path} 加载配对比较数据...")
+    
+    # 读取 CSV 文件
+    df = pd.read_csv(csv_path)
+    
     comparison_data = {}
     
-    # 为所有 12 个感知维度生成虚拟矩阵
+    # 假设 CSV 格式: dimension, sample_i, sample_j, result (win/lose/tie)
     for dim_name in PerceptualMLP.PERCEPTUAL_DIM_NAMES:
-        # 创建主要对角线上占优的矩阵（模拟实际数据）
-        win_matrix = np.random.poisson(2, (n_items, n_items))
-        lose_matrix = np.random.poisson(2, (n_items, n_items))
-        tie_matrix = np.random.poisson(1, (n_items, n_items))
+        win_matrix = np.zeros((n_items, n_items))
+        lose_matrix = np.zeros((n_items, n_items))
+        tie_matrix = np.zeros((n_items, n_items))
         
-        # 确保矩阵有效（无自比较）
-        np.fill_diagonal(win_matrix, 0)
-        np.fill_diagonal(lose_matrix, 0)
-        np.fill_diagonal(tie_matrix, 0)
+        dim_data = df[df['dimension'] == dim_name]
+        
+        for _, row in dim_data.iterrows():
+            i = int(row['sample_i'])
+            j = int(row['sample_j'])
+            result = row['result'].lower()
+            
+            if i < n_items and j < n_items:
+                if result == 'win':
+                    win_matrix[i, j] += 1
+                elif result == 'lose':
+                    lose_matrix[i, j] += 1
+                elif result == 'tie':
+                    tie_matrix[i, j] += 1
         
         comparison_data[dim_name] = {
             'win_matrix': win_matrix,
@@ -439,45 +453,95 @@ def load_dummy_comparison_data(n_items: int = 24) -> Dict:
             'tie_matrix': tie_matrix
         }
     
+    logger.info(f"已加载 {len(comparison_data)} 个维度的比较数据")
     return comparison_data
 
 
-
-if __name__ == '__main__':
-    # 使用示例
-    logger.info("启动空间音频感知建模系统\n")
+def main():
+    """主程序入口"""
+    parser = argparse.ArgumentParser(
+        description='空间音频感知建模系统 - 完整分析流程'
+    )
+    parser.add_argument(
+        '--audio-dir',
+        type=str,
+        required=True,
+        help='音频文件所在的目录'
+    )
+    parser.add_argument(
+        '--comparison-file',
+        type=str,
+        required=True,
+        help='配对比较数据 CSV 文件 (dimension, sample_i, sample_j, result)'
+    )
+    parser.add_argument(
+        '--output-dir',
+        type=str,
+        default='./results',
+        help='结果输出目录'
+    )
+    parser.add_argument(
+        '--use-v2-features',
+        action='store_true',
+        default=True,
+        help='使用 v2 心理声学特征提取器'
+    )
+    parser.add_argument(
+        '--device',
+        type=str,
+        default='cpu',
+        choices=['cpu', 'cuda'],
+        help='计算设备'
+    )
+    parser.add_argument(
+        '--sample-count',
+        type=int,
+        default=24,
+        help='音频样本总数'
+    )
+    
+    args = parser.parse_args()
+    
+    logger.info("="*70)
+    logger.info("空间音频感知建模系统 - 生产版本")
+    logger.info("="*70)
+    logger.info(f"\n配置：")
+    logger.info(f"  音频目录: {args.audio_dir}")
+    logger.info(f"  比较数据: {args.comparison_file}")
+    logger.info(f"  输出目录: {args.output_dir}")
+    logger.info(f"  特征版本: {'v2 (心理声学)' if args.use_v2_features else 'v1 (基础)'}")
+    logger.info(f"  计算设备: {args.device}")
     
     # 初始化系统
     system = SpatialAudioPerceptualSystem(
-        audio_dir='./audio_samples',
-        output_dir='./results',
-        device='cpu'
+        audio_dir=args.audio_dir,
+        output_dir=args.output_dir,
+        device=args.device,
+        use_v2_features=args.use_v2_features
     )
     
-    # 为演示生成虚拟数据
-    logger.info("为演示生成虚拟比较数据...")
-    comparison_data = load_dummy_comparison_data(n_items=24)
+    # 加载配对比较数据
+    comparison_data = load_comparison_matrices(args.comparison_file, args.sample_count)
     
     # 拟合 BT 模型
     bt_results = system.fit_bt_models(comparison_data)
     
-    # 为所有 24 个样本、12 个维度生成虚拟 BT 分值
-    Y_bt = np.random.uniform(0, 100, (24, 12))
+    # 从 BT 模型结果提取分值矩阵 (n_samples, 12)
+    Y_bt = np.array([
+        bt_results[dim_name]['beta_scores']
+        for dim_name in PerceptualMLP.PERCEPTUAL_DIM_NAMES
+    ]).T
     
-    # 为所有 24 个样本生成虚拟特征
-    X_features = np.random.randn(24, 8)  # 提取 8 个特征
-
-    # 注册虚拟特征到系统，供后续可视化使用
-    system.features = {
-        'matrix': X_features,
-        'feature_names': [
-            'IACC_mean', 'IACC_std',
-            'ILD_mean', 'ILD_std',
-            'Centroid_mean', 'Centroid_std',
-            'Flatness_mean', 'Flatness_std'
-        ],
-        'audio_files': []
-    }
+    # 提取音频特征
+    audio_files = sorted(list(Path(args.audio_dir).glob('*.wav')))
+    if len(audio_files) < args.sample_count:
+        logger.error(f"音频文件不足：期望 {args.sample_count}，实际 {len(audio_files)}")
+        return
+    
+    X_features = system.extract_audio_features(
+        audio_files[:args.sample_count],
+        is_binaural=True
+    )
     
     # 训练 MLP 模型
     mlp_results = system.train_perceptual_mlp(
@@ -492,9 +556,9 @@ if __name__ == '__main__':
     # 保存结果
     system.save_results()
     
-    # 生成AES论文发表级图表
+    # 生成发表级图表
     logger.info("\n" + "="*70)
-    logger.info("开始生成论文图表...")
+    logger.info("生成论文发表级可视化")
     logger.info("="*70)
     
     system.generate_publication_figures(
@@ -504,6 +568,12 @@ if __name__ == '__main__':
         rmse_values=mlp_results['joint']['rmse']
     )
     
-    logger.info("\n系统管道完成！")
+    logger.info("\n" + "="*70)
+    logger.info("系统管道完成！")
+    logger.info("="*70)
     logger.info(f"结果保存在: {system.output_dir}")
     logger.info(f"图表保存在: {system.output_dir / 'figures'}")
+
+
+if __name__ == '__main__':
+    main()

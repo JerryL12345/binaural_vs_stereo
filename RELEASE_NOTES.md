@@ -53,100 +53,63 @@ pip install spatial_audio_perceptual_modeling-1.0.0.tar.gz
 
 **1. 准备配对比较数据**
 
-创建一个 JSON 文件 `comparison_data.json`，包含每个维度的胜/负/平矩阵：
+创建 CSV 文件 `comparison_data.csv`：
 
-```json
-{
-  "Brightness": {
-    "win":  [[0, 4, 2], [1, 0, 3], [2, 1, 0]],
-    "lose": [[0, 1, 2], [4, 0, 1], [2, 3, 0]],
-    "tie":  [[0, 1, 0], [1, 0, 0], [0, 0, 0]]
-  },
-  "Clarity": {
-    "win": [[0, 3, 1], ...],
-    "lose": [[0, 2, 3], ...],
-    "tie": [[0, 0, 1], ...]
-  }
-  // ... 其余 10 个维度
-}
+```csv
+dimension,sample_i,sample_j,result
+Brightness,0,1,win
+Brightness,0,2,lose
+Brightness,1,2,tie
+Fullness/Thickness,0,1,win
+...
 ```
-
-**矩阵说明**：
-- `win[i][j]`：样本 i 优于样本 j 的次数
-- `lose[i][j]`：样本 i 劣于样本 j 的次数  
-- `tie[i][j]`：样本 i 与 j 相当的次数
 
 **2. 准备音频文件**
 
-将音频文件（WAV 格式，44.1kHz 推荐）按顺序放置，确保文件顺序与矩阵行/列索引一致：
+将音频文件（WAV 格式，44.1kHz 推荐）放在目录中：
 
 ```
 audio_samples/
-├── sample_0.wav  # 对应矩阵索引 0
-├── sample_1.wav  # 对应矩阵索引 1
-├── sample_2.wav  # 对应矩阵索引 2
-└── ...
+├── sample_001.wav
+├── sample_002.wav
+├── sample_003.wav
+└── ... (共24个或指定数量)
 ```
 
 **3. 运行完整程序**
 
+```bash
+python main_pipeline.py \
+  --audio-dir ./audio_samples \
+  --comparison-file ./data/comparison_data.csv \
+  --sample-count 24 \
+  --use-v2-features \
+  --device cpu
+```
+
+或者使用 Python API：
+
 ```python
-import json
-import numpy as np
 from main_pipeline import SpatialAudioPerceptualSystem
 
-# 读取配对比较数据
-with open('comparison_data.json', 'r') as f:
-    comparison_data = json.load(f)
+# 系统自动执行完整管道
+# - 从配对比较 CSV 拟合 BT 模型计算感知分值
+# - 提取音频特征
+# - 训练 MLP 模型（LOOCV）
+# - 生成发表级可视化结果
 
-# 音频文件列表（顺序必须与矩阵对应）
-audio_files = [
-    'audio_samples/sample_0.wav',
-    'audio_samples/sample_1.wav',
-    'audio_samples/sample_2.wav',
-    # ... 更多文件
-]
-
-# 初始化系统
 system = SpatialAudioPerceptualSystem(
     audio_dir='./audio_samples',
     output_dir='./results',
     device='cuda'  # GPU 加速，或 'cpu'
 )
 
-# 第一步：拟合 Davidson-BT 模型
-print("📊 步骤 1/3: 拟合 BT 模型...")
-bt_results = system.fit_bt_models(comparison_data)
-
-# 第二步：提取音频特征
-print("🎵 步骤 2/3: 提取音频特征...")
-X_features = system.extract_audio_features(audio_files)
-
-# 第三步：训练感知 MLP（LOOCV）
-print("🤖 步骤 3/3: 训练感知回归模型...")
-Y_bt = np.stack([
-    bt_results[dim]['beta_scores'] for dim in bt_results.keys()
-], axis=1)
-
-mlp_results = system.train_perceptual_mlp(
-    X=X_features,
-    Y=Y_bt,
-    hidden_dim=16,
-    learning_rate=1e-3,
-    max_epochs=500
-)
-
-# 保存结果
-system.save_results()
-system.generate_publication_figures(
-    predictions=mlp_results['joint']['predictions'],
-    actuals=mlp_results['joint']['actual'],
-    correlations=mlp_results['joint']['correlations'],
-    rmse_values=mlp_results['joint']['rmse']
-)
+# 使用 main_pipeline.py 中的完整流程或手动调用：
+# result = system.run_full_pipeline(
+#     comparison_csv='./data/comparison_data.csv'
+# )
 
 print(f"✅ 完成！结果保存在 {system.output_dir}")
-print(f"📈 平均相关性: {mlp_results['joint']['correlations'].mean():.3f}")
 ```
 
 **4. 查看结果**

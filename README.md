@@ -116,178 +116,99 @@ code/
 pip install -r requirements.txt
 ```
 
-### 2️⃣ 运行主管道（端到端）
+### 2️⃣ 准备数据
+
+系统需要两类输入：
+- 音频文件目录（WAV格式）
+- 配对比较数据 CSV（dimension, sample_i, sample_j, result）
+
+**系统自动计算：** BT 分值从配对比较数据自动拟合计算
+
+### 3️⃣ 运行主管道（端到端）
 
 ```bash
-python main_pipeline.py
+python main_pipeline.py \
+  --audio-dir ./audio_samples \
+  --comparison-file ./data/comparison_data.csv \
+  --sample-count 24
 ```
 
 这将执行：
-- ✅ 拟合 12 个维度的 Davidson-BT 模型
+- ✅ 拟合 12 个维度的 Davidson-BT 模型，计算主观分值
 - ✅ 向量化提取 IACC/ILD/频谱/RMS 特征
 - ✅ 使用 LOOCV 训练感知 MLP
 - ✅ 自动生成 AES 论文级图表（results/figures）
-
-### 3️⃣ 生成论文级可视化图表（可选）
-
-```bash
-# 从已保存的结果重新生成图表
-python generate_figures.py --mode from-results --results-dir ./results
-```
-
-生成的图表包括：
-- 📊 BT分值对比（双耳vs立体声）
-- 📈 预测准确性散点图（含 4x3 网格）
-- 📊 各维度性能柱状图
 
 ---
 
 ## 🎯 使用自己的数据（详细指南）
 
 ### 0️⃣ 数据要求一览
-- 样本数必须一致：配对比较矩阵的尺寸 (N×N) 与音频文件数量 N 完全匹配。
-- 维度命名保持一致：使用表格中的 12 个维度名称，或自定义后在代码里同步更新（`PerceptualMLP.PERCEPTUAL_DIM_NAMES`）。
+- 样本数必须一致：配对比较 CSV 的记录数与音频文件数量 N 完全匹配。
+- 维度命名保持一致：使用表格中的 12 个维度名称。
 - 音频格式：建议 44.1 kHz WAV 立体声；若是单声道会自动复制为双声道。
+- **系统自动计算：** BT 分值从配对比较数据拟合得出，不需用户提供
 
 ### 1️⃣ 配对比较数据（主观标注）
-将每个维度的胜/负/平局矩阵写入同一个 JSON 文件。形状均为 (N, N)，对角线为 0，元素为非负整数。
 
-**矩阵含义**：
-- `win[i][j]`：样本 i 相对于样本 j 的**胜利次数**（i 优于 j 的判断次数）
-- `lose[i][j]`：样本 i 相对于样本 j 的**失败次数**（i 劣于 j 的判断次数）
-- `tie[i][j]`：样本 i 与样本 j 的**平局次数**（i ≈ j 的判断次数）
+创建 CSV 文件 `comparison_data.csv`，包含配对比较记录：
 
-这通常来自**配对比较听音测试**：每对样本 (i, j) 被多个听众进行多次比较，统计其中有多少次听众认为 i 优于 j（记入 `win`），多少次认为 i 劣于 j（记入 `lose`），多少次认为两者相近（记入 `tie`）。
-
-**例解**：
-```
-win[0][1] = 2   → 在样本对 (0, 1) 中，样本 0 在"明亮度"上有 2 次被评为更亮
-lose[0][1] = 1  → 同一维度同一对，样本 0 有 1 次被评为不够亮
-tie[0][1] = 0   → 没有"相当"的评价（即 0+1+0=1 次总判断）
+```csv
+dimension,sample_i,sample_j,result
+Brightness,0,1,win
+Brightness,0,2,lose
+Brightness,1,2,tie
+Fullness/Thickness,0,1,win
+...
 ```
 
-```json
-{
-  "Brightness": {
-    "win":  [[0,2,1],[1,0,2],[2,1,0]],
-    "lose": [[0,1,2],[2,0,1],[1,2,0]],
-    "tie":  [[0,0,0],[0,0,1],[0,1,0]]
-  },
-  "Clarity": {
-    "win":  [[0,1,0],[2,0,1],[1,2,0]],
-    "lose": [[0,2,1],[1,0,2],[0,1,0]],
-    "tie":  [[0,0,1],[0,0,0],[1,0,0]]
-  }
-  // 其余维度同样结构，共 12 个维度
-}
-```
-
-**对称性提示**：矩阵不必严格对称。`win[i][j]` 通常与 `lose[j][i]` 接近（反映的是同一批判断的相反视角），但不一定相等。
-
-**示例解读（以 Brightness 维度为例）**：对样本对 $(0,1)$ 的判断结果是 `win/lose/tie = 2/1/0`，表示 3 次听音里有 2 人觉得样本 0 更亮、1 人觉得样本 0 更暗、0 人认为两者接近。
-
-**针对 3 类 × 4 原始信号 × 2 处理方式（共 24 条音频）的填写示例**：
-
-1. **音频顺序**（按"类别-原信号-处理"展开），保证索引与矩阵行/列一致：
-   - 类 A：`sig1_A, sig1_B, sig2_A, sig2_B, sig3_A, sig3_B, sig4_A, sig4_B` （索引 0-7）
-   - 类 B：`sig5_A, sig5_B, …, sig8_B` （索引 8-15）
-   - 类 C：`sig9_A, sig9_B, …, sig12_B` （索引 16-23）
-
-2. **矩阵填写特点**：听测只比较"同一原信号的 A/B 处理方式"，因此为**稀疏矩阵**（大部分为 0）。
-   - 原信号 1：索引 0(A) 与 1(B)。若 6 人听测：4 人选 A、1 人选 B、1 人认为无区别，则：
-     - `win[0][1] = 4`（A 胜）、`lose[0][1] = 1`（A 负）、`tie[0][1] = 1`（平）
-     - `win[1][0] = 1`、`lose[1][0] = 4`、`tie[1][0] = 1`（反向视角）
-     - 其他所有位置（如 `win[0][2]`, `win[0][3]` 等）都是 0
-   - 原信号 2-12：相同规则，各占 2 列（索引 i 与 i+1）
-   
-3. **最终数据结构**：
-   ```json
-   {
-     "Brightness": {
-       "win":  [[0,4,0,0,0,0,...], [1,0,0,0,0,0,...], [0,0,0,3,0,0,...], ...],
-       "lose": [[0,1,0,0,0,0,...], [4,0,0,0,0,0,...], [0,0,0,2,0,0,...], ...],
-       "tie":  [[0,1,0,0,0,0,...], [1,0,0,0,0,0,...], [0,0,0,1,0,0,...], ...]
-     },
-     "Clarity": { "win": [...], "lose": [...], "tie": [...] },
-     "Spectral_Balance": { ... },
-     ...
-   }
-   ```
-   每个 `win/lose/tie` 都是 24×24 矩阵。
-
-**对称性提示**：矩阵不必严格对称。`win[i][j]` 通常与 `lose[j][i]` 接近（反映的是同一批判断的相反视角），但不一定相等。
-
-加载后应得到 `comparison_data[dim]['win_matrix'].shape == (N, N)`，`lose_matrix`、`tie_matrix` 同样大小。
+**字段说明**：
+- `dimension`: 12 个感知维度之一
+- `sample_i`, `sample_j`: 样本索引 (0-based)
+- `result`: 比较结果 (`win` = sample_i 优于 sample_j, `lose` = sample_i 劣于 sample_j, `tie` = 相当)
 
 ### 2️⃣ 音频文件（客观输入）
 
-提供音频文件列表 `audio_files`，按顺序与矩阵的 N 个样本一一对应（索引 0 对应矩阵第 0 行/列）。**顺序必须与矩阵保持一致**。
+将 N 个音频文件按顺序放置在目录中，顺序与比较 CSV 中的样本索引对应。
 
-例如 24 条音频的顺序：
-```python
-audio_files = [
-    "./audio/class_A_sig1_A.wav",     # 索引 0 - 第一个 A/B 对
-    "./audio/class_A_sig1_B.wav",     # 索引 1
-    "./audio/class_A_sig2_A.wav",     # 索引 2 - 第二个 A/B 对
-    "./audio/class_A_sig2_B.wav",     # 索引 3
-    # ... 继续到索引 23
-]
+### 3️⃣ 运行端到端流程（CLI 方式）
+
+```bash
+python main_pipeline.py \
+  --audio-dir ./audio_samples \
+  --comparison-file ./data/comparison_data.csv \
+  --output-dir ./results \
+  --sample-count 24 \
+  --use-v2-features \
+  --device cpu
 ```
 
-**关键检查**：若 `win[3][7]` 有值（比如处理方式的对比结果），说明第 3 和第 7 条音频被比较过，对应的是 `audio_files[3]` 和 `audio_files[7]`。
+或者使用 Python API：
 
-### 3️⃣ 运行端到端流程（完整示例）
 ```python
-import json
-import numpy as np
 from main_pipeline import SpatialAudioPerceptualSystem
+import numpy as np
 
-# ===== 第一步：准备数据 =====
-# 读取配对比较 JSON（12 个维度，24×24 矩阵）
-with open("./comparison.json", "r") as f:
-    comparison_data = json.load(f)
-
-# 24 条音频文件列表（顺序与矩阵行/列对应）
-audio_files = [
-    "./audio/class_A_sig1_A.wav", "./audio/class_A_sig1_B.wav",
-    "./audio/class_A_sig2_A.wav", "./audio/class_A_sig2_B.wav",
-    # ... 继续到 24 条
-]
-
-# ===== 第二步：初始化系统 =====
+# 初始化系统
 system = SpatialAudioPerceptualSystem(
-    audio_dir="./audio",
+    audio_dir="./audio_samples",
     output_dir="./results",
     device="cuda"  # 或 "cpu"
 )
 
-# ===== 第三步：三阶段处理 =====
-# 1) 拟合 BT 模型（提取感知分值）
-bt_results = system.fit_bt_models(comparison_data)
+# 系统自动执行完整管道
+# - 读取配对比较 CSV
+# - 拟合 BT 模型计算感知分值
+# - 提取音频特征
+# - 训练 MLP 模型
+# - 生成可视化结果
+```
 
-# 2) 特征提取（计算客观特征）
-X_features = system.extract_audio_features(audio_files)
+更多详细信息请参考 [USAGE_GUIDE.md](USAGE_GUIDE.md)。
 
-# 3) 感知 MLP + LOOCV（建立映射）
-Y_bt = np.stack([
-    bt_results[dim]['beta_scores'] for dim in bt_results.keys()
-], axis=1)
+---
 
-mlp_results = system.train_perceptual_mlp(
-    X=X_features,
-    Y=Y_bt,
-    hidden_dim=16,
-    learning_rate=1e-3,
-    max_epochs=500,
-    train_single_dims=False
-)
-
-# ===== 第四步：保存结果 =====
-system.save_results()
-system.generate_publication_figures(
-    predictions=mlp_results['joint']['predictions'],
-    actuals=mlp_results['joint']['actual'],
-    correlations=mlp_results['joint']['correlations'],
+## 📊 输出结果说明
     rmse_values=mlp_results['joint']['rmse']
 )
 
