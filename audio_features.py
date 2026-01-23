@@ -116,70 +116,86 @@ class AudioFeatureExtractor:
         elif y.shape[0] != 2:
             raise ValueError(f"期望 2 个通道，得到 {y.shape[0]}")
         
-        # 使用滑动窗口提取特征
-        n_frames = 1 + (y.shape[1] - self.window_size) // self.hop_length
-        
-        # 初始化特征数组
-        iacc_frames = []
-        ild_frames = []
-        spec_centroid_frames = []
-        spec_flatness_frames = []
-        rms_energy_frames = []
-        
-        # 处理每一帧
-        for frame_idx in range(n_frames):
-            start_idx = frame_idx * self.hop_length
-            end_idx = start_idx + self.window_size
-            
-            if end_idx > y.shape[1]:
-                break
-            
-            frame_left = y[0, start_idx:end_idx]
-            frame_right = y[1, start_idx:end_idx]
-            
-            # 1. IACC (互相关系数)
-            iacc = self._compute_iacc(frame_left, frame_right)
-            iacc_frames.append(iacc)
-            
-            # 2. ILD (电平差)
-            ild = self._compute_ild(frame_left, frame_right)
-            ild_frames.append(ild)
-            
-            # 3. 从缩混计算频谱特征
-            downmix = (frame_left + frame_right) / 2
-            spec_centroid = librosa.feature.spectral_centroid(y=downmix, sr=self.sr)[0, 0]
-            spec_flatness = librosa.feature.spectral_flatness(y=downmix)[0, 0]
-            rms_energy = librosa.feature.rms(y=downmix)[0, 0]
-            
-            spec_centroid_frames.append(spec_centroid)
-            spec_flatness_frames.append(spec_flatness)
-            rms_energy_frames.append(rms_energy)
-        
+        # 使用滑动窗口提取特征（向量化实现）
+        total_len = y.shape[1]
+        if total_len < self.window_size:
+            raise ValueError(f"音频长度不足一个窗口: {total_len} < {self.window_size}")
+        n_frames = 1 + (total_len - self.window_size) // self.hop_length
+
+        # 构造帧矩阵: 形状 (frame_len, n_frames)
+        # 使用 librosa 的帧化保持与 hop_length 对齐
+        left = y[0]
+        right = y[1]
+        frames_L = librosa.util.frame(left, frame_length=self.window_size, hop_length=self.hop_length)
+        frames_R = librosa.util.frame(right, frame_length=self.window_size, hop_length=self.hop_length)
+
+        # 1) ILD：每帧 RMS 比值的 dB
+        rms_L = np.sqrt(np.mean(frames_L ** 2, axis=0)) + 1e-8
+        rms_R = np.sqrt(np.mean(frames_R ** 2, axis=0)) + 1e-8
+        ild_frames = 20.0 * np.log10(rms_L / rms_R)
+
+        # 2) IACC：±1ms 范围最大相关系数（向量化按延迟循环，帧并行）
+        max_delay_samples = int(1.0 * self.sr / 1000)
+        # 归一化每帧
+        norm_L = (frames_L - frames_L.mean(axis=0, keepdims=True)) / (frames_L.std(axis=0, keepdims=True) + 1e-8)
+        norm_R = (frames_R - frames_R.mean(axis=0, keepdims=True)) / (frames_R.std(axis=0, keepdims=True) + 1e-8)
+        # 收集各延迟相关系数，形状 (n_delays, n_frames)
+        corr_stack = []
+        for d in range(-max_delay_samples, max_delay_samples + 1):
+            if d >= 0:
+                # 对齐后计算均值相关
+                prod = norm_L[: self.window_size - d, :] * norm_R[d: self.window_size, :]
+            else:
+                prod = norm_L[-d: self.window_size, :] * norm_R[: self.window_size + d, :]
+            corr_stack.append(prod.mean(axis=0))
+        corr_stack = np.stack(corr_stack, axis=0)
+        iacc_frames = np.clip(np.max(np.abs(corr_stack), axis=0), 0.0, 1.0)
+
+        # 3) 频谱特征：使用 STFT 对齐窗口/跳步
+        downmix = (left + right) * 0.5
+        # STFT 并用特征函数（center=False 保持与帧对齐）
+        S = librosa.stft(downmix, n_fft=self.window_size, hop_length=self.hop_length, center=False)
+        mag = np.abs(S)
+        spec_centroid_series = librosa.feature.spectral_centroid(S=mag, sr=self.sr)[0]
+        spec_flatness_series = librosa.feature.spectral_flatness(S=mag)[0]
+        rms_energy_series = librosa.feature.rms(S=mag)[0]
+
+        # 如果帧数因边界差异略有不同，进行安全截断对齐
+        target_frames = n_frames
+        def _align(x):
+            return x[:target_frames] if x.shape[0] >= target_frames else np.pad(x, (0, target_frames - x.shape[0]), mode='edge')
+
+        iacc_frames = _align(iacc_frames)
+        ild_frames = _align(ild_frames)
+        spec_centroid_frames = _align(spec_centroid_series)
+        spec_flatness_frames = _align(spec_flatness_series)
+        rms_energy_frames = _align(rms_energy_series)
+
         # 聚合统计
         features = {
             # IACC 特征
-            'iacc_mean': np.mean(iacc_frames),
-            'iacc_std': np.std(iacc_frames),
-            
+            'iacc_mean': float(np.mean(iacc_frames)),
+            'iacc_std': float(np.std(iacc_frames)),
+
             # ILD 特征
-            'ild_mean': np.mean(ild_frames),
-            'ild_std': np.std(ild_frames),
-            
+            'ild_mean': float(np.mean(ild_frames)),
+            'ild_std': float(np.std(ild_frames)),
+
             # 频谱质心 (明亮度)
-            'spec_centroid_mean': np.mean(spec_centroid_frames),
-            'spec_centroid_std': np.std(spec_centroid_frames),
-            
+            'spec_centroid_mean': float(np.mean(spec_centroid_frames)),
+            'spec_centroid_std': float(np.std(spec_centroid_frames)),
+
             # 频谱平坦度 (音调 vs 噪声样)
-            'spec_flatness_mean': np.mean(spec_flatness_frames),
-            'spec_flatness_std': np.std(spec_flatness_frames),
-            
+            'spec_flatness_mean': float(np.mean(spec_flatness_frames)),
+            'spec_flatness_std': float(np.std(spec_flatness_frames)),
+
             # RMS 能量
-            'rms_energy_mean': np.mean(rms_energy_frames),
-            'rms_energy_std': np.std(rms_energy_frames),
+            'rms_energy_mean': float(np.mean(rms_energy_frames)),
+            'rms_energy_std': float(np.std(rms_energy_frames)),
         }
-        
-        logger.info(f"从 {audio_path} 提取了 {len(iacc_frames)} 帧")
-        
+
+        logger.info(f"从 {audio_path} 提取了 {int(target_frames)} 帧 (向量化)")
+
         return features
     
     def _compute_iacc(self, left: np.ndarray, right: np.ndarray, max_delay_ms: float = 1.0) -> float:

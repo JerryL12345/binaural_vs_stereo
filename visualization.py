@@ -205,6 +205,59 @@ class AESVisualization:
         plt.savefig(self.output_dir / save_name, format='pdf')
         logger.info(f"已保存: {save_name}")
         plt.close()
+
+    def plot_prediction_grid(
+        self,
+        predictions: np.ndarray,
+        actuals: np.ndarray,
+        dimension_names: List[str],
+        save_name: str = 'prediction_grid.pdf'
+    ):
+        """
+        生成 4x3 布局的 11 子图散点图，包含 y=x 参考线与线性回归线。
+        超出 11 的维度不绘制，12 宫格剩余格子置空。
+        """
+        n_dims = predictions.shape[1]
+        n_dims_plot = min(11, n_dims)
+
+        fig, axes = plt.subplots(4, 3, figsize=(12, 12), sharex=False, sharey=False)
+        axes = axes.flatten()
+
+        global_min = float(min(np.min(predictions), np.min(actuals)))
+        global_max = float(max(np.max(predictions), np.max(actuals)))
+
+        for i in range(n_dims_plot):
+            ax = axes[i]
+            x = actuals[:, i]
+            y = predictions[:, i]
+
+            # 散点
+            ax.scatter(x, y, s=18, color="#1f77b4", alpha=0.8, edgecolors='none')
+
+            # y=x 参考线
+            ax.plot([global_min, global_max], [global_min, global_max], color="#888888", linestyle='--', linewidth=1)
+
+            # 线性回归线
+            a, b = np.polyfit(x, y, 1)
+            x_line = np.array([global_min, global_max])
+            y_line = a * x_line + b
+            ax.plot(x_line, y_line, color="#d62728", linewidth=1)
+
+            ax.set_title(dimension_names[i] if i < len(dimension_names) else f"Dim {i+1}", fontsize=10)
+            ax.set_xlabel('BT Actual')
+            ax.set_ylabel('MLP Pred')
+            ax.grid(True, alpha=0.3, linestyle='--')
+
+        # 关闭剩余子图（保持 4x3 布局外观）
+        for j in range(n_dims_plot, 12):
+            axes[j].axis('off')
+
+        fig.suptitle('Perceptual Mapping: Predictions vs Actuals (Grid)', fontsize=12)
+        fig.tight_layout(rect=[0, 0.03, 1, 0.97])
+
+        plt.savefig(self.output_dir / save_name, format='pdf')
+        logger.info(f"已保存: {save_name}")
+        plt.close()
     
     def plot_dimension_performance_bar(
         self,
@@ -508,6 +561,9 @@ class AESVisualization:
             self.plot_feature_distribution(features, feature_names)
         
         if predictions is not None and actuals is not None and dimension_names:
+            # 精简要求：优先生成 4x3 的 11 子图散点图
+            self.plot_prediction_grid(predictions, actuals, dimension_names)
+            # 兼容保留：代表性维度精细散点图
             self.plot_prediction_vs_actual(predictions, actuals, dimension_names)
         
         if correlations is not None and rmse_values is not None and dimension_names:
