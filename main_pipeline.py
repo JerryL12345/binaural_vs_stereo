@@ -244,7 +244,7 @@ class SpatialAudioPerceptualSystem:
         )
         
         # 训练联合模型
-        logger.info("\n为所有 11 个维度训练联合模型...")
+        logger.info("\n为所有 12 个维度训练联合模型...")
         joint_results = trainer.train_loocv(X, Y)
         
         self.mlp_results['joint'] = joint_results
@@ -400,43 +400,6 @@ class SpatialAudioPerceptualSystem:
         # 生成所有图表
         visualizer.generate_all_figures(system_results)
         
-        # 生成 3D 感知空间可视化
-        if predictions is not None and dimension_names:
-            try:
-                # PCA 方法的 3D 可视化
-                visualizer.plot_3d_perceptual_space(
-                    predictions=predictions,
-                    dimension_names=dimension_names,
-                    method='pca',
-                    save_name='3d_perceptual_space_pca.pdf'
-                )
-                logger.info("3D PCA 感知空间可视化已生成")
-                
-                # t-SNE 方法的 3D 可视化（可选）
-                # 注：t-SNE 在某些系统上可能有多进程问题，可选择跳过
-                try:
-                    if predictions.shape[0] >= 5:  # t-SNE 需要足够样本数
-                        visualizer.plot_3d_perceptual_space(
-                            predictions=predictions,
-                            dimension_names=dimension_names,
-                            method='tsne',
-                            save_name='3d_perceptual_space_tsne.pdf'
-                        )
-                        logger.info("3D t-SNE 感知空间可视化已生成")
-                except Exception as e:
-                    logger.warning(f"t-SNE 可视化生成失败: {e}")
-                
-                # 3D 相关性热力图
-                visualizer.plot_3d_correlation_heatmap(
-                    predictions=predictions,
-                    dimension_names=dimension_names,
-                    save_name='3d_correlations.pdf'
-                )
-                logger.info("3D 相关性热力图已生成")
-                
-            except Exception as e:
-                logger.warning(f"3D 可视化生成部分失败: {e}")
-        
         logger.info("论文图表生成完成！")
 
 
@@ -498,8 +461,8 @@ if __name__ == '__main__':
     # 拟合 BT 模型
     bt_results = system.fit_bt_models(comparison_data)
     
-    # 为所有 24 个样本、11 个维度生成虚拟 BT 分值（注意：现在是 11 维而不是 12 维）
-    Y_bt = np.random.uniform(0, 100, (24, 11))
+    # 为所有 24 个样本、12 个维度生成虚拟 BT 分值
+    Y_bt = np.random.uniform(0, 100, (24, 12))
     
     # 为所有 24 个样本生成虚拟特征
     X_features = np.random.randn(24, 8)  # 提取 8 个特征

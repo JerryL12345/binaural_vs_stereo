@@ -49,7 +49,8 @@ class PerceptualMLP(nn.Module):
         # Spatial Impression (空间感) - 3 dims
         'envelopment_immersion': 8,  # 3.1 包围感/沉浸感
         'externalization': 9,  # 3.2 声音外化感
-        'reverberation_quality': 10  # 3.3 混响质量
+        'reverberation_quality': 10,  # 3.3 混响质量
+        'spatial_depth': 11  # 3.4 空间深度感
     }
     
     PERCEPTUAL_DIM_NAMES = [
@@ -63,7 +64,8 @@ class PerceptualMLP(nn.Module):
         "Source Depth",
         "Envelopment/Immersion",
         "Externalization",
-        "Reverberation Quality"
+        "Reverberation Quality",
+        "Spatial Depth"
     ]
     
     def __init__(
@@ -71,7 +73,7 @@ class PerceptualMLP(nn.Module):
         input_dim: int,
         hidden_dim: int = 16,
         dropout_rate: float = 0.1,
-        output_dim: int = 11
+        output_dim: int = 12
     ):
         """
         初始化 MLP。

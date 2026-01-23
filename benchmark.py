@@ -218,7 +218,7 @@ class BenchmarkSuite:
         self,
         n_samples: int = 24,
         n_features: int = 12,
-        n_dimensions: int = 11,
+        n_dimensions: int = 12,
         hidden_dim: int = 16
     ) -> Dict:
         """

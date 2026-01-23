@@ -8,11 +8,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 import logging
-from mpl_toolkits.mplot3d import Axes3D
-from sklearn.decomposition import PCA
-from sklearn.manifold import TSNE
 
 logger = logging.getLogger(__name__)
 
@@ -167,19 +164,8 @@ class AESVisualization:
         dimension_names : list
             维度名称
         """
-        # 选择6个代表性维度（动态调整以避免索引越界）
-        n_total_dims = predictions.shape[1]
-        if n_total_dims >= 12:
-            selected_dims = [0, 4, 5, 7, 8, 11]  # 原始 12 维配置
-        else:
-            # 对于 11 维，选择均匀分布的 6 个维度
-            step = max(1, n_total_dims // 6)
-            selected_dims = [i * step for i in range(6) if i * step < n_total_dims]
-            # 如果不足 6 个，补充到 6 个
-            while len(selected_dims) < 6 and len(selected_dims) < n_total_dims:
-                selected_dims.append(len(selected_dims))
-            selected_dims = selected_dims[:6]
-        
+        # 选择6个代表性维度
+        selected_dims = [0, 2, 4, 6, 8, 11]  # 索引（12维配置）
         n_dims = len(selected_dims)
         
         fig, axes = plt.subplots(2, 3, figsize=(12, 8))
@@ -593,150 +579,3 @@ class AESVisualization:
         
         logger.info(f"所有图表已保存到 {self.output_dir}")
         logger.info("="*70)
-    
-    def plot_3d_perceptual_space(
-        self,
-        predictions: np.ndarray,
-        dimension_names: List[str],
-        sample_labels: Optional[List[str]] = None,
-        method: str = 'pca',
-        save_name: str = '3d_perceptual_space.pdf'
-    ) -> None:
-        """
-        绘制 3D 感知空间映射，将 11 维感知空间降维到 3D。
-        
-        参数:
-        -----------
-        predictions : np.ndarray
-            形状 (n_samples, 11) 的预测感知维度
-        dimension_names : list
-            维度名称
-        sample_labels : list, optional
-            样本标签用于着色
-        method : str
-            降维方法: 'pca' 或 'tsne'
-        save_name : str
-            保存文件名
-        """
-        if predictions.shape[0] < 3:
-            logger.warning("样本数过少，无法进行 3D 降维")
-            return
-        
-        if predictions.shape[1] < 3:
-            logger.warning("维度数过少，无法进行 3D 降维")
-            return
-        
-        # 数据标准化
-        predictions_normalized = (predictions - predictions.mean(axis=0)) / (predictions.std(axis=0) + 1e-6)
-        
-        # 降维到 3D
-        if method.lower() == 'pca':
-            reducer = PCA(n_components=3)
-            points_3d = reducer.fit_transform(predictions_normalized)
-            explained_var = reducer.explained_variance_ratio_
-            title_suffix = f"PCA (解释方差: {explained_var.sum():.1%})"
-        elif method.lower() == 'tsne':
-            reducer = TSNE(n_components=3, random_state=42, perplexity=min(30, predictions.shape[0]-1))
-            points_3d = reducer.fit_transform(predictions_normalized)
-            title_suffix = "t-SNE"
-        else:
-            logger.error(f"未知的降维方法: {method}")
-            return
-        
-        # 创建 3D 散点图
-        fig = plt.figure(figsize=(10, 8))
-        ax = fig.add_subplot(111, projection='3d')
-        
-        # 获取颜色映射
-        if sample_labels is not None:
-            unique_labels = list(set(sample_labels))
-            colors = plt.cm.tab10(np.linspace(0, 1, len(unique_labels)))
-            color_map = {label: colors[i] for i, label in enumerate(unique_labels)}
-            point_colors = [color_map[label] for label in sample_labels]
-            
-            # 按标签分组绘制
-            for label, color in color_map.items():
-                mask = np.array(sample_labels) == label
-                ax.scatter(points_3d[mask, 0], points_3d[mask, 1], points_3d[mask, 2],
-                          c=[color], label=label, s=100, alpha=0.7, edgecolors='black', linewidth=1)
-        else:
-            ax.scatter(points_3d[:, 0], points_3d[:, 1], points_3d[:, 2],
-                      c=np.arange(predictions.shape[0]), cmap='viridis', s=100, alpha=0.7,
-                      edgecolors='black', linewidth=1)
-        
-        # 设置标签和标题
-        ax.set_xlabel(f'维度 1', fontsize=11)
-        ax.set_ylabel(f'维度 2', fontsize=11)
-        ax.set_zlabel(f'维度 3', fontsize=11)
-        ax.set_title(f'感知空间 3D 映射 ({title_suffix})', fontsize=12, fontweight='bold')
-        
-        if sample_labels is not None:
-            ax.legend(loc='upper right', fontsize=10)
-        
-        # 旋转视角以获得最佳观看效果
-        ax.view_init(elev=20, azim=45)
-        
-        plt.tight_layout()
-        plt.savefig(self.output_dir / save_name, format='pdf', dpi=300, bbox_inches='tight')
-        plt.close()
-        
-        logger.info(f"已保存 3D 感知空间图: {save_name}")
-    
-    def plot_3d_correlation_heatmap(
-        self,
-        predictions: np.ndarray,
-        dimension_names: List[str],
-        save_name: str = '3d_correlations.pdf'
-    ) -> None:
-        """
-        绘制感知维度之间的 3D 相关性热力图（使用 3 个主要维度）。
-        
-        参数:
-        -----------
-        predictions : np.ndarray
-            形状 (n_samples, 11) 的预测感知维度
-        dimension_names : list
-            维度名称
-        save_name : str
-            保存文件名
-        """
-        # PCA 获取前 3 个主成分
-        pca = PCA(n_components=min(3, predictions.shape[1]))
-        predictions_pca = pca.fit_transform(predictions)
-        
-        # 创建 3D 散点图，每个维度代表一个方向
-        fig = plt.figure(figsize=(12, 5))
-        
-        # 子图 1: 前 3 个主成分的 3D 散点图
-        ax1 = fig.add_subplot(121, projection='3d')
-        scatter = ax1.scatter(predictions_pca[:, 0], predictions_pca[:, 1], predictions_pca[:, 2],
-                            c=np.arange(predictions.shape[0]), cmap='viridis', s=100, alpha=0.7,
-                            edgecolors='black', linewidth=1)
-        ax1.set_xlabel(f'PC1 ({pca.explained_variance_ratio_[0]:.1%})', fontsize=10)
-        ax1.set_ylabel(f'PC2 ({pca.explained_variance_ratio_[1]:.1%})', fontsize=10)
-        if predictions_pca.shape[1] > 2:
-            ax1.set_zlabel(f'PC3 ({pca.explained_variance_ratio_[2]:.1%})', fontsize=10)
-        ax1.set_title('前 3 个主成分', fontsize=11, fontweight='bold')
-        ax1.view_init(elev=20, azim=45)
-        
-        # 子图 2: 相关系数矩阵热力图（针对所有 11 个维度）
-        ax2 = fig.add_subplot(122)
-        corr_matrix = np.corrcoef(predictions.T)
-        im = ax2.imshow(corr_matrix, cmap='RdBu_r', vmin=-1, vmax=1, aspect='auto')
-        
-        # 设置刻度标签
-        tick_positions = np.arange(len(dimension_names))
-        ax2.set_xticks(tick_positions)
-        ax2.set_yticks(tick_positions)
-        ax2.set_xticklabels([name[:8] for name in dimension_names], rotation=45, fontsize=8)
-        ax2.set_yticklabels([name[:8] for name in dimension_names], fontsize=8)
-        ax2.set_title('感知维度相关系数', fontsize=11, fontweight='bold')
-        
-        # 添加颜色条
-        cbar = plt.colorbar(im, ax=ax2, label='相关系数')
-        
-        plt.tight_layout()
-        plt.savefig(self.output_dir / save_name, format='pdf', dpi=300, bbox_inches='tight')
-        plt.close()
-        
-        logger.info(f"已保存 3D 相关性热力图: {save_name}")
