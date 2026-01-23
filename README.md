@@ -329,8 +329,10 @@ $$\mathbf{h} = \text{ReLU}(\mathbf{W}_1 \mathbf{x} + \mathbf{b}_1), \quad \mathb
 
 $$\hat{\mathbf{y}} = \text{Dropout}(\mathbf{h}, p=0.1) \mathbf{W}_2 + \mathbf{b}_2, \quad \mathbf{W}_2 \in \mathbb{R}^{12 \times 16}$$
 
-**输入**：$\mathbf{x} \in \mathbb{R}^8$（8维特征）  
-**输出**：$\hat{\mathbf{y}} \in \mathbb{R}^{12}$（12维感知维度预测）
+**输入**：
+$\mathbf{x} \in \mathbb{R}^8$（8维特征）  
+**输出**：
+$\hat{\mathbf{y}} \in \mathbb{R}^{12}$（12维感知维度预测）
 
 **损失函数**（均方误差）：
 
@@ -348,7 +350,8 @@ $$r_{\text{Pearson}} = \frac{\sum_{i=1}^{N}(\hat{y}_{-i} - \bar{\hat{y}}_{\setmi
 
 **评估指标**：
 - **Pearson $r$**：线性相关性（范围 $[-1, 1]$）
-- **RMSE**：$\sqrt{\frac{1}{N}\sum_{i=1}^{N}(\hat{y}_i - y_i)^2}$，单位为百分制分数
+- **RMSE**：
+- $\sqrt{\frac{1}{N}\sum_{i=1}^{N}(\hat{y}_i - y_i)^2}$，单位为百分制分数
 
 ## 📋 输出说明
 
