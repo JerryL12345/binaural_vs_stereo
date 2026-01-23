@@ -1,0 +1,2 @@
+[console_scripts]
+spatial-audio-pipeline = main_pipeline:main

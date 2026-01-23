@@ -21,6 +21,12 @@ import json
 # Import custom modules
 from davidson_bt_model import DavidsonBTExtended
 from audio_features import AudioFeatureExtractor
+try:
+    from audio_features_v2 import PsychoacousticFeatureExtractor
+    HAS_V2 = True
+except ImportError:
+    HAS_V2 = False
+    logger.warning("audio_features_v2 模块不可用，将使用 v1 特征提取器")
 from perceptual_mlp import PerceptualMLPTrainer, PerceptualMLP
 from visualization import AESVisualization
 
@@ -42,7 +48,8 @@ class SpatialAudioPerceptualSystem:
         audio_dir: str,
         output_dir: str = './results',
         sr: int = 44100,
-        device: str = 'cpu'
+        device: str = 'cpu',
+        use_v2_features: bool = True
     ):
         """
         初始化系统。
@@ -57,6 +64,8 @@ class SpatialAudioPerceptualSystem:
             采样率
         device : str
             'cpu' 或 'cuda'
+        use_v2_features : bool
+            是否使用新的心理声学特征提取器 (v2)
         """
         self.audio_dir = Path(audio_dir)
         self.output_dir = Path(output_dir)
@@ -64,9 +73,18 @@ class SpatialAudioPerceptualSystem:
         
         self.sr = sr
         self.device = device
+        self.use_v2_features = use_v2_features and HAS_V2
         
         # 初始化特征提取器
-        self.feature_extractor = AudioFeatureExtractor(sr=sr, device=device)
+        if self.use_v2_features:
+            logger.info("使用 v2 心理声学特征提取器")
+            self.feature_extractor = PsychoacousticFeatureExtractor(
+                sr=sr, 
+                device=device
+            )
+        else:
+            logger.info("使用 v1 基础特征提取器")
+            self.feature_extractor = AudioFeatureExtractor(sr=sr, device=device)
         
         # 结果存储
         self.bt_scores = {}
@@ -77,6 +95,7 @@ class SpatialAudioPerceptualSystem:
         logger.info(f"  音频目录: {self.audio_dir}")
         logger.info(f"  输出目录: {self.output_dir}")
         logger.info(f"  设备: {device}")
+        logger.info(f"  特征提取器版本: {'v2 (Psychoacoustic)' if self.use_v2_features else 'v1 (Basic)'}")
     
     def fit_bt_models(
         self,
@@ -380,6 +399,37 @@ class SpatialAudioPerceptualSystem:
         
         # 生成所有图表
         visualizer.generate_all_figures(system_results)
+        
+        # 生成 3D 感知空间可视化
+        if predictions is not None and dimension_names:
+            try:
+                # PCA 方法的 3D 可视化
+                visualizer.plot_3d_perceptual_space(
+                    predictions=predictions,
+                    dimension_names=dimension_names,
+                    method='pca',
+                    save_name='3d_perceptual_space_pca.pdf'
+                )
+                
+                # t-SNE 方法的 3D 可视化
+                if predictions.shape[0] >= 5:  # t-SNE 需要足够样本数
+                    visualizer.plot_3d_perceptual_space(
+                        predictions=predictions,
+                        dimension_names=dimension_names,
+                        method='tsne',
+                        save_name='3d_perceptual_space_tsne.pdf'
+                    )
+                
+                # 3D 相关性热力图
+                visualizer.plot_3d_correlation_heatmap(
+                    predictions=predictions,
+                    dimension_names=dimension_names,
+                    save_name='3d_correlations.pdf'
+                )
+                
+                logger.info("3D 感知空间可视化已生成")
+            except Exception as e:
+                logger.warning(f"3D 可视化生成失败: {e}")
         
         logger.info("论文图表生成完成！")
 
