@@ -300,11 +300,15 @@ $$\text{ILD}_f = 20 \log_{10} \frac{|L_f|}{|R_f|} \quad (\text{dB}), \quad f \in
 
 ### 📈 3. 频谱特征表示
 
-Mel-scale 能量谱 $S_{\text{mel}}(f_{\text{mel}})$ 计算统计量：
+基于 Mel 尺度能量谱 $S$ 计算两个关键统计量：
 
-$$\text{Centroid} = \frac{\sum f_{\text{mel}} \cdot S_{\text{mel}}(f_{\text{mel}})}{\sum S_{\text{mel}}(f_{\text{mel}})}$$
+**频谱质心** (Central Frequency):
 
-$$\text{Flatness} = \exp\left(\frac{1}{K}\sum \log S_{\text{mel}}\right) \bigg/ \left(\frac{1}{K}\sum S_{\text{mel}}\right)$$
+$$C = \frac{\sum f_i \cdot S_i}{\sum S_i}$$
+
+**频谱平坦度** (Spectral Flatness):
+
+$$F = \frac{\sqrt[N]{\prod S_i}}{\frac{1}{N}\sum S_i}$$
 
 **聚合**（1s 窗口）：
 
