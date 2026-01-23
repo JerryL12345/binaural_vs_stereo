@@ -167,8 +167,19 @@ class AESVisualization:
         dimension_names : list
             维度名称
         """
-        # 选择6个代表性维度
-        selected_dims = [0, 4, 5, 7, 8, 11]  # 索引
+        # 选择6个代表性维度（动态调整以避免索引越界）
+        n_total_dims = predictions.shape[1]
+        if n_total_dims >= 12:
+            selected_dims = [0, 4, 5, 7, 8, 11]  # 原始 12 维配置
+        else:
+            # 对于 11 维，选择均匀分布的 6 个维度
+            step = max(1, n_total_dims // 6)
+            selected_dims = [i * step for i in range(6) if i * step < n_total_dims]
+            # 如果不足 6 个，补充到 6 个
+            while len(selected_dims) < 6 and len(selected_dims) < n_total_dims:
+                selected_dims.append(len(selected_dims))
+            selected_dims = selected_dims[:6]
+        
         n_dims = len(selected_dims)
         
         fig, axes = plt.subplots(2, 3, figsize=(12, 8))
