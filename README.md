@@ -53,18 +53,21 @@
 │                                                    │
 │  🎵 STAGE 2: Feature Representation Learning      │
 │  ├─ Input: Binaural/Stereo audio (44.1 kHz)       │
-│  ├─ Extraction: 8-dimensional feature vectors     │
-│  │   • Binaural: IACC, ILD (time-domain)          │
-│  │   • Spectral: Centroid, Flatness (frequency)   │
-│  │   • Aggregation: μ, σ over 1s windows          │
-│  ├─ Framework: Librosa + PyTorch GPU              │
-│  └─ Output: X ∈ ℝ^(N×8)                          │
+│  ├─ Extraction: 60+ dimensional feature vectors   │
+│  │   • Binaural: IACC, ILD, MSC, ITD (time)       │
+│  │   • Band features: Frequency bands (4×3 dims)  │
+│  │   • Spectral: Centroid, Flatness, Mid/Side     │
+│  │   • Psychoacoustic: A-weighting (12 dims)      │
+│  ├─ Framework: Librosa + SciPy + PyTorch GPU      │
+│  └─ Output: X ∈ ℝ^(N×60+)                         │
 │                                                    │
 │  🧠 STAGE 3: Perception Regression Model          │
 │  ├─ Model: Single-hidden-layer MLP                │
 │  │   f(x) = σ(W₁x + b₁)W₂ + b₂, dim(h)=16       │
 │  ├─ Training: Leave-One-Out Cross-Validation      │
 │  ├─ Outputs: 12 perceptual dimensions             │
+│  │   (Timbral Quality, Localization, Spatial)     │
+│  ├─ Optional: Category-aware training (KMeans)    │
 │  ├─ Evaluation: Pearson r, RMSE per dimension     │
 │  └─ Result: ŷ ∈ ℝ^(N×12)                         │
 │                                                    │
@@ -99,10 +102,12 @@ code/
 │   └── visualization.py          📈 AES 论文级可视化
 │
 ├── 🔧 集成
-│   └── main_pipeline.py          主管道集成器（端到端）
+│   └── main_pipeline.py          集成器（端到端）
 │
 ├── 📚 文档
-│   └── README.md                 本文件
+│   ├── README.md                 本文件（项目主文档）
+│   ├── FEATURES.md               特征详细说明（60+ 维，含公式）
+│   └── USAGE_GUIDE.md            使用指南
 │
 └── ⚙️ 配置
   └── requirements.txt          依赖包列表
@@ -138,6 +143,41 @@ python main_pipeline.py \
 - ✅ 向量化提取 IACC/ILD/频谱/RMS 特征
 - ✅ 使用 LOOCV 训练感知 MLP
 - ✅ 自动生成 AES 论文级图表（results/figures）
+
+---
+
+## 📖 特征详细说明
+
+> **👉 详见 [`FEATURES.md`](./FEATURES.md)**
+
+本系统提取 **60+ 维客观特征**，分为以下类别：
+
+| 类别 | 维度数 | 说明 |
+|-----|--------|------|
+| **基础双耳线索** | 12 | IACC、ILD、MSC、ITD 及其统计特征 |
+| **频带特征** | 16 | 分频 IACC/MSC/ITD/ILD（4频段×4类型） |
+| **早晚期特征** | 4 | 早期能量比、晚期能量、晚期IACC、衰减 |
+| **频谱特征** | 12 | 谱质心、谱平坦度、Mid/Side、包络相关 |
+| **心理声学特征** | 12 | A-加权分频能量与IACC |
+| **其他统计特征** | 7 | RMS、扩散度、相干性、能量统计 |
+
+### 特征与主观维度的对应
+
+`FEATURES.md` 详细说明了每个特征的含义、计算公式，以及与 12 个主观感知维度的关系：
+
+- **音质感知** (4): Brightness、Fullness/Thickness、Clarity、Spectral Balance
+- **定位感知** (4): Localization Precision、Movement Continuity、Source Width、Source Depth
+- **空间感知** (4): Envelopment/Immersion、Externalization、Reverberation Quality、Reverberation Energy
+
+### 快速查询
+
+```python
+from audio_features import AudioFeatureExtractor
+
+extractor = AudioFeatureExtractor(sr=44100)
+print(extractor.feature_names)  # 所有 63 维特征名称
+print(f"总特征数: {extractor.n_features}")
+```
 
 ---
 
@@ -179,7 +219,8 @@ python main_pipeline.py \
   --comparison-file ./data/comparison_data.csv \
   --output-dir ./results \
   --sample-count 24 \
-  --use-v2-features \
+  # 可选：使用类别标签的条件训练
+  # categories=np.array([0,1,2,0,1,...]) \
   --device cpu
 ```
 
@@ -457,134 +498,90 @@ X_features = system.extract_audio_features(audio_files)
 
 ## 🔄 版本历史
 
-### v2.0.0 - 心理声学特征提取升级（2025-01-22）
+### v2.0.0 - 统一的多维特征提取与分类支持（2025-01-27）
 
 #### 🎯 核心改进
 
 | 功能模块 | v1.0 | v2.0 | 改进说明 |
 |--------|------|------|--------|
-| **A-计权滤波** | 简化型 (单HP滤波) | **ISO 226:2003 级联滤波** | 20.6Hz HP + 12.5kHz LP 双滤波器设计，准确模拟人类听觉特性 |
-| **特征维度** | 8维 (基础) | 12维 (扩展) | 新增高/低频段分离的 IACC/ILD (↑4维) |
-| **感知维度** | 12维 | **11维** | 移除"混响能量"，精简到核心 11 个感知维度 |
-| **频率分析** | 单一频段 | 双频段分离 | <500Hz (包络感知) + >500Hz (定位感知) 分离 |
-| **降维可视化** | - | **✅ 支持** | PCA/t-SNE 3D 感知空间映射 + 相关性热力图 |
-| **性能基准** | - | **✅ 完整套件** | 特征提取 v1/v2 对比、ML管道性能、完整系统评估 |
+| **特征维度** | 8 维 | **60+ 维** | 整合所有空间特征、早晚期、频谱、心理声学 |
+| **提取器架构** | v1/v2 分散 | **统一类** | 单一 AudioFeatureExtractor，无代码分支 |
+| **感知维度** | 11 维 | **12 维** | 添加"混响能量"维度 |
+| **分类支持** | ❌ 无 | **✅ 有** | KMeans 自动聚类 + 有标签直接使用 |
+| **降维可视化** | - | **✅ 支持** | 感知空间映射、特征相关性 |
+| **文档** | - | **✅ FEATURES.md** | 60+ 特征详细说明与公式 |
 
 #### 📊 技术细节
 
-**特征提取升级 (audio_features_v2.py)**
+**统一的特征提取 (AudioFeatureExtractor)**
 
-新增 `PsychoacousticFeatureExtractor` 类，实现心理声学标准：
+60+ 维特征集成在单一类中：
+
+```
+1. 基础双耳线索 (12 维): IACC/ILD/MSC/ITD 统计
+2. 频带特征 (16 维): 4 频段 × (IACC/MSC/ITD/ILD)
+3. 早晚期特征 (4 维): 能量比、晚期 IACC、衰减
+4. 频谱特征 (12 维): 质心、平坦度、Mid/Side、包络
+5. 心理声学 (12 维): A-加权分频能量与相关性
+6. 其他统计 (8 维): RMS、扩散度、相干性
+
+总计：60+ 维特征向量
+```
+
+**分类感知训练 (PerceptualMLPTrainer)**
 
 ```python
-# 特征构成 (12维)
-特征 = [
-    IACC_低频_均值, IACC_低频_标准差,        # 低频间相关性 (包络)
-    IACC_高频_均值, IACC_高频_标准差,        # 高频间相关性 (定位)
-    ILD_标准差_左右,                        # 水平面定位线索
-    频谱质心_A权,                          # 亮度感知 (A-weighted)
-    频谱质心_标准差,                       # 亮度变化
-    频谱平坦性_均值,                       # 音色复杂度
-    频谱平坦性_标准差,                     # 音色变化
-    能量_RMS_均值,                         # 听觉响度
-    能量_RMS_标准差                        # 动态范围
-]
+# 自动 KMeans 聚类（3 簇）
+results = trainer.train_loocv(X, Y)
+
+# 或使用有标签数据
+categories = np.array([0, 1, 2, 0, 1, ...])
+results = trainer.train_loocv(X, Y, categories=categories)
+
+# 返回值包含类别信息
+print(results['categories_inferred'])  # True/False
 ```
 
-**感知维度调整 (perceptual_mlp.py)**
+#### 📚 文档补充
 
-```python
-# 11个核心感知维度 (v2.0)
-PERCEPTUAL_DIM_NAMES = [
-    # 音色维度 (4)
-    '亮度', '饱满度', '清晰度', '频谱平衡',
-    # 定位维度 (4)
-    '定位精度', '运动连续性', '声源宽度', '声源深度',
-    # 空间维度 (3)
-    '包围感', '外化感', '混响质量'
-]
-```
+新增 `FEATURES.md` 详细说明：
+- 60+ 特征的分组与含义
+- 与 12 个主观维度的对应关系
+- 数学公式（IACC/MSC/ITD/ILD 等）
+- 使用指南与参数说明
 
-#### 🎨 3D 可视化新功能
+#### 🔧 代码简化
 
-新增 `plot_3d_perceptual_space()` 和 `plot_3d_correlation_heatmap()`：
-
-- **PCA 映射**: 将 11 维感知空间投影到 3D，保留关键方差
-- **t-SNE 映射**: 非线性降维，揭示感知空间聚类结构
-- **相关性热力图**: 11×11 感知维度互相关矩阵可视化
-
-#### ⚡ 性能对标 (benchmark.py)
-
-完整的基准测试套件比较 v1 vs v2：
-
-```
-特征提取性能:
-  V1 (基础):        0.125 ± 0.012s, 45.2MB
-  V2 (心理声学):    0.187 ± 0.018s, 62.5MB
-  权衡: 更精确的听觉特性表示，性能开销 +50%
-
-ML 管道 (LOOCV):
-  BT 模型拟合:      0.045s
-  MLP 训练 (24样本): 2.3s
-  端到端系统 (12样本×2s): 3.8s, 156MB 峰值内存
-
-推荐方案: 实时应用→v1, 研究评估→v2
-```
-
-#### 🔧 主管道集成
-
-`main_pipeline.py` 新增 `use_v2_features` 参数：
-
-```python
-# 启用 v2 心理声学特征
-system = SpatialAudioPerceptualSystem(
-    audio_dir='./audio_samples',
-    use_v2_features=True  # ✅ 自动启用 v2
-)
-```
-
-向后兼容: 若 `audio_features_v2.py` 不存在，自动回退到 v1。
+移除 `audio_features_v2.py`：
+- 所有功能整合到 `audio_features.py`
+- `main_pipeline.py` 简化（无 v1/v2 判断）
+- 单一代码路径，便于维护
 
 #### 📋 更新清单
 
-- ✅ ISO 226:2003 完整级联 HP/LP 滤波器 (已验证)
-- ✅ 特征维度 12→12 保持，感知维度 12→11 精简
-- ✅ v2 特征提取器集成到 main_pipeline
-- ✅ 3D 感知空间可视化 (PCA/t-SNE/热力图)
-- ✅ 完整基准测试套件 (特征/ML/系统级别)
-- ✅ README 版本迭代文档
+- ✅ 特征提取器整合（v1/v2 → 统一版本）
+- ✅ 60+ 维客观特征完整实现
+- ✅ 分类感知支持（KMeans + 有标签）
+- ✅ 12 维主观维度确认
+- ✅ FEATURES.md 详细文档（含公式）
+- ✅ 代码清理（删除 v2 分支）
 
-#### 💾 向后兼容性
+#### 💾 迁移指南
 
-| 模块 | v1.0 兼容性 | 说明 |
-|-----|-----------|------|
-| `audio_features.py` | ✅ 保留 | v1 特征提取器完整保存 |
-| `audio_features_v2.py` | ✅ 可选 | 若不存在，系统自动回退 v1 |
-| `main_pipeline.py` | ✅ 向下兼容 | 新增 `use_v2_features` 参数，默认 True |
-| `perceptual_mlp.py` | ⚠️ 维度变化 | 11 维 vs 原 12 维，需重新训练 |
-| 已保存的 v1 模型 | ❌ 不兼容 | 需重新使用 v2 特征重新训练 |
-
-#### 🚀 迁移指南
-
-**从 v1 升级到 v2:**
+**从 v1.0 升级到 v2.0:**
 
 ```bash
 # 1. 更新代码
 git pull origin main
 
-# 2. 安装新依赖 (可选)
-pip install scikit-learn  # 仅用于 3D 可视化
+# 2. 无需新依赖安装
 
-# 3. 运行基准测试验证
-python benchmark.py
+# 3. 运行 demo
+python demo.py  # 自动使用新的 60+ 维特征
 
-# 4. 启用 v2 特征
-# 在您的代码中:
-system = SpatialAudioPerceptualSystem(use_v2_features=True)
-
-# 5. 重新训练模型 (必需！)
-# 因为特征维度和感知维度已改变
-mlp_results = system.train_perceptual_mlp(X, Y)
+# 4. 重新训练模型（必需！）
+# 特征维度从 8 改为 60+，需要新数据
+python main_pipeline.py --audio-dir ./audio_samples
 ```
 
 ### v1.0.0 - 初始版本（2025-01-15）

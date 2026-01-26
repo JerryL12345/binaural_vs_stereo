@@ -22,11 +22,6 @@ import json
 # Import custom modules
 from davidson_bt_model import DavidsonBTExtended
 from audio_features import AudioFeatureExtractor
-try:
-    from audio_features_v2 import PsychoacousticFeatureExtractor
-    HAS_V2 = True
-except ImportError:
-    HAS_V2 = False
 from perceptual_mlp import PerceptualMLPTrainer, PerceptualMLP
 from visualization import AESVisualization
 
@@ -48,14 +43,13 @@ class SpatialAudioPerceptualSystem:
         audio_dir: str,
         output_dir: str = './results',
         sr: int = 44100,
-        device: str = 'cpu',
-        use_v2_features: bool = True
+        device: str = 'cpu'
     ):
         """
         初始化系统。
         
-        参数:
-        -----------
+        参数
+        -----
         audio_dir : str
             包含音频文件的目录
         output_dir : str
@@ -64,8 +58,6 @@ class SpatialAudioPerceptualSystem:
             采样率
         device : str
             'cpu' 或 'cuda'
-        use_v2_features : bool
-            是否使用新的心理声学特征提取器 (v2)
         """
         self.audio_dir = Path(audio_dir)
         self.output_dir = Path(output_dir)
@@ -73,18 +65,10 @@ class SpatialAudioPerceptualSystem:
         
         self.sr = sr
         self.device = device
-        self.use_v2_features = use_v2_features and HAS_V2
         
-        # 初始化特征提取器
-        if self.use_v2_features:
-            logger.info("使用 v2 心理声学特征提取器")
-            self.feature_extractor = PsychoacousticFeatureExtractor(
-                sr=sr, 
-                device=device
-            )
-        else:
-            logger.info("使用 v1 基础特征提取器")
-            self.feature_extractor = AudioFeatureExtractor(sr=sr, device=device)
+        # 初始化特征提取器（统一使用新版本）
+        logger.info("使用统一的音频特征提取器（60+ 维）")
+        self.feature_extractor = AudioFeatureExtractor(sr=sr, device=device)
         
         # 结果存储
         self.bt_scores = {}
@@ -95,7 +79,7 @@ class SpatialAudioPerceptualSystem:
         logger.info(f"  音频目录: {self.audio_dir}")
         logger.info(f"  输出目录: {self.output_dir}")
         logger.info(f"  设备: {device}")
-        logger.info(f"  特征提取器版本: {'v2 (Psychoacoustic)' if self.use_v2_features else 'v1 (Basic)'}")
+        logger.info(f"  特征提取器: AudioFeatureExtractor (统一版本)")
     
     def fit_bt_models(
         self,
@@ -481,12 +465,6 @@ def main():
         help='结果输出目录'
     )
     parser.add_argument(
-        '--use-v2-features',
-        action='store_true',
-        default=True,
-        help='使用 v2 心理声学特征提取器'
-    )
-    parser.add_argument(
         '--device',
         type=str,
         default='cpu',
@@ -509,15 +487,13 @@ def main():
     logger.info(f"  音频目录: {args.audio_dir}")
     logger.info(f"  比较数据: {args.comparison_file}")
     logger.info(f"  输出目录: {args.output_dir}")
-    logger.info(f"  特征版本: {'v2 (心理声学)' if args.use_v2_features else 'v1 (基础)'}")
     logger.info(f"  计算设备: {args.device}")
     
     # 初始化系统
     system = SpatialAudioPerceptualSystem(
         audio_dir=args.audio_dir,
         output_dir=args.output_dir,
-        device=args.device,
-        use_v2_features=args.use_v2_features
+        device=args.device
     )
     
     # 加载配对比较数据

@@ -2,10 +2,21 @@
 留一法交叉验证感知 MLP 回归
 将客观音频特征映射到主观感知维度的神经网络。
 
-11 个主观感知维度:
-- 音质 (4): 明亮度、厚重感、清晰度、频谱均衡
-- 定位 (4): 定位精准度、移动连续性、声源宽度、声源深度
-- 空间感 (3): 包围感/沉浸感、外化感、混响质量、混响能量
+12 个主观感知维度:
+- 1.1 明亮度：中、高音是否充分、饱满而且不刺耳
+- 1.2 厚重感：低频是否充足、强劲，听感有力度，但又不会轰头、模糊
+- 1.3 清晰度：所有声音元素细节是否清晰
+- 1.4 频谱均衡：高中低频比例是否合适，有无过分突出某个频段
+
+- 2.1 定位精准：水平/垂直方向定位是否清晰，能否听清各声音元素的位置
+- 2.2 移动声源定位连续性：声源运动过程位置是否清晰可辨，听感上是否不自然
+- 2.3 声源宽度：声音元素在左右方向上的展开情况
+- 2.4 声源深度：声源在前后方向上是否有延展性，而不是单一平面
+
+- 3.1 沉浸感：是否感觉被声音包围或环绕，感知处于声场之中
+- 3.2 声音外化感：声音定位不局限于头内，而是处于头外
+- 3.3 混响声质量：混响是否自然，无噪声/失真/梳状滤波/强度不均等问题
+- 3.4 混响声能量：混响能量多少，充足但不过分为最佳
 """
 
 import numpy as np
@@ -16,8 +27,9 @@ from torch.utils.data import TensorDataset, DataLoader
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import mean_squared_error
 from scipy.stats import pearsonr
+from sklearn.cluster import KMeans
 import logging
-from typing import Tuple, Dict, List
+from typing import Tuple, Dict, List, Optional
 from tqdm import tqdm
 
 logger = logging.getLogger(__name__)
@@ -28,13 +40,13 @@ class PerceptualMLP(nn.Module):
     用于感知特征映射的单隐藏层神经网络。
     
     架构:
-    - 输入层: n_objective_features
+    - 输入层: n_objective_features (+ 可选分类特征)
     - 隐藏层: hidden_dim=16, ReLU 激活
     - Dropout: 0.1
-    - 输出层: 11 个主观维度 (每个感知维度一个)
+    - 输出层: 12 个主观维度 (每个感知维度一个)
     """
     
-    # Subjective perceptual dimensions (11 dims)
+    # Subjective perceptual dimensions (12 dims)
     PERCEPTUAL_DIMS = {
         # Timbral Quality (音质) - 4 dims
         'brightness': 0,  # 1.1 明亮度
@@ -46,11 +58,11 @@ class PerceptualMLP(nn.Module):
         'movement_continuity': 5,  # 2.2 移动连续性
         'source_width': 6,  # 2.3 声源宽度/ASW
         'source_depth': 7,  # 2.4 声源深度
-        # Spatial Impression (空间感) - 3 dims
+        # Spatial Impression (空间感) - 4 dims
         'envelopment_immersion': 8,  # 3.1 包围感/沉浸感
         'externalization': 9,  # 3.2 声音外化感
         'reverberation_quality': 10,  # 3.3 混响质量
-        'spatial_depth': 11  # 3.4 空间深度感
+        'reverberation_energy': 11  # 3.4 混响能量
     }
     
     PERCEPTUAL_DIM_NAMES = [
@@ -65,7 +77,7 @@ class PerceptualMLP(nn.Module):
         "Envelopment/Immersion",
         "Externalization",
         "Reverberation Quality",
-        "Spatial Depth"
+        "Reverberation Energy"
     ]
     
     def __init__(
@@ -209,29 +221,100 @@ class PerceptualMLPTrainer:
         
         return pred, rmse
     
+    def _infer_categories_if_missing(self, X: np.ndarray, categories: Optional[np.ndarray] = None) -> Tuple[np.ndarray, bool]:
+        """
+        如果没有提供类别标签，使用 KMeans 自动生成。
+        
+        参数
+        -----
+        X : np.ndarray
+            特征矩阵 (n_samples, n_features)
+        categories : Optional[np.ndarray]
+            类别标签 (n_samples,)，如果为 None 则自动生成
+        
+        返回
+        -----
+        categories : np.ndarray
+            类别标签
+        was_inferred : bool
+            是否是推断的（True）还是提供的（False）
+        """
+        if categories is not None:
+            return categories, False
+        
+        # 使用 KMeans 自动聚类
+        logger.info("未提供类别标签，使用 KMeans (n_clusters=3) 进行自动聚类...")
+        kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
+        categories = kmeans.fit_predict(X)
+        logger.info(f"自动聚类完成：{np.bincount(categories)} (簇数: 3)")
+        
+        return categories, True
+    
+    def _append_category_features(self, X: np.ndarray, categories: np.ndarray) -> np.ndarray:
+        """
+        将类别标签作为 One-hot 编码特征拼接到特征矩阵。
+        
+        参数
+        -----
+        X : np.ndarray
+            原始特征矩阵 (n_samples, n_features)
+        categories : np.ndarray
+            类别标签 (n_samples,)
+        
+        返回
+        -----
+        X_with_cat : np.ndarray
+            拼接类别特征后的矩阵 (n_samples, n_features + n_classes)
+        """
+        n_classes = len(np.unique(categories))
+        one_hot = np.zeros((len(categories), n_classes))
+        one_hot[np.arange(len(categories)), categories] = 1
+        
+        X_with_cat = np.concatenate([X, one_hot], axis=1)
+        
+        logger.info(f"类别特征已拼接：{X.shape} + {one_hot.shape} = {X_with_cat.shape}")
+        
+        return X_with_cat
+    
     def train_loocv(
         self,
         X: np.ndarray,
         Y: np.ndarray,
-        dimension_names: List[str] = None
+        dimension_names: List[str] = None,
+        categories: Optional[np.ndarray] = None
     ) -> Dict:
         """
         使用留一法交叉验证进行训练。
         
-        参数:
-        -----------
+        参数
+        -----
         X : np.ndarray (n_samples, n_features)
             客观特征
         Y : np.ndarray (n_samples, n_dimensions)
             主观 BT 分值 (11 或 12 维度)
         dimension_names : list
             输出维度的名称
+        categories : Optional[np.ndarray]
+            类别标签 (n_samples,)。如果提供，将作为 One-hot 特征拼接；
+            如果为 None，将使用 KMeans 自动聚类生成
             
-        返回:
-        --------
+        返回
+        -------
         results : dict
-            LOOCV 结果包括预测、相关性、RMSE
+            LOOCV 结果包括预测、相关性、RMSE、类别信息
         """
+        # 处理类别标签
+        categories_used, categories_inferred = self._infer_categories_if_missing(X, categories)
+        
+        # 如果使用了类别，拼接 One-hot 编码特征
+        if categories_used is not None:
+            X_original = X.copy()
+            X = self._append_category_features(X, categories_used)
+            input_dim = X.shape[1]
+            
+            # 更新 trainer 的 input_dim
+            self.input_dim = input_dim
+        
         n_samples = X.shape[0]
         n_dims = Y.shape[1]
         
@@ -277,7 +360,7 @@ class PerceptualMLPTrainer:
             
             # 为此折叠创建新模型
             model = PerceptualMLP(
-                input_dim=self.input_dim,
+                input_dim=X.shape[1],
                 hidden_dim=self.hidden_dim,
                 output_dim=n_dims
             ).to(self.device)
@@ -338,12 +421,18 @@ class PerceptualMLPTrainer:
             'mean_correlation': np.mean(all_correlations),
             'mean_rmse': np.mean(all_rmse),
             'dimension_names': dimension_names,
+            'categories_used': categories_used,
+            'categories_inferred': categories_inferred,
         }
         
         if self.verbose:
             logger.info(f"\nLOOCV 完成:")
             logger.info(f"  平均相关系数: {results['mean_correlation']:.4f}")
             logger.info(f"  平均 RMSE: {results['mean_rmse']:.4f}")
+            if categories_inferred:
+                logger.info(f"  类别标签：自动推断 (KMeans)")
+            else:
+                logger.info(f"  类别标签：用户提供")
         
         return results
     

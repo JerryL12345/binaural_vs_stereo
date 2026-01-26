@@ -58,7 +58,7 @@ Fullness/Thickness,0,1,win
 系统自动执行以下处理流程：
 
 1. **BT 模型拟合**：从配对比较数据计算各维度的 Bradley-Terry 主观分值
-2. **特征提取**：从音频文件提取 12 维客观心理声学特征
+2. **特征提取**：从音频文件提取 63 维客观音频特征
 3. **MLP 训练**：拟合特征到主观分值的非线性映射关系
 
 ---
@@ -80,7 +80,6 @@ python main_pipeline.py \
   --audio-dir ./audio_samples \
   --comparison-file ./data/comparison_data.csv \
   --output-dir ./results \
-  --use-v2-features \
   --device cpu \
   --sample-count 24
 ```
@@ -92,9 +91,323 @@ python main_pipeline.py \
 | `--audio-dir` | str | ✅ | - | 音频文件目录 |
 | `--comparison-file` | str | ✅ | - | 配对比较数据 CSV 文件 |
 | `--output-dir` | str | ❌ | `./results` | 结果输出目录 |
-| `--use-v2-features` | flag | ❌ | True | 使用 v2 心理声学特征 |
 | `--device` | str | ❌ | `cpu` | 计算设备 (`cpu` 或 `cuda`) |
 | `--sample-count` | int | ❌ | 24 | 音频样本数量 |
+
+---
+
+## Python API 直接使用
+
+除了命令行工具外，你也可以通过 Python API 直接调用系统各模块。以下展示常见的 API 使用方式。
+
+### 核心模块导入
+
+```python
+import numpy as np
+from audio_features import AudioFeatureExtractor
+from davidson_bt_model import DavidsonBTExtended
+from perceptual_mlp import PerceptualMLPTrainer, PerceptualMLP
+```
+
+### 1. 特征提取 API
+
+#### 单个音频文件提取
+
+```python
+from audio_features import AudioFeatureExtractor
+
+# 初始化提取器
+extractor = AudioFeatureExtractor(sr=44100)
+
+# 提取单个文件的特征
+features_dict = extractor.extract('audio_samples/sample_001.wav')
+# 返回字典，包含所有特征及其值
+
+# 获取特征矩阵形式
+features_array = np.array([features_dict[name] for name in extractor.feature_names])
+print(f"特征数: {extractor.n_features}")  # 63 维
+```
+
+#### 批量提取（推荐）
+
+```python
+from pathlib import Path
+
+# 获取所有音频文件
+audio_dir = Path('./audio_samples')
+audio_files = sorted(list(audio_dir.glob('*.wav')))
+
+# 批量提取特征
+X = extractor.extract_batch(audio_files)
+# 返回: np.ndarray, shape (24, 63)
+
+print(f"特征矩阵形状: {X.shape}")
+
+# 查看特征名称
+print("特征列表:")
+for i, name in enumerate(extractor.feature_names):
+    print(f"  {i}: {name}")
+```
+
+### 2. BT 模型 API
+
+#### 从 CSV 数据构建比较矩阵
+
+```python
+import pandas as pd
+from davidson_bt_model import DavidsonBTExtended
+
+# 加载配对比较数据
+df = pd.read_csv('./data/comparison_data.csv')
+
+# 为指定维度构建比较矩阵
+dimension = 'Brightness'
+df_dim = df[df['dimension'] == dimension]
+
+n_samples = 24
+win_matrix = np.zeros((n_samples, n_samples))
+lose_matrix = np.zeros((n_samples, n_samples))
+tie_matrix = np.zeros((n_samples, n_samples))
+
+# 填充矩阵
+for _, row in df_dim.iterrows():
+    i, j = int(row['sample_i']), int(row['sample_j'])
+    if row['result'] == 'win':
+        win_matrix[i, j] += 1
+        lose_matrix[j, i] += 1
+    elif row['result'] == 'lose':
+        lose_matrix[i, j] += 1
+        win_matrix[j, i] += 1
+    elif row['result'] == 'tie':
+        tie_matrix[i, j] += 1
+        tie_matrix[j, i] += 1
+
+# 拟合 BT 模型
+model = DavidsonBTExtended(n_samples=n_samples)
+bt_scores = model.fit(win_matrix, lose_matrix, tie_matrix)
+# 返回: np.ndarray, shape (24,), 范围 [0, 100]
+
+print(f"BT 分值: {bt_scores}")
+```
+
+#### 批量处理所有维度
+
+```python
+# 定义所有维度
+dimensions = [
+    'Brightness', 'Fullness/Thickness', 'Clarity', 'Spectral Balance',
+    'Localization Precision', 'Movement Continuity', 'Source Width', 'Source Depth',
+    'Envelopment/Immersion', 'Externalization', 'Reverberation Quality', 'Reverberation Energy'
+]
+
+# 为每个维度计算 BT 分值
+Y_scores = []
+
+for dim in dimensions:
+    df_dim = df[df['dimension'] == dim]
+    
+    # 构建矩阵...（同上）
+    win_matrix = np.zeros((n_samples, n_samples))
+    lose_matrix = np.zeros((n_samples, n_samples))
+    tie_matrix = np.zeros((n_samples, n_samples))
+    
+    for _, row in df_dim.iterrows():
+        i, j = int(row['sample_i']), int(row['sample_j'])
+        if row['result'] == 'win':
+            win_matrix[i, j] += 1
+            lose_matrix[j, i] += 1
+        elif row['result'] == 'lose':
+            lose_matrix[i, j] += 1
+            win_matrix[j, i] += 1
+        else:  # tie
+            tie_matrix[i, j] += 1
+            tie_matrix[j, i] += 1
+    
+    # 拟合
+    model = DavidsonBTExtended(n_samples=n_samples)
+    scores = model.fit(win_matrix, lose_matrix, tie_matrix)
+    Y_scores.append(scores)
+    print(f"{dim}: {scores[:5]}...")  # 显示前 5 个分值
+
+# 合并为矩阵
+Y = np.column_stack(Y_scores)
+# shape: (24, 12) - 12 个维度的 BT 分值
+
+print(f"主观分值矩阵形状: {Y.shape}")
+```
+
+### 3. MLP 训练 API
+
+#### 初始化与基础训练
+
+```python
+from perceptual_mlp import PerceptualMLPTrainer
+
+# 初始化训练器
+trainer = PerceptualMLPTrainer(
+    input_dim=X.shape[1],       # 特征维数 (63)
+    hidden_dim=16,              # 隐层维数
+    learning_rate=0.001,
+    batch_size=4,
+    max_epochs=500,
+    device='cpu',
+    verbose=True
+)
+
+# 进行 LOOCV 训练
+results = trainer.train_loocv(X, Y)
+
+# 查看结果
+print(f"平均相关系数: {results['mean_correlation']:.4f}")
+print(f"平均 RMSE: {results['mean_rmse']:.4f}")
+print(f"类别推断: {results['categories_inferred']}")
+```
+
+#### 查看逐维度性能
+
+```python
+# 逐维度性能分析
+print("\n逐维度性能:")
+print("-" * 60)
+for dim_idx, dim_name in enumerate(results['dimension_names']):
+    r = results['correlations'][dim_idx]
+    rmse = results['rmse'][dim_idx]
+    print(f"{dim_name:30s}: r={r:7.4f}, RMSE={rmse:7.2f}")
+
+# 获取预测值和实际值
+predictions = results['predictions']  # (24, 12)
+actual = results['actual']            # (24, 12)
+
+# 对比前几个样本
+print("\n预测值 vs 实际值:")
+for i in range(min(3, len(predictions))):
+    print(f"\n样本 {i}:")
+    print(f"  实际: {actual[i]}")
+    print(f"  预测: {predictions[i]}")
+```
+
+#### 有标签分类训练
+
+```python
+# 如果有分类信息（例如不同的录音方式），可以提供 categories 参数
+categories = np.array([0, 0, 0, 1, 1, 1, 2, 2, 2, ...])  # 3 个类别
+
+results_with_cat = trainer.train_loocv(X, Y, categories=categories)
+
+print(f"类别推断: {results_with_cat['categories_inferred']}")  # False（使用的是提供的标签）
+print(f"平均相关系数: {results_with_cat['mean_correlation']:.4f}")
+```
+
+### 4. 完整工作流示例
+
+```python
+import numpy as np
+import pandas as pd
+from pathlib import Path
+from audio_features import AudioFeatureExtractor
+from davidson_bt_model import DavidsonBTExtended
+from perceptual_mlp import PerceptualMLPTrainer
+
+print("=" * 70)
+print("空间音频感知建模 - 完整 Python API 工作流")
+print("=" * 70)
+
+# ========== 第 1 步：特征提取 ==========
+print("\n[1/4] 特征提取...")
+audio_dir = Path('./audio_samples')
+audio_files = sorted(list(audio_dir.glob('*.wav')))
+
+extractor = AudioFeatureExtractor(sr=44100)
+X = extractor.extract_batch(audio_files)
+print(f"✅ 特征矩阵: {X.shape}")
+
+# ========== 第 2 步：BT 模型 ==========
+print("\n[2/4] BT 模型拟合...")
+df = pd.read_csv('./data/comparison_data.csv')
+
+dimensions = [
+    'Brightness', 'Fullness/Thickness', 'Clarity', 'Spectral Balance',
+    'Localization Precision', 'Movement Continuity', 'Source Width', 'Source Depth',
+    'Envelopment/Immersion', 'Externalization', 'Reverberation Quality', 'Reverberation Energy'
+]
+
+Y_scores = []
+for dim in dimensions:
+    df_dim = df[df['dimension'] == dim]
+    n_samples = len(audio_files)
+    
+    # 构建矩阵
+    win_matrix = np.zeros((n_samples, n_samples))
+    lose_matrix = np.zeros((n_samples, n_samples))
+    tie_matrix = np.zeros((n_samples, n_samples))
+    
+    for _, row in df_dim.iterrows():
+        i, j = int(row['sample_i']), int(row['sample_j'])
+        if row['result'] == 'win':
+            win_matrix[i, j] += 1
+            lose_matrix[j, i] += 1
+        elif row['result'] == 'lose':
+            lose_matrix[i, j] += 1
+            win_matrix[j, i] += 1
+        else:
+            tie_matrix[i, j] += 1
+            tie_matrix[j, i] += 1
+    
+    model = DavidsonBTExtended(n_samples=n_samples)
+    scores = model.fit(win_matrix, lose_matrix, tie_matrix)
+    Y_scores.append(scores)
+
+Y = np.column_stack(Y_scores)
+print(f"✅ 主观分值矩阵: {Y.shape}")
+
+# ========== 第 3 步：MLP 训练 ==========
+print("\n[3/4] MLP 训练...")
+trainer = PerceptualMLPTrainer(
+    input_dim=X.shape[1],
+    hidden_dim=16,
+    device='cpu'
+)
+
+results = trainer.train_loocv(X, Y)
+print(f"✅ 平均相关系数: {results['mean_correlation']:.4f}")
+print(f"✅ 平均 RMSE: {results['mean_rmse']:.4f}")
+
+# ========== 第 4 步：结果分析 ==========
+print("\n[4/4] 性能分析...")
+print("-" * 70)
+for dim_idx, dim_name in enumerate(results['dimension_names']):
+    r = results['correlations'][dim_idx]
+    rmse = results['rmse'][dim_idx]
+    print(f"{dim_name:30s}: r={r:7.4f}  RMSE={rmse:7.2f}")
+
+print("\n✅ 完整工作流执行完成!")
+```
+
+### 5. 结果保存
+
+```python
+# 保存特征矩阵
+np.save('features.npy', X)
+np.save('predictions.npy', results['predictions'])
+np.save('actual.npy', results['actual'])
+
+# 保存为 CSV
+import pandas as pd
+
+# 特征
+feature_df = pd.DataFrame(X, columns=extractor.feature_names)
+feature_df.to_csv('features.csv', index=False)
+
+# 性能指标
+perf_df = pd.DataFrame({
+    'dimension': results['dimension_names'],
+    'correlation': results['correlations'],
+    'rmse': results['rmse']
+})
+perf_df.to_csv('performance.csv', index=False)
+
+print("✅ 结果已保存")
+```
 
 ---
 
@@ -203,7 +516,7 @@ A: 目前这些参数在代码中硬编码。需要修改 `main_pipeline.py` 中
   ↓
 [配对比较 CSV] → Davidson-BT 模型 → 主观分值向量 (Y)
   ↓
-[音频文件] → 特征提取 (v1/v2) → 客观特征矩阵 (X)
+[音频文件] → 特征提取 (63维) → 客观特征矩阵 (X)
   ↓
           合并处理
                ↓
@@ -219,7 +532,6 @@ A: 目前这些参数在代码中硬编码。需要修改 `main_pipeline.py` 中
 所有生成的图表采用 AES 标准格式，可直接用于学术发表。
 
 推荐参数配置：
-- `--use-v2-features`: True (使用高精度特征)
 - `--device`: cuda (如可用，加快计算)
 - `--max-epochs`: 500 (已在代码中设置)
 
