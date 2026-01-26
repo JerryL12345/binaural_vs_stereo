@@ -9,7 +9,7 @@
 
 > **用于分析双耳渲染与立体声渲染的感知差异**
 >
-> 📦 **[下载最新版本 v3.0.0](https://github.com/JerryL12345/binaural_vs_stereo/releases/tag/v3.0.0)** | 📚 **[快速开始](QUICK_START_WEB_UI.md)** | 🔬 **[特征说明](FEATURES.md)**
+> 📦 **[下载最新版本 v3.0.0](https://github.com/JerryL12345/binaural_vs_stereo/releases/tag/v3.0.0)** | 📚 **[快速开始](QUICK_START_WEB_UI.md)** | 🔬 **[特征说明](FEATURES.md)** | 📝 **[发布说明](RELEASE_v3.0.0.md)**
 
 ## 📖 项目简介
 
@@ -138,12 +138,12 @@ code/
 
 ### 从 GitHub Releases 下载（推荐）
 
-**最新版本**: [v2.2.0](https://github.com/JerryL12345/binaural_vs_stereo/releases/tag/v2.2.0) (2026-01-27)
+**最新版本**: [v3.0.0](https://github.com/JerryL12345/binaural_vs_stereo/releases/tag/v3.0.0) (2026-01-27)
 
 选择适合你系统的发布包：
 
-- **Linux/macOS**: [`binaural_vs_stereo-v2.2.0.tar.gz`](https://github.com/JerryL12345/binaural_vs_stereo/releases/download/v2.2.0/binaural_vs_stereo-v2.2.0.tar.gz)
-- **Windows**: [`binaural_vs_stereo-v2.2.0.zip`](https://github.com/JerryL12345/binaural_vs_stereo/releases/download/v2.2.0/binaural_vs_stereo-v2.2.0.zip)
+- **Linux/macOS**: [`binaural_vs_stereo-v3.0.0.tar.gz`](https://github.com/JerryL12345/binaural_vs_stereo/releases/download/v3.0.0/binaural_vs_stereo-v3.0.0.tar.gz)
+- **Windows**: [`binaural_vs_stereo-v3.0.0.zip`](https://github.com/JerryL12345/binaural_vs_stereo/releases/download/v3.0.0/binaural_vs_stereo-v3.0.0.zip)
 
 **包含内容**：
 - ✅ 所有源代码（9 个 Python 模块 + 演示脚本）
@@ -154,8 +154,8 @@ code/
 **解压并验证**：
 ```bash
 # Linux/macOS
-tar -xzf binaural_vs_stereo-v2.2.0.tar.gz
-cd binaural_vs_stereo-v2.2.0
+tar -xzf binaural_vs_stereo-v3.0.0.tar.gz
+cd binaural_vs_stereo-v3.0.0
 
 # 验证安装
 python -c "from perceptual_mlp import PerceptualMLP; print('✅ Attention MLP 模块加载成功')"
