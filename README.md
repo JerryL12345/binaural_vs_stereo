@@ -133,7 +133,92 @@ code/
 └── ⚙️ 配置
   └── requirements.txt          依赖包列表
 ```
+## 📚 完整文档导航
 
+本项目包含多个文档文件，从不同角度阐述项目的各个方面。以下是完整的文档导航：
+
+### 🎯 快速入门路线
+
+**新用户推荐阅读顺序：**
+
+1. **[README.md](README.md)** ← 您正在阅读
+   - 项目概况、核心特性、系统架构
+   - 包含算法理论和完整的版本历史
+
+2. **[RELEASE_v3.0.0.md](RELEASE_v3.0.0.md)** - v3.0.0 发布说明
+   - 🌐 Web UI 界面简介
+   - 🔌 API 端点列表
+   - 📊 特征重要性可视化
+   - 📦 安装和使用方式
+   - **用途**：了解这个版本的新功能
+
+3. **[QUICK_START_WEB_UI.md](QUICK_START_WEB_UI.md)** - 5 分钟快速开始
+   - 最快上手指南
+   - Web UI 界面使用说明
+   - 实时演示步骤
+   - **用途**：快速体验 Web 界面
+
+4. **[USAGE_GUIDE.md](USAGE_GUIDE.md)** - 详细使用指南
+   - Python API 调用方式
+   - 命令行脚本参数说明
+   - 数据准备和格式要求
+   - 常见问题解答
+   - **用途**：深入学习使用方法
+
+5. **[FEATURES.md](FEATURES.md)** - 特征详细说明
+   - 60+ 维特征的完整列表
+   - 每个特征的数学公式
+   - 特征与主观维度的对应关系
+   - **用途**：理解音频特征的含义
+
+### 📖 按用途查找文档
+
+| 我想... | 查看文档 | 说明 |
+|--------|---------|------|
+| 快速了解项目 | [README.md](README.md) 的"项目简介"部分 | 5 分钟概览 |
+| 了解 v3.0.0 新功能 | [RELEASE_v3.0.0.md](RELEASE_v3.0.0.md) | 发布说明和新特性 |
+| 立即开始使用 | [QUICK_START_WEB_UI.md](QUICK_START_WEB_UI.md) | Web UI 快速指南 |
+| 深入学习算法 | [README.md](README.md) 的"核心算法与理论"部分 | 算法数学推导 |
+| 了解所有特征 | [FEATURES.md](FEATURES.md) | 60+ 特征详细说明 |
+| 自己实现/修改 | [USAGE_GUIDE.md](USAGE_GUIDE.md) | Python API 和脚本参数 |
+| 查看版本更新 | [CHANGELOG.md](CHANGELOG.md) | 完整的版本历史 |
+| 集成到我的系统 | [WEB_UI_GUIDE.md](WEB_UI_GUIDE.md) | RESTful API 文档 |
+| 生成特征重要性图 | [ATTENTION_VIZ_GUIDE.md](ATTENTION_VIZ_GUIDE.md) | 注意力可视化说明 |
+| 安装依赖环境 | [INSTALL.md](INSTALL.md) | 环境配置和依赖 |
+
+### 📋 文档清单
+
+**核心文档（必读）：**
+- ✅ [README.md](README.md) - 项目主文档，包含架构、算法、版本历史
+- ✅ [FEATURES.md](FEATURES.md) - 60+ 特征详细说明（含公式）
+- ✅ [RELEASE_v3.0.0.md](RELEASE_v3.0.0.md) - 最新版本发布说明
+- ✅ [CHANGELOG.md](CHANGELOG.md) - 版本历史变更日志
+
+**实用指南（推荐）：**
+- 📖 [QUICK_START_WEB_UI.md](QUICK_START_WEB_UI.md) - 5 分钟快速开始
+- 📖 [USAGE_GUIDE.md](USAGE_GUIDE.md) - 详细使用指南（Python API + CLI）
+- 📖 [WEB_UI_GUIDE.md](WEB_UI_GUIDE.md) - Web UI 界面和 API 文档
+- 📖 [ATTENTION_VIZ_GUIDE.md](ATTENTION_VIZ_GUIDE.md) - 特征重要性可视化
+
+**参考资料：**
+- 🔧 [INSTALL.md](INSTALL.md) - 环境配置和依赖安装
+
+### 🔗 文档间的关系
+
+```
+用户入口
+    ↓
+├─→ 想快速上手？ ──→ QUICK_START_WEB_UI.md ──→ Web UI 使用
+│
+├─→ 想深入学习？
+│   ├─→ 了解特征 ──→ FEATURES.md ──→ 理解 60+ 维特征
+│   ├─→ 了解算法 ──→ README.md (算法部分) ──→ 数学推导
+│   └─→ 使用 Python ──→ USAGE_GUIDE.md ──→ API 调用
+│
+├─→ 想集成到系统？ ──→ WEB_UI_GUIDE.md ──→ RESTful API
+│
+└─→ 想生成可视化？ ──→ ATTENTION_VIZ_GUIDE.md ──→ 特征重要性图表
+```
 ## � 下载与安装
 
 ### 从 GitHub Releases 下载（推荐）
