@@ -64,7 +64,7 @@ python app_flask.py
 
 ## 📦 安装和使用
 
-### 快速开始（推荐）
+### 快速开始（推荐）⭐⭐⭐⭐⭐
 
 ```bash
 # 1. 克隆仓库
@@ -74,11 +74,34 @@ cd binaural_vs_stereo/code
 # 2. 安装依赖
 pip install -r requirements.txt
 
-# 3. 启动 Web UI
+# 3. 启动 Web UI - 使用智能启动脚本（自动处理端口占用）
+python start_flask.py
+
+# 或直接启动（可能遇到端口占用问题）
 python app_flask.py
 
 # 4. 打开浏览器
 # 访问 http://localhost:5001
+```
+
+**start_flask.py 的优势：**
+- ✅ 自动检测5001端口是否被占用
+- ✅ 端口占用时智能提示处理方案
+- ✅ 支持自动终止占用进程或使用备用端口
+- ✅ 跨平台兼容（Windows/macOS/Linux）
+
+### 其他启动方式
+
+#### Streamlit 方式（最简单）
+```bash
+streamlit run app_streamlit.py
+# 自动打开 http://localhost:8501
+```
+
+#### 使用Shell脚本
+```bash
+# macOS/Linux
+./run_web_ui.sh
 ```
 
 ### 命令行脚本（传统方式）

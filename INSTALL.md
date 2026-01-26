@@ -2,21 +2,21 @@
 
 ## 📥 下载
 
-从 [GitHub Releases](https://github.com/JerryL12345/binaural_vs_stereo/releases) 下载最新版本：
+从 [GitHub Releases](https://github.com/JerryL12345/binaural_vs_stereo/releases) 下载最新版本 **v3.0.0**：
 
-- **Linux/macOS**: `binaural_vs_stereo-v2.1.0.tar.gz`
-- **Windows**: `binaural_vs_stereo-v2.1.0.zip`
+- **Linux/macOS**: `binaural_vs_stereo-v3.0.0.tar.gz`
+- **Windows**: `binaural_vs_stereo-v3.0.0.zip`
 
 ## 📦 解压
 
 ### Linux/macOS
 ```bash
-tar -xzf binaural_vs_stereo-v2.1.0.tar.gz
-cd binaural_vs_stereo-v2.1.0
+tar -xzf binaural_vs_stereo-v3.0.0.tar.gz
+cd binaural_vs_stereo-v3.0.0
 ```
 
 ### Windows
-右键点击 `binaural_vs_stereo-v2.1.0.zip` → 解压到当前文件夹
+右键点击 `binaural_vs_stereo-v3.0.0.zip` → 解压到当前文件夹
 
 ## 🔧 环境配置
 
@@ -50,6 +50,36 @@ print('✅ 所有模块加载成功！')
 ```
 
 ## 🚀 快速开始
+
+### Web UI 方式（推荐）⭐⭐⭐⭐⭐
+
+#### 方式1：使用智能启动脚本（推荐）- 自动处理端口占用
+```bash
+# macOS/Linux
+python start_flask.py
+
+# Windows
+python start_flask.py
+```
+**特点：** 自动检测端口5001是否被占用，智能选择处理方式
+
+#### 方式2：使用交互式启动脚本
+```bash
+# macOS/Linux
+./run_web_ui.sh
+```
+
+#### 方式3：直接启动Flask（需要手动管理端口）
+```bash
+python app_flask.py
+# 访问 http://localhost:5001
+```
+
+#### 方式4：使用Streamlit（最简单）
+```bash
+streamlit run app_streamlit.py
+# 自动打开 http://localhost:8501
+```
 
 ### 命令行方式
 

@@ -792,4 +792,6 @@ def server_error(error):
 
 
 if __name__ == '__main__':
-    app.run(debug=False, host='0.0.0.0', port=5001)
+    # Support custom port via environment variable or default to 5001
+    port = int(os.environ.get('FLASK_PORT', 5001))
+    app.run(debug=False, host='0.0.0.0', port=port)

@@ -9,7 +9,13 @@ pip install -r requirements.txt
 
 ### 第二步: 选择启动方式
 
-#### 🥇 推荐: Streamlit (最简单)
+#### ⭐ 最推荐: Python启动脚本（智能端口管理）
+```bash
+python start_flask.py
+```
+自动检测端口占用并提供处理选项，访问 http://localhost:5001
+
+#### 🥇 Streamlit (最简单)
 ```bash
 streamlit run app_streamlit.py
 ```

@@ -1,5 +1,10 @@
 # Web UI 使用指南
 
+> **快速启动 v3.0.0**：使用智能启动脚本避免端口冲突
+> ```bash
+> python start_flask.py  # 自动处理端口占用问题
+> ```
+
 本项目提供两种 Web UI 界面来与空间音频感知建模系统交互。
 
 ## 选择方案
@@ -44,14 +49,17 @@ streamlit run app_streamlit.py
 
 **快速开始:**
 ```bash
-# 安装依赖
-pip install flask flask-cors
+# 安装依赖（已包含在requirements.txt中）
+pip install -r requirements.txt
 
-# 运行 Flask 应用
+# 运行 Flask 应用 - 推荐方式（自动处理端口占用）
+python start_flask.py
+
+# 或直接运行
 python app_flask.py
 
 # 打开浏览器访问
-# http://localhost:5000
+# http://localhost:5001
 ```
 
 ---
