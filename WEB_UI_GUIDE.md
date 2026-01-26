@@ -161,12 +161,15 @@ pip install flask flask-cors pandas numpy soundfile
 ### 运行应用
 
 ```bash
-# 启动 Flask 开发服务器
+# 推荐：使用智能启动脚本（自动处理端口占用）
+python start_flask.py
+
+# 或直接启动
 python app_flask.py
 
-# 或使用生产服务器 (推荐)
+# 或使用生产服务器
 pip install gunicorn
-gunicorn -w 4 -b 0.0.0.0:5000 app_flask.py
+gunicorn -w 4 -b 0.0.0.0:5001 app_flask.py
 ```
 
 ### API 端点
@@ -196,24 +199,24 @@ gunicorn -w 4 -b 0.0.0.0:5000 app_flask.py
 
 #### 创建会话
 ```bash
-curl -X POST http://localhost:5000/api/session/create
+curl -X POST http://localhost:5001/api/session/create
 ```
 
 #### 上传音频
 ```bash
-curl -X POST http://localhost:5000/api/session/abc123/upload-audio \
+curl -X POST http://localhost:5001/api/session/abc123/upload-audio \
   -F "file=@sample.wav"
 ```
 
 #### 上传比较数据
 ```bash
-curl -X POST http://localhost:5000/api/session/abc123/comparison-data \
+curl -X POST http://localhost:5001/api/session/abc123/comparison-data \
   -F "file=@comparison_data.csv"
 ```
 
 #### 运行分析
 ```bash
-curl -X POST http://localhost:5000/api/session/abc123/run-analysis \
+curl -X POST http://localhost:5001/api/session/abc123/run-analysis \
   -H "Content-Type: application/json" \
   -d '{"device": "cpu", "sr": 44100}'
 ```
@@ -272,7 +275,7 @@ Fullness/Thickness,0,1,win
 
 #### Flask
 ```bash
-curl -X POST http://localhost:5000/api/session/abc123/run-analysis \
+curl -X POST http://localhost:5001/api/session/abc123/run-analysis \
   -H "Content-Type: application/json" \
   -d '{"device": "cuda", "sr": 44100}'
 ```
@@ -326,7 +329,7 @@ streamlit run app_streamlit.py --server.port 8502
 **问题: "Connection refused"**
 - 检查 Flask 是否正在运行
 - 检查防火墙设置
-- 尝试访问 http://localhost:5000
+- 尝试访问 http://localhost:5001
 
 **问题: "File upload limit exceeded"**
 - 修改 `app_flask.py` 中的 `MAX_FILE_SIZE`
@@ -382,14 +385,14 @@ COPY . .
 CMD ["streamlit", "run", "app_streamlit.py", "--server.port=8501"]
 
 # 对于 Flask
-# CMD ["gunicorn", "-w", "4", "-b", "0.0.0.0:5000", "app_flask:app"]
+# CMD ["gunicorn", "-w", "4", "-b", "0.0.0.0:5001", "app_flask:app"]
 ```
 
 ```bash
 docker build -t audio-perception .
 docker run -p 8501:8501 audio-perception  # Streamlit
 # 或
-docker run -p 5000:5000 audio-perception  # Flask
+docker run -p 5001:5001 audio-perception  # Flask
 ```
 
 ---

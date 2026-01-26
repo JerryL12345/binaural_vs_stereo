@@ -44,7 +44,7 @@ case $choice in
     2)
         echo ""
         echo "启动 Flask Web UI..."
-        echo "访问: http://localhost:5000"
+        echo "访问: http://localhost:5001"
         echo "按 Ctrl+C 停止服务"
         echo ""
         python app_flask.py
