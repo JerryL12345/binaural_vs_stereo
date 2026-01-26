@@ -300,8 +300,8 @@ system = SpatialAudioPerceptualSystem(
 - ...（每个维度一个 CSV 文件）
 
 ### 特征和预测文件
-- `feature_matrix.npy` - 提取的客观特征矩阵 (n_samples × 8)
-- `feature_names.csv` - 特征名称列表
+- `feature_matrix.npy` - 提取的客观特征矩阵 (n_samples × 60+)
+- `feature_names.csv` - 特征名称列表（60+ 个特征）
 - `mlp_predictions.npy` - MLP 预测值 (n_samples × 12)
 - `mlp_results_summary.csv` - 每个维度的性能指标（相关系数、RMSE）
 - `mlp_summary.json` - 汇总统计信息
@@ -334,18 +334,60 @@ system = SpatialAudioPerceptualSystem(
 | 1️⃣1️⃣ | **Reverberation Quality** (混响质量) | 空间感 | 混响特性 |
 | 1️⃣2️⃣ | **Reverberation Energy** (混响能量) | 空间感 | 能量水平 |
 
-## 📊 客观特征 (8 维度)
+## 📊 客观特征 (60+ 维度)
 
-| 特征 | 符号 | 单位 | 说明 |
-|-----|------|------|------|
-| 互相关均值 | `iacc_mean` | - | 平均互相关系数 (0-1) |
-| 互相关标准差 | `iacc_std` | - | 互相关变异性 |
-| 电平差均值 | `ild_mean` | dB | 平均左右电平差 |
-| 电平差标准差 | `ild_std` | dB | 电平差变异性 |
-| 频谱质心均值 | `spec_centroid_mean` | Hz | 平均频谱质心 |
-| 频谱质心标准差 | `spec_centroid_std` | Hz | 质心变异性 |
-| 频谱平坦度均值 | `spec_flatness_mean` | - | 平均频谱平坦度 |
-| 频谱平坦度标准差 | `spec_flatness_std` | - | 平坦度变异性 |
+本系统提取 **60+ 维客观特征**，详细说明请参考 [`FEATURES.md`](./FEATURES.md)。
+
+### 特征分组概览
+
+| 类别 | 维度数 | 主要特征 |
+|-----|--------|---------|
+| **基础双耳线索** | 12 | IACC/ILD/MSC/ITD 及其统计特征 |
+| **频带特征** | 16 | 分频 IACC、MSC、ITD、ILD（4频段×4类型） |
+| **早晚期特征** | 4 | 早期能量比、晚期能量、晚期 IACC、IACC 衰减 |
+| **频谱特征** | 12 | 谱质心、谱平坦度、Mid/Side 谱特征、包络相关 |
+| **心理声学特征** | 12 | A-加权分频能量与 IACC |
+| **其他统计特征** | ~8 | RMS、扩散度、相干性、能量统计 |
+
+**总计：60+ 维特征向量**
+
+### 核心特征示例
+
+<details>
+<summary>点击展开核心特征列表</summary>
+
+**基础双耳线索（12维）：**
+- `iacc_max`, `iacc_at_0`, `iacc_avg`, `iacc_center` - 互相关系数
+- `ild_mean`, `ild_std`, `ild_max`, `ild_range` - 声压级差
+- `msc_mean`, `msc_low_freq`, `msc_mid_freq`, `msc_high_freq` - 相干性
+
+**频带特征（16维）：**
+- `iacc_band_0-3` - 分频 IACC（4个频段）
+- `msc_band_0-3` - 分频 MSC（4个频段）
+- `itd_band_0-3` - 分频 ITD（4个频段）
+- `ild_band_*_mean/std` - 分频 ILD（均值/标准差）
+
+**早晚期特征（4维）：**
+- `early_to_late_ratio` - 早晚期能量比
+- `late_energy` - 晚期反射能量
+- `late_iacc` - 晚期 IACC
+- `iacc_decline` - IACC 衰减
+
+**频谱特征（12维）：**
+- `spectral_centroid_left/right/diff` - 谱质心
+- `spectral_flatness_left/right` - 谱平坦度
+- `mid_rms`, `side_rms` - Mid/Side 能量
+- `mid_side_ratio` - 中侧比例
+- `envelope_correlation` - 包络相关
+
+**心理声学特征（12维）：**
+- `psy_energy_band_0-3` - A-加权分频能量
+- `psy_iacc_band_0-3` - A-加权分频 IACC
+- `psy_ild_band_0-3` - A-加权分频 ILD
+
+</details>
+
+> 💡 **提示**：完整的特征说明（含公式和主观维度对应）请查看 [`FEATURES.md`](./FEATURES.md)
 
 ## 🔬 核心算法与理论
 
@@ -431,12 +473,12 @@ $$F = \frac{\sqrt[N]{\prod S_i}}{\frac{1}{N}\sum S_i}$$
 
 **架构**：Single-hidden-layer MLP，参数化设计
 
-$$\mathbf{h} = \text{ReLU}(\mathbf{W}_1 \mathbf{x} + \mathbf{b}_1), \quad \mathbf{W}_1 \in \mathbb{R}^{16 \times 8}$$
+$$\mathbf{h} = \text{ReLU}(\mathbf{W}_1 \mathbf{x} + \mathbf{b}_1), \quad \mathbf{W}_1 \in \mathbb{R}^{16 \times 60+}$$
 
 $$\hat{\mathbf{y}} = \text{Dropout}(\mathbf{h}, p=0.1) \mathbf{W}_2 + \mathbf{b}_2, \quad \mathbf{W}_2 \in \mathbb{R}^{12 \times 16}$$
 
 **输入**：
-$\mathbf{x} \in \mathbb{R}^8$（8维特征）  
+$\mathbf{x} \in \mathbb{R}^{60+}$（60+ 维特征）  
 **输出**：
 $\hat{\mathbf{y}} \in \mathbb{R}^{12}$（12维感知维度预测）
 
@@ -664,7 +706,7 @@ python main_pipeline.py --audio-dir ./audio_samples
 ### v1.0.0 - 初始版本（2025-01-15）
 
 - 🎯 Davidson-BT 扩展模型实现
-- 🔊 基础 8 维音频特征提取 (IACC, ILD, 频谱)
+- 🔊 基础音频特征提取 (IACC, ILD, 频谱等)
 - 🤖 12 维感知维度 MLP 回归
 - 📊 LOOCV 严格交叉验证
 - 📈 AES 论文级可视化框架
