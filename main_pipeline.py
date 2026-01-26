@@ -163,10 +163,7 @@ class SpatialAudioPerceptualSystem:
         logger.info("任务 2: 音频特征提取")
         logger.info("="*70)
         
-        feature_matrix = self.feature_extractor.extract_batch(
-            audio_files,
-            is_binaural=is_binaural
-        )
+        feature_matrix = self.feature_extractor.extract_batch(audio_files)
         
         self.features = {
             'matrix': feature_matrix,

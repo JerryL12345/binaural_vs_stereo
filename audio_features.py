@@ -249,7 +249,7 @@ class AudioFeatureExtractor:
             correlations.append(corr)
         
         correlations = np.array(correlations)
-        correlations = np.nan_to_num(correlations)
+        correlations = np.nan_to_num(np.asarray(correlations), nan=0.0, copy=False)
         
         features['iacc_max'] = np.max(correlations)
         features['iacc_at_0'] = correlations[max_delay]
@@ -272,7 +272,7 @@ class AudioFeatureExtractor:
         
         # 计算 ILD (dB)
         ild = 20 * np.log10(energy_left / energy_right)
-        ild = np.nan_to_num(ild)
+        ild = np.nan_to_num(np.asarray(ild), nan=0.0, copy=False)
         
         features['ild_mean'] = np.mean(ild)
         features['ild_std'] = np.std(ild)
@@ -336,7 +336,7 @@ class AudioFeatureExtractor:
             
             # 分频 IACC
             corr_band = np.corrcoef(y_left_filt, y_right_filt)[0, 1]
-            features[f'iacc_band_{band_idx}'] = np.nan_to_num(corr_band, 0.0)
+            features[f'iacc_band_{band_idx}'] = np.nan_to_num(np.asarray(corr_band), nan=0.0, copy=False)
             
             # 分频 ITD（仅中高频有意义）
             if band_idx >= 2:  # 中高频
@@ -350,7 +350,7 @@ class AudioFeatureExtractor:
             energy_right = np.sum(np.abs(y_right_filt))
             if energy_left > 1e-10 and energy_right > 1e-10:
                 ild_band = 20 * np.log10(energy_left / energy_right)
-                features[f'ild_band_{band_idx}_mean'] = np.nan_to_num(ild_band, 0.0)
+                features[f'ild_band_{band_idx}_mean'] = np.nan_to_num(np.asarray(ild_band), nan=0.0, copy=False)
             else:
                 features[f'ild_band_{band_idx}_mean'] = 0.0
         
@@ -389,13 +389,13 @@ class AudioFeatureExtractor:
         # 晚期 IACC
         if len(y_left[early_samples:]) > 10:
             late_corr = np.corrcoef(y_left[early_samples:], y_right[early_samples:])[0, 1]
-            features['late_iacc'] = np.nan_to_num(late_corr, 0.0)
+            features['late_iacc'] = np.nan_to_num(np.asarray(late_corr), nan=0.0, copy=False)
         else:
             features['late_iacc'] = 0.0
         
         # IACC 衰减
         early_corr = np.corrcoef(y_left[:early_samples], y_right[:early_samples])[0, 1]
-        early_corr = np.nan_to_num(early_corr, 0.0)
+        early_corr = np.nan_to_num(np.asarray(early_corr), nan=0.0, copy=False)
         features['iacc_decline'] = early_corr - features['late_iacc']
         
         return features
@@ -415,8 +415,8 @@ class AudioFeatureExtractor:
         sc_left = np.sum(freqs[:, np.newaxis] * S_left) / np.sum(S_left)
         sc_right = np.sum(freqs[:, np.newaxis] * S_right) / np.sum(S_right)
         
-        features['spectral_centroid_left'] = np.nan_to_num(sc_left, 0.0)
-        features['spectral_centroid_right'] = np.nan_to_num(sc_right, 0.0)
+        features['spectral_centroid_left'] = np.nan_to_num(np.asarray(sc_left), nan=0.0, copy=False)
+        features['spectral_centroid_right'] = np.nan_to_num(np.asarray(sc_right), nan=0.0, copy=False)
         features['spectral_centroid_diff'] = abs(sc_left - sc_right)
         
         # 谱平坦度
@@ -442,15 +442,15 @@ class AudioFeatureExtractor:
         sc_mid = np.sum(freqs[:, np.newaxis] * mid) / np.sum(mid)
         sc_side = np.sum(freqs[:, np.newaxis] * side) / np.sum(side)
         
-        features['mid_spectral_centroid'] = np.nan_to_num(sc_mid, 0.0)
-        features['side_spectral_centroid'] = np.nan_to_num(sc_side, 0.0)
+        features['mid_spectral_centroid'] = np.nan_to_num(np.asarray(sc_mid), nan=0.0, copy=False)
+        features['side_spectral_centroid'] = np.nan_to_num(np.asarray(sc_side), nan=0.0, copy=False)
         
         # 包络相关
         envelope_left = np.abs(signal.hilbert(y_left))
         envelope_right = np.abs(signal.hilbert(y_right))
         
         env_corr = np.corrcoef(envelope_left, envelope_right)[0, 1]
-        features['envelope_correlation'] = np.nan_to_num(env_corr, 0.0)
+        features['envelope_correlation'] = np.nan_to_num(np.asarray(env_corr), nan=0.0, copy=False)
         
         return features
     
@@ -481,9 +481,14 @@ class AudioFeatureExtractor:
             mask = (freqs >= f_min) & (freqs < f_max)
             
             if np.any(mask):
-                # A-加权能量
-                P_left_band = P_left[mask] * (a_curve_linear[mask] ** 2)
-                P_right_band = P_right[mask] * (a_curve_linear[mask] ** 2)
+                # A-加权能量（正确处理广播）
+                a_weights_band = a_curve_linear[mask]  # (n_freqs_in_band,)
+                
+                # 确保正确的广播：P 是 (n_freqs, n_frames)，需要 (n_freqs_in_band, 1)
+                a_weights_squared = (a_weights_band[:, np.newaxis] ** 2)  # (n_freqs_in_band, 1)
+                
+                P_left_band = P_left[mask] * a_weights_squared  # 广播 (n_freqs_in_band, n_frames)
+                P_right_band = P_right[mask] * a_weights_squared
                 
                 energy = (np.mean(P_left_band) + np.mean(P_right_band)) / 2
                 features[f'psy_energy_band_{band_idx}'] = np.log10(energy + 1e-10)
@@ -493,14 +498,14 @@ class AudioFeatureExtractor:
                 y_right_filt = self._bandpass_filter(y_right, f_min, f_max)
                 
                 iacc_band = np.corrcoef(y_left_filt, y_right_filt)[0, 1]
-                features[f'psy_iacc_band_{band_idx}'] = np.nan_to_num(iacc_band, 0.0)
+                features[f'psy_iacc_band_{band_idx}'] = np.nan_to_num(np.asarray(iacc_band), nan=0.0, copy=False)
                 
                 # 分频 ILD（加权）
                 energy_left = np.sum(np.abs(y_left_filt))
                 energy_right = np.sum(np.abs(y_right_filt))
                 if energy_left > 1e-10 and energy_right > 1e-10:
                     ild_band = 20 * np.log10(energy_left / energy_right)
-                    features[f'psy_ild_band_{band_idx}'] = np.nan_to_num(ild_band, 0.0)
+                    features[f'psy_ild_band_{band_idx}'] = np.nan_to_num(np.asarray(ild_band), nan=0.0, copy=False)
                 else:
                     features[f'psy_ild_band_{band_idx}'] = 0.0
             else:
@@ -610,7 +615,7 @@ class AudioFeatureExtractor:
             correlations.append(corr)
         
         correlations = np.array(correlations)
-        correlations = np.nan_to_num(correlations)
+        correlations = np.nan_to_num(np.asarray(correlations), nan=0.0, copy=False)
         
         # 找到最大相关的延迟
         best_delay_idx = np.argmax(np.abs(correlations))
