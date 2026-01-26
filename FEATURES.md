@@ -32,10 +32,10 @@
 $$\rho_{LR}(d) = \frac{1}{N}\sum_{t=0}^{N-1} \frac{(L_t - \mu_L)(R_{t+d} - \mu_R)}{\sigma_L \sigma_R}$$
 
 其中：
-- $L_t, R_t$：左右声道信号
-- $d$：时间延迟（样本数）
-- $\mu_L, \mu_R$：分别是左右声道的均值
-- $\sigma_L, \sigma_R$：分别是左右声道的标准差
+- $L_t, R_t$ ：左右声道信号
+- $d$ ：时间延迟（样本数）
+- $\mu_L, \mu_R$ ：分别是左右声道的均值
+- $\sigma_L, \sigma_R$ ：分别是左右声道的标准差
 
 **特征提取**：
 - `iacc_max`：最大相关系数（对应最优延迟）
@@ -51,10 +51,11 @@ $$\rho_{LR}(d) = \frac{1}{N}\sum_{t=0}^{N-1} \frac{(L_t - \mu_L)(R_{t+d} - \mu_R
 - 主观意义：ILD 差异越大，定位精准度越高，但也可能产生侧化感
 
 **公式**：
-$$\text{ILD}_{\text{freq}} = 20\log_{10}\left(\frac{|L_f|}{|R_f|}\right)$$
+
+$$\text{ILD}(f) = 20\log_{10}\left(\frac{|L_f|}{|R_f|}\right)$$
 
 其中：
-- $L_f, R_f$：频率 $f$ 处左右声道的频谱幅度
+- $L_f, R_f$ ：频率 $f$ 处左右声道的频谱幅度
 
 **特征提取**：
 - `ild_mean`：ILD 的均值
@@ -70,11 +71,12 @@ $$\text{ILD}_{\text{freq}} = 20\log_{10}\left(\frac{|L_f|}{|R_f|}\right)$$
 - 主观意义：MSC 低的频率区间会增强空间包围感和扩散感
 
 **公式**：
+
 $$\gamma^2_f = \frac{|G_{LR}(f)|^2}{G_L(f) \cdot G_R(f)}$$
 
 其中：
-- $G_L(f), G_R(f)$：左右声道的功率谱密度
-- $G_{LR}(f)$：左右声道的交叉功率谱密度
+- $G_L(f), G_R(f)$ ：左右声道的功率谱密度
+- $G_{LR}(f)$ ：左右声道的交叉功率谱密度
 
 **特征提取**：
 - `msc_mean`：MSC 在全频带的均值
@@ -90,11 +92,12 @@ $$\gamma^2_f = \frac{|G_{LR}(f)|^2}{G_L(f) \cdot G_R(f)}$$
 - 主观意义：ITD 越大，定位线索越清晰；过大的 ITD 可能产生不自然感
 
 **公式**：
+
 $$\text{ITD} = \arg\max_d |\rho_{LR}(d)| \cdot \frac{1}{f_s}$$
 
 其中：
-- $d$：使相关函数最大的延迟样本数
-- $f_s$：采样率
+- $d$ ：使相关函数最大的延迟样本数
+- $f_s$ ：采样率
 
 **特征提取**：
 - `itd_samples`：ITD 对应的样本数（可转换为毫秒）
@@ -151,9 +154,10 @@ $$\text{ITD} = \arg\max_d |\rho_{LR}(d)| \cdot \frac{1}{f_s}$$
 - 主观意义：比例越大，空间感越小（干声特性）；比例越小，包围感和混响感越强
 
 **公式**：
+
 $$E_{early/late} = \frac{\sum_{t=0}^{T_{early}} |x(t)|^2}{\sum_{t=T_{early}}^{T_{total}} |x(t)|^2}$$
 
-其中 $T_{early} \approx 80\text{ ms}$
+其中 $T_{early} \approx 80$ ms
 
 ---
 
@@ -168,6 +172,7 @@ $$E_{early/late} = \frac{\sum_{t=0}^{T_{early}} |x(t)|^2}{\sum_{t=T_{early}}^{T_
 - 主观意义：晚期反射的 IACC 决定了混响的方向感和包围感
 
 **公式**：
+
 $$\rho_{LR}^{\text{late}}(d) = \frac{1}{N_{late}}\sum_{t=T_{early}}^{T_{total}} \frac{(L_t - \mu_L^{late})(R_{t+d} - \mu_R^{late})}{\sigma_L^{late} \sigma_R^{late}}$$
 
 ---
@@ -190,9 +195,10 @@ $$\Delta \rho = \rho_{LR}^{\text{early}} - \rho_{LR}^{\text{late}}$$
 - 主观意义：谱质心高 → 声音明亮；谱质心低 → 声音温暖/沉闷
 
 **公式**：
+
 $$SC = \frac{\sum_f f \cdot |X(f)|}{\sum_f |X(f)|}$$
 
-其中 $f$ 是频率，$X(f)$ 是频谱幅度
+其中 $f$ 是频率， $X(f)$ 是频谱幅度
 
 **特征提取**：
 - `spectral_centroid_left`：左声道谱质心
@@ -279,6 +285,7 @@ $$SF = \frac{(\prod_{f=0}^{N-1} |X(f)|)^{1/N}}{\frac{1}{N}\sum_{f=0}^{N-1} |X(f)
 **含义**：信号的有效值，反映整体响度。
 
 **公式**：
+
 $$\text{RMS} = \sqrt{\frac{1}{N}\sum_{t=0}^{N-1} x(t)^2}$$
 
 **特征**：
