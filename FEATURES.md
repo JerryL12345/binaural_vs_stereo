@@ -51,7 +51,7 @@ $$\rho_{LR}(d) = \frac{1}{N}\sum_{t=0}^{N-1} \frac{(L_t - \mu_L)(R_{t+d} - \mu_R
 - 主观意义：ILD 差异越大，定位精准度越高，但也可能产生侧化感
 
 **公式**：
-$$\text{ILD}_{\text{freq}} = 20\log_{10}\left(\frac{|L_f|}{|R_f|}\right)$$
+- $$\text{ILD}_{\text{freq}} = 20\log_{10}\left(\frac{|L_f|}{|R_f|}\right)$$
 
 其中：
 - $L_f, R_f$：频率 $f$ 处左右声道的频谱幅度
