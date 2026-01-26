@@ -678,7 +678,7 @@ python main_pipeline.py --audio-dir ./audio_samples
 | 📄 **许可证** | 本项目仅供学术研究使用 |
 | 💬 **联系方式** | 如有问题或建议，欢迎 Issue/Pull Request |
 | 📅 **最后更新** | 2026年1月22日 |
-| ✅ **项目状态** | 生产就绪 |
+| ✅ **项目状态** | 就绪 |
 
 ---
 
