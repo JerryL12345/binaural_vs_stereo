@@ -29,7 +29,8 @@ DIMENSIONS = [
 ]
 
 
-def generate_dummy_comparison_data(n_samples: int = 24, output_dir: str = './data') -> str:
+def generate_dummy_comparison_data(n_samples: int = 24, output_dir: str = './data', 
+                                  with_labels: bool = True) -> str:
     """
     生成虚拟配对比较数据
     
@@ -39,6 +40,8 @@ def generate_dummy_comparison_data(n_samples: int = 24, output_dir: str = './dat
         样本数量
     output_dir : str
         输出目录
+    with_labels : bool
+        是否生成类别标签（可绕过K-means聚类）
         
     返回:
     --------
@@ -48,6 +51,17 @@ def generate_dummy_comparison_data(n_samples: int = 24, output_dir: str = './dat
     Path(output_dir).mkdir(parents=True, exist_ok=True)
     
     logger.info(f"生成 {n_samples} 个样本的配对比较数据...")
+    if with_labels:
+        logger.info("  包含预定义类别标签（可跳过K-means聚类）")
+    
+    # 生成样本的类别标签（前半部分binaural，后半部分stereo）
+    sample_labels = {}
+    if with_labels:
+        mid_point = n_samples // 2
+        for i in range(n_samples):
+            sample_labels[i] = 'binaural' if i < mid_point else 'stereo'
+        logger.info(f"  样本0-{mid_point-1}: binaural")
+        logger.info(f"  样本{mid_point}-{n_samples-1}: stereo")
     
     data = []
     
@@ -62,12 +76,19 @@ def generate_dummy_comparison_data(n_samples: int = 24, output_dir: str = './dat
             
             if i != j:
                 result = np.random.choice(['win', 'lose', 'tie'], p=[0.4, 0.4, 0.2])
-                data.append({
+                row = {
                     'dimension': dim_name,
                     'sample_i': i,
                     'sample_j': j,
                     'result': result
-                })
+                }
+                
+                # 添加类别标签
+                if with_labels:
+                    row['category_i'] = sample_labels[i]
+                    row['category_j'] = sample_labels[j]
+                
+                data.append(row)
     
     df = pd.DataFrame(data)
     
@@ -75,6 +96,10 @@ def generate_dummy_comparison_data(n_samples: int = 24, output_dir: str = './dat
     df.to_csv(csv_path, index=False)
     
     logger.info(f"已生成 {len(df)} 条比较记录")
+    if with_labels:
+        logger.info(f"  列: dimension, sample_i, sample_j, result, category_i, category_j")
+    else:
+        logger.info(f"  列: dimension, sample_i, sample_j, result")
     logger.info(f"已保存到: {csv_path}")
     
     return str(csv_path)
@@ -161,6 +186,10 @@ def main():
     parser.add_argument('--duration', type=float, default=2.0, help='音频时长（秒）')
     parser.add_argument('--output-dir', type=str, default='./data', help='数据输出目录')
     parser.add_argument('--audio-dir', type=str, default='./audio_samples', help='音频输出目录')
+    parser.add_argument('--with-labels', action='store_true', default=True,
+                       help='生成类别标签（默认：是，可跳过K-means聚类）')
+    parser.add_argument('--no-labels', action='store_false', dest='with_labels',
+                       help='不生成类别标签（需要K-means聚类）')
     
     args = parser.parse_args()
     
@@ -169,7 +198,9 @@ def main():
     logger.info("="*70)
     
     # 生成数据
-    comparison_file = generate_dummy_comparison_data(args.n_samples, args.output_dir)
+    comparison_file = generate_dummy_comparison_data(
+        args.n_samples, args.output_dir, with_labels=args.with_labels
+    )
     audio_dir = generate_dummy_audio_files(args.n_samples, args.duration, args.audio_dir)
     
     logger.info("\n" + "="*70)
@@ -180,6 +211,10 @@ def main():
     logger.info(f"  --audio-dir {audio_dir} \\")
     logger.info(f"  --comparison-file {comparison_file} \\")
     logger.info(f"  --sample-count {args.n_samples}")
+    
+    if args.with_labels:
+        logger.info("\n💡 提示：数据包含预定义标签，可跳过K-means聚类")
+        logger.info("   CSV包含 category_i 和 category_j 列（binaural/stereo）")
 
 
 if __name__ == '__main__':

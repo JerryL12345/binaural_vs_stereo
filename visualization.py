@@ -5,6 +5,11 @@
 
 import numpy as np
 import pandas as pd
+
+# Set matplotlib backend BEFORE importing pyplot
+import matplotlib
+matplotlib.use('Agg')  # Use Agg backend (non-interactive, no GUI)
+
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
@@ -112,7 +117,7 @@ class AESVisualization:
         save_name: str = 'feature_correlation_heatmap.pdf'
     ):
         """
-        图2: 音频特征相关性热图
+        图2: 音频特征相关性热图 (自适应高维显示)
         
         参数:
         -----------
@@ -123,26 +128,150 @@ class AESVisualization:
         """
         # 计算相关矩阵
         corr_matrix = np.corrcoef(features.T)
+        n_features = len(feature_names)
         
-        fig, ax = plt.subplots(figsize=(8, 7))
+        # 根据特征数量动态调整图表大小 - 优先保证轴标签清晰
+        # 增大图表尺寸，确保所有特征名清晰可读
+        if n_features <= 20:
+            # 小规模: 所有标签
+            figsize = (max(12, n_features * 0.6), max(10, n_features * 0.55))
+            label_step = 1
+            fontsize = 10
+            cbar_shrink = 0.8
+        elif n_features <= 50:
+            # 中等规模: 所有标签但字号适当缩小
+            figsize = (max(16, n_features * 0.5), max(14, n_features * 0.45))
+            label_step = 1  # 显示所有标签
+            fontsize = max(6, 10 - (n_features - 20) * 0.1)
+            cbar_shrink = 0.7
+        else:
+            # 大规模: 更大尺寸确保标签可读
+            figsize = (max(20, n_features * 0.4), max(18, n_features * 0.38))
+            label_step = 1  # 显示所有标签
+            fontsize = max(4, 8 - (n_features - 50) * 0.05)
+            cbar_shrink = 0.6
+        
+        fig, ax = plt.subplots(figsize=figsize, dpi=150)
+        
+        # 显示所有标签（不再跳过）
+        x_labels = feature_names
+        y_labels = feature_names
         
         # 使用seaborn绘制热图
         mask = np.triu(np.ones_like(corr_matrix, dtype=bool), k=1)
-        sns.heatmap(corr_matrix, mask=mask, annot=True, fmt='.2f',
+        
+        # 根据维度调整热图参数
+        linewidth = max(0.05, 0.3 - n_features * 0.003)
+        
+        # 不显示数字注释，只显示颜色热图
+        sns.heatmap(corr_matrix, mask=mask, annot=False,
                    cmap='RdBu_r', center=0, vmin=-1, vmax=1,
-                   square=True, linewidths=0.5,
-                   xticklabels=feature_names,
-                   yticklabels=feature_names,
-                   cbar_kws={'label': 'Pearson Correlation'},
+                   square=True, linewidths=linewidth,
+                   xticklabels=x_labels,
+                   yticklabels=y_labels,
+                   cbar_kws={'label': 'Pearson Correlation', 
+                            'shrink': cbar_shrink},
                    ax=ax)
         
+        # 设置标签字体大小
+        ax.set_xticklabels(ax.get_xticklabels(), fontsize=fontsize, rotation=45, ha='right')
+        ax.set_yticklabels(ax.get_yticklabels(), fontsize=fontsize, rotation=0)
+        
         ax.set_title('Audio Feature Correlation Matrix', 
-                    fontweight='bold', pad=15)
+                    fontweight='bold', pad=15, fontsize=14)
+        
+        # 根据特征数量调整刻度标签字体大小
+        tick_size = max(6, 10 - n_features * 0.05)
+        ax.tick_params(axis='both', labelsize=tick_size)
         plt.xticks(rotation=45, ha='right')
         plt.yticks(rotation=0)
         
-        plt.savefig(self.output_dir / save_name, format='pdf')
-        logger.info(f"已保存: {save_name}")
+        plt.tight_layout()
+        plt.savefig(self.output_dir / save_name, format='pdf', dpi=150)
+        logger.info(f"已保存: {save_name} (特征数: {n_features})")
+        plt.close()
+        
+        # 如果特征数>50，生成额外的分块视图
+        if n_features > 50:
+            self._plot_correlation_blocks(
+                corr_matrix, feature_names, 
+                block_size=20,
+                save_name=save_name.replace('.pdf', '_blocks.pdf')
+            )
+    
+    def _plot_correlation_blocks(
+        self,
+        corr_matrix: np.ndarray,
+        feature_names: List[str],
+        block_size: int = 20,
+        save_name: str = 'feature_correlation_heatmap_blocks.pdf'
+    ):
+        """
+        分块显示高维相关性矩阵，使其更清晰易读
+        
+        参数:
+        -----------
+        corr_matrix : np.ndarray
+            相关系数矩阵
+        feature_names : list
+            特征名称列表
+        block_size : int
+            每个块的大小
+        save_name : str
+            保存文件名
+        """
+        n_features = len(feature_names)
+        n_blocks = (n_features + block_size - 1) // block_size
+        
+        # 创建多个子图显示不同的块
+        fig, axes = plt.subplots(n_blocks, n_blocks, 
+                                figsize=(4*n_blocks, 4*n_blocks),
+                                dpi=100)
+        
+        if n_blocks == 1:
+            axes = [[axes]]
+        elif n_blocks > 1:
+            if axes.ndim == 1:
+                axes = axes.reshape(n_blocks, 1)
+        
+        for i in range(n_blocks):
+            for j in range(n_blocks):
+                if i > j:
+                    # 隐藏上三角
+                    axes[i, j].set_visible(False)
+                    continue
+                
+                # 获取子矩阵范围
+                i_start = i * block_size
+                i_end = min((i + 1) * block_size, n_features)
+                j_start = j * block_size
+                j_end = min((j + 1) * block_size, n_features)
+                
+                # 提取子矩阵
+                sub_corr = corr_matrix[i_start:i_end, j_start:j_end]
+                sub_names_y = feature_names[i_start:i_end]
+                sub_names_x = feature_names[j_start:j_end]
+                
+                ax = axes[i, j]
+                
+                # 绘制子矩阵热图
+                sns.heatmap(sub_corr, annot=True, fmt='.2f',
+                           cmap='RdBu_r', center=0, vmin=-1, vmax=1,
+                           square=True, linewidths=0.3,
+                           xticklabels=sub_names_x,
+                           yticklabels=sub_names_y,
+                           cbar=False,
+                           ax=ax)
+                
+                ax.tick_params(axis='both', labelsize=8)
+                ax.set_title(f'Block [{i},{j}]', fontsize=10, pad=5)
+                plt.setp(ax.get_xticklabels(), rotation=45, ha='right')
+        
+        fig.suptitle('Audio Feature Correlation Matrix (Block View)', 
+                    fontsize=14, fontweight='bold', y=0.995)
+        plt.tight_layout()
+        plt.savefig(self.output_dir / save_name, format='pdf', dpi=150, bbox_inches='tight')
+        logger.info(f"已保存分块视图: {save_name}")
         plt.close()
     
     def plot_prediction_vs_actual(
@@ -579,3 +708,65 @@ class AESVisualization:
         
         logger.info(f"所有图表已保存到 {self.output_dir}")
         logger.info("="*70)
+    
+    def plot_feature_importance_attention(
+        self,
+        feature_importance: np.ndarray,
+        feature_names: List[str],
+        top_k: int = 20,
+        save_name: str = 'feature_importance.pdf'
+    ):
+        """
+        可视化特征重要性（基于注意力权重）
+        
+        参数:
+        -----------
+        feature_importance : np.ndarray
+            特征重要性分数 (n_features,)
+        feature_names : List[str]
+            特征名称列表
+        top_k : int
+            显示前k个最重要的特征（默认: 20）
+        save_name : str
+            保存文件名
+        """
+        save_path = self.output_dir / save_name
+        
+        # 排序并选择top_k
+        sorted_indices = np.argsort(feature_importance)[::-1][:top_k]
+        top_importance = feature_importance[sorted_indices]
+        top_names = [feature_names[i] for i in sorted_indices]
+        
+        # 绘图
+        fig, ax = plt.subplots(figsize=(10, 8), dpi=150)
+        
+        # 使用渐变颜色
+        colors = plt.cm.viridis(np.linspace(0.3, 0.9, top_k))
+        
+        bars = ax.barh(range(top_k), top_importance, color=colors)
+        ax.set_yticks(range(top_k))
+        ax.set_yticklabels(top_names, fontsize=9)
+        ax.set_xlabel('Attention Weight (Feature Importance)', fontsize=12, fontweight='bold')
+        ax.set_title(f'Top {top_k} Most Important Audio Features\\n(Based on Attention Weights)', 
+                    fontsize=13, fontweight='bold', pad=15)
+        ax.invert_yaxis()
+        
+        # 添加网格
+        ax.grid(axis='x', alpha=0.3, linestyle='--')
+        ax.set_axisbelow(True)
+        
+        # 在条形图上添加数值
+        for i, (bar, val) in enumerate(zip(bars, top_importance)):
+            ax.text(val + max(top_importance) * 0.01, i, f'{val:.4f}', 
+                   va='center', fontsize=8)
+        
+        plt.tight_layout()
+        plt.savefig(save_path, dpi=300, bbox_inches='tight')
+        
+        # 同时保存PNG版本用于Web显示
+        png_path = save_path.with_suffix('.png')
+        plt.savefig(png_path, dpi=300, bbox_inches='tight')
+        plt.close()
+        
+        logger.info(f"特征重要性可视化已保存: {save_path}")
+        logger.info(f"PNG版本已保存: {png_path}")

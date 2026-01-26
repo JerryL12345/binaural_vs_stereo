@@ -1,0 +1,1600 @@
+dimension,sample_i,sample_j,result,category_i,category_j
+Brightness,14,1,lose,stereo,binaural
+Brightness,17,3,lose,stereo,binaural
+Brightness,12,18,tie,stereo,stereo
+Brightness,5,18,lose,binaural,stereo
+Brightness,19,6,win,stereo,binaural
+Brightness,4,19,win,binaural,stereo
+Brightness,21,10,win,stereo,binaural
+Brightness,0,8,win,binaural,binaural
+Brightness,19,9,tie,stereo,binaural
+Brightness,7,11,win,binaural,binaural
+Brightness,15,6,lose,stereo,binaural
+Brightness,11,19,win,binaural,stereo
+Brightness,2,10,win,binaural,binaural
+Brightness,1,10,win,binaural,binaural
+Brightness,22,9,tie,stereo,binaural
+Brightness,23,18,win,stereo,stereo
+Brightness,12,18,tie,stereo,stereo
+Brightness,19,7,lose,stereo,binaural
+Brightness,8,10,lose,binaural,binaural
+Brightness,3,5,lose,binaural,binaural
+Brightness,3,16,win,binaural,stereo
+Brightness,20,22,tie,stereo,stereo
+Brightness,3,8,win,binaural,binaural
+Brightness,14,15,lose,stereo,stereo
+Brightness,3,20,win,binaural,stereo
+Brightness,23,3,win,stereo,binaural
+Brightness,10,11,win,binaural,binaural
+Brightness,4,2,win,binaural,binaural
+Brightness,8,17,tie,binaural,stereo
+Brightness,0,8,win,binaural,binaural
+Brightness,7,10,win,binaural,binaural
+Brightness,2,22,tie,binaural,stereo
+Brightness,7,0,win,binaural,binaural
+Brightness,9,2,lose,binaural,binaural
+Brightness,12,11,tie,stereo,binaural
+Brightness,1,9,win,binaural,binaural
+Brightness,7,4,lose,binaural,binaural
+Brightness,12,14,win,stereo,stereo
+Brightness,20,4,tie,stereo,binaural
+Brightness,2,11,lose,binaural,binaural
+Brightness,4,13,win,binaural,stereo
+Brightness,3,11,win,binaural,binaural
+Brightness,9,16,win,binaural,stereo
+Brightness,15,14,lose,stereo,stereo
+Brightness,0,10,lose,binaural,binaural
+Brightness,3,2,lose,binaural,binaural
+Brightness,9,7,win,binaural,binaural
+Brightness,23,6,tie,stereo,binaural
+Brightness,18,6,win,stereo,binaural
+Brightness,4,10,lose,binaural,binaural
+Brightness,22,6,win,stereo,binaural
+Brightness,4,21,win,binaural,stereo
+Brightness,23,16,win,stereo,stereo
+Brightness,14,21,win,stereo,stereo
+Brightness,3,1,win,binaural,binaural
+Brightness,3,10,win,binaural,binaural
+Brightness,19,17,lose,stereo,stereo
+Brightness,12,8,tie,stereo,binaural
+Brightness,3,6,win,binaural,binaural
+Brightness,2,7,win,binaural,binaural
+Brightness,3,21,tie,binaural,stereo
+Brightness,20,13,lose,stereo,stereo
+Brightness,19,1,lose,stereo,binaural
+Brightness,2,8,tie,binaural,binaural
+Brightness,3,9,tie,binaural,binaural
+Brightness,12,22,win,stereo,stereo
+Brightness,13,4,win,stereo,binaural
+Brightness,18,16,tie,stereo,stereo
+Brightness,12,6,win,stereo,binaural
+Brightness,16,14,lose,stereo,stereo
+Brightness,5,23,win,binaural,stereo
+Brightness,11,0,win,binaural,binaural
+Brightness,4,22,lose,binaural,stereo
+Brightness,7,10,lose,binaural,binaural
+Brightness,16,18,lose,stereo,stereo
+Brightness,9,20,lose,binaural,stereo
+Brightness,3,22,win,binaural,stereo
+Brightness,22,6,tie,stereo,binaural
+Brightness,21,10,win,stereo,binaural
+Brightness,9,13,win,binaural,stereo
+Brightness,21,14,lose,stereo,stereo
+Brightness,19,14,lose,stereo,stereo
+Brightness,11,6,lose,binaural,binaural
+Brightness,5,15,win,binaural,stereo
+Brightness,2,23,win,binaural,stereo
+Brightness,19,18,lose,stereo,stereo
+Brightness,13,5,win,stereo,binaural
+Brightness,16,21,lose,stereo,stereo
+Brightness,1,15,lose,binaural,stereo
+Brightness,9,6,lose,binaural,binaural
+Brightness,5,13,win,binaural,stereo
+Brightness,1,2,win,binaural,binaural
+Brightness,17,21,tie,stereo,stereo
+Brightness,23,22,lose,stereo,stereo
+Brightness,22,15,tie,stereo,stereo
+Brightness,10,2,lose,binaural,binaural
+Brightness,12,23,win,stereo,stereo
+Brightness,7,10,win,binaural,binaural
+Brightness,5,14,win,binaural,stereo
+Brightness,9,22,lose,binaural,stereo
+Brightness,23,4,win,stereo,binaural
+Brightness,14,13,lose,stereo,stereo
+Brightness,15,1,win,stereo,binaural
+Brightness,23,6,win,stereo,binaural
+Brightness,9,13,win,binaural,stereo
+Brightness,8,13,lose,binaural,stereo
+Brightness,17,12,lose,stereo,stereo
+Brightness,19,15,lose,stereo,stereo
+Brightness,2,4,win,binaural,binaural
+Brightness,13,1,tie,stereo,binaural
+Brightness,14,0,lose,stereo,binaural
+Brightness,12,19,win,stereo,stereo
+Brightness,18,7,lose,stereo,binaural
+Brightness,6,5,win,binaural,binaural
+Brightness,20,9,tie,stereo,binaural
+Brightness,20,2,lose,stereo,binaural
+Brightness,13,11,win,stereo,binaural
+Brightness,9,3,lose,binaural,binaural
+Brightness,8,16,win,binaural,stereo
+Brightness,2,16,lose,binaural,stereo
+Brightness,22,7,win,stereo,binaural
+Brightness,20,16,tie,stereo,stereo
+Brightness,11,4,tie,binaural,binaural
+Brightness,5,0,win,binaural,binaural
+Brightness,10,11,tie,binaural,binaural
+Brightness,22,21,tie,stereo,stereo
+Brightness,3,18,win,binaural,stereo
+Brightness,13,20,lose,stereo,stereo
+Brightness,11,16,lose,binaural,stereo
+Brightness,21,7,win,stereo,binaural
+Brightness,12,23,lose,stereo,stereo
+Brightness,11,18,lose,binaural,stereo
+Brightness,12,16,lose,stereo,stereo
+Brightness,21,14,win,stereo,stereo
+Brightness,20,6,lose,stereo,binaural
+Fullness/Thickness,9,16,win,binaural,stereo
+Fullness/Thickness,23,8,lose,stereo,binaural
+Fullness/Thickness,15,19,lose,stereo,stereo
+Fullness/Thickness,10,3,lose,binaural,binaural
+Fullness/Thickness,11,7,tie,binaural,binaural
+Fullness/Thickness,15,7,tie,stereo,binaural
+Fullness/Thickness,16,19,lose,stereo,stereo
+Fullness/Thickness,18,17,win,stereo,stereo
+Fullness/Thickness,5,17,win,binaural,stereo
+Fullness/Thickness,19,18,lose,stereo,stereo
+Fullness/Thickness,5,3,win,binaural,binaural
+Fullness/Thickness,0,13,tie,binaural,stereo
+Fullness/Thickness,15,12,tie,stereo,stereo
+Fullness/Thickness,2,5,lose,binaural,binaural
+Fullness/Thickness,10,2,lose,binaural,binaural
+Fullness/Thickness,5,9,win,binaural,binaural
+Fullness/Thickness,15,4,tie,stereo,binaural
+Fullness/Thickness,11,21,tie,binaural,stereo
+Fullness/Thickness,14,9,lose,stereo,binaural
+Fullness/Thickness,1,2,lose,binaural,binaural
+Fullness/Thickness,20,0,win,stereo,binaural
+Fullness/Thickness,17,11,lose,stereo,binaural
+Fullness/Thickness,3,1,lose,binaural,binaural
+Fullness/Thickness,17,14,win,stereo,stereo
+Fullness/Thickness,4,10,win,binaural,binaural
+Fullness/Thickness,0,19,win,binaural,stereo
+Fullness/Thickness,19,13,win,stereo,stereo
+Fullness/Thickness,15,21,win,stereo,stereo
+Fullness/Thickness,23,8,lose,stereo,binaural
+Fullness/Thickness,0,13,win,binaural,stereo
+Fullness/Thickness,10,20,win,binaural,stereo
+Fullness/Thickness,19,22,lose,stereo,stereo
+Fullness/Thickness,12,3,win,stereo,binaural
+Fullness/Thickness,6,3,lose,binaural,binaural
+Fullness/Thickness,17,1,lose,stereo,binaural
+Fullness/Thickness,8,20,tie,binaural,stereo
+Fullness/Thickness,21,20,win,stereo,stereo
+Fullness/Thickness,8,4,win,binaural,binaural
+Fullness/Thickness,0,18,tie,binaural,stereo
+Fullness/Thickness,0,7,win,binaural,binaural
+Fullness/Thickness,16,23,tie,stereo,stereo
+Fullness/Thickness,4,5,lose,binaural,binaural
+Fullness/Thickness,6,16,lose,binaural,stereo
+Fullness/Thickness,4,14,win,binaural,stereo
+Fullness/Thickness,14,20,lose,stereo,stereo
+Fullness/Thickness,4,11,lose,binaural,binaural
+Fullness/Thickness,18,7,win,stereo,binaural
+Fullness/Thickness,16,3,win,stereo,binaural
+Fullness/Thickness,20,17,lose,stereo,stereo
+Fullness/Thickness,8,3,tie,binaural,binaural
+Fullness/Thickness,1,15,lose,binaural,stereo
+Fullness/Thickness,4,21,lose,binaural,stereo
+Fullness/Thickness,8,1,win,binaural,binaural
+Fullness/Thickness,19,7,win,stereo,binaural
+Fullness/Thickness,0,9,tie,binaural,binaural
+Fullness/Thickness,3,1,win,binaural,binaural
+Fullness/Thickness,14,15,win,stereo,stereo
+Fullness/Thickness,8,19,win,binaural,stereo
+Fullness/Thickness,11,13,lose,binaural,stereo
+Fullness/Thickness,5,16,win,binaural,stereo
+Fullness/Thickness,6,3,lose,binaural,binaural
+Fullness/Thickness,15,14,tie,stereo,stereo
+Fullness/Thickness,13,2,win,stereo,binaural
+Fullness/Thickness,7,5,lose,binaural,binaural
+Fullness/Thickness,6,22,tie,binaural,stereo
+Fullness/Thickness,0,7,tie,binaural,binaural
+Fullness/Thickness,12,19,win,stereo,stereo
+Fullness/Thickness,0,21,lose,binaural,stereo
+Fullness/Thickness,11,21,tie,binaural,stereo
+Fullness/Thickness,7,0,win,binaural,binaural
+Fullness/Thickness,6,23,win,binaural,stereo
+Fullness/Thickness,14,19,win,stereo,stereo
+Fullness/Thickness,14,22,win,stereo,stereo
+Fullness/Thickness,8,16,win,binaural,stereo
+Fullness/Thickness,22,14,win,stereo,stereo
+Fullness/Thickness,22,21,tie,stereo,stereo
+Fullness/Thickness,15,14,lose,stereo,stereo
+Fullness/Thickness,6,23,lose,binaural,stereo
+Fullness/Thickness,18,6,lose,stereo,binaural
+Fullness/Thickness,20,19,win,stereo,stereo
+Fullness/Thickness,22,11,lose,stereo,binaural
+Fullness/Thickness,9,10,win,binaural,binaural
+Fullness/Thickness,16,9,win,stereo,binaural
+Fullness/Thickness,22,16,win,stereo,stereo
+Fullness/Thickness,20,9,tie,stereo,binaural
+Fullness/Thickness,6,11,win,binaural,binaural
+Fullness/Thickness,11,20,win,binaural,stereo
+Fullness/Thickness,11,10,tie,binaural,binaural
+Fullness/Thickness,22,3,win,stereo,binaural
+Fullness/Thickness,23,11,tie,stereo,binaural
+Fullness/Thickness,13,2,win,stereo,binaural
+Fullness/Thickness,17,14,tie,stereo,stereo
+Fullness/Thickness,9,3,lose,binaural,binaural
+Fullness/Thickness,6,3,lose,binaural,binaural
+Fullness/Thickness,10,16,tie,binaural,stereo
+Fullness/Thickness,6,16,lose,binaural,stereo
+Fullness/Thickness,17,15,win,stereo,stereo
+Fullness/Thickness,17,18,lose,stereo,stereo
+Fullness/Thickness,14,8,tie,stereo,binaural
+Fullness/Thickness,20,11,win,stereo,binaural
+Fullness/Thickness,4,23,lose,binaural,stereo
+Fullness/Thickness,23,5,lose,stereo,binaural
+Fullness/Thickness,9,14,tie,binaural,stereo
+Fullness/Thickness,7,14,tie,binaural,stereo
+Fullness/Thickness,4,18,tie,binaural,stereo
+Fullness/Thickness,14,4,win,stereo,binaural
+Fullness/Thickness,13,23,win,stereo,stereo
+Fullness/Thickness,20,18,win,stereo,stereo
+Fullness/Thickness,5,7,lose,binaural,binaural
+Fullness/Thickness,1,11,lose,binaural,binaural
+Fullness/Thickness,15,10,win,stereo,binaural
+Fullness/Thickness,22,2,lose,stereo,binaural
+Fullness/Thickness,2,22,lose,binaural,stereo
+Fullness/Thickness,10,3,tie,binaural,binaural
+Fullness/Thickness,3,8,lose,binaural,binaural
+Fullness/Thickness,4,1,tie,binaural,binaural
+Fullness/Thickness,6,22,lose,binaural,stereo
+Fullness/Thickness,15,1,lose,stereo,binaural
+Fullness/Thickness,21,17,lose,stereo,stereo
+Fullness/Thickness,5,7,lose,binaural,binaural
+Fullness/Thickness,4,19,lose,binaural,stereo
+Fullness/Thickness,23,22,lose,stereo,stereo
+Fullness/Thickness,5,22,tie,binaural,stereo
+Fullness/Thickness,22,16,win,stereo,stereo
+Fullness/Thickness,3,10,lose,binaural,binaural
+Fullness/Thickness,6,10,win,binaural,binaural
+Fullness/Thickness,14,20,win,stereo,stereo
+Fullness/Thickness,20,3,lose,stereo,binaural
+Fullness/Thickness,18,6,tie,stereo,binaural
+Fullness/Thickness,8,11,win,binaural,binaural
+Fullness/Thickness,13,0,lose,stereo,binaural
+Fullness/Thickness,18,12,win,stereo,stereo
+Fullness/Thickness,14,13,lose,stereo,stereo
+Fullness/Thickness,23,19,win,stereo,stereo
+Fullness/Thickness,22,20,tie,stereo,stereo
+Fullness/Thickness,2,12,win,binaural,stereo
+Clarity,10,3,lose,binaural,binaural
+Clarity,4,8,win,binaural,binaural
+Clarity,20,8,lose,stereo,binaural
+Clarity,8,1,tie,binaural,binaural
+Clarity,17,18,lose,stereo,stereo
+Clarity,14,5,tie,stereo,binaural
+Clarity,21,13,lose,stereo,stereo
+Clarity,4,19,lose,binaural,stereo
+Clarity,4,3,lose,binaural,binaural
+Clarity,15,20,lose,stereo,stereo
+Clarity,2,22,tie,binaural,stereo
+Clarity,11,20,win,binaural,stereo
+Clarity,21,6,win,stereo,binaural
+Clarity,7,3,lose,binaural,binaural
+Clarity,16,17,lose,stereo,stereo
+Clarity,23,10,tie,stereo,binaural
+Clarity,4,2,lose,binaural,binaural
+Clarity,0,13,win,binaural,stereo
+Clarity,1,8,win,binaural,binaural
+Clarity,5,21,tie,binaural,stereo
+Clarity,20,19,lose,stereo,stereo
+Clarity,19,11,lose,stereo,binaural
+Clarity,1,22,lose,binaural,stereo
+Clarity,15,16,win,stereo,stereo
+Clarity,14,9,win,stereo,binaural
+Clarity,11,10,win,binaural,binaural
+Clarity,12,18,win,stereo,stereo
+Clarity,7,23,lose,binaural,stereo
+Clarity,15,18,win,stereo,stereo
+Clarity,22,17,lose,stereo,stereo
+Clarity,7,21,win,binaural,stereo
+Clarity,7,12,tie,binaural,stereo
+Clarity,15,18,lose,stereo,stereo
+Clarity,0,18,win,binaural,stereo
+Clarity,1,5,tie,binaural,binaural
+Clarity,10,18,tie,binaural,stereo
+Clarity,3,18,tie,binaural,stereo
+Clarity,16,11,win,stereo,binaural
+Clarity,16,0,win,stereo,binaural
+Clarity,8,14,lose,binaural,stereo
+Clarity,3,13,lose,binaural,stereo
+Clarity,5,14,lose,binaural,stereo
+Clarity,0,12,lose,binaural,stereo
+Clarity,18,9,win,stereo,binaural
+Clarity,0,20,win,binaural,stereo
+Clarity,21,20,lose,stereo,stereo
+Clarity,23,18,lose,stereo,stereo
+Clarity,16,14,win,stereo,stereo
+Clarity,8,22,lose,binaural,stereo
+Clarity,18,12,lose,stereo,stereo
+Clarity,5,10,win,binaural,binaural
+Clarity,21,6,win,stereo,binaural
+Clarity,2,4,lose,binaural,binaural
+Clarity,4,3,win,binaural,binaural
+Clarity,5,21,win,binaural,stereo
+Clarity,17,1,lose,stereo,binaural
+Clarity,10,12,lose,binaural,stereo
+Clarity,11,23,lose,binaural,stereo
+Clarity,1,12,win,binaural,stereo
+Clarity,14,16,lose,stereo,stereo
+Clarity,17,6,lose,stereo,binaural
+Clarity,4,12,lose,binaural,stereo
+Clarity,11,10,lose,binaural,binaural
+Clarity,17,7,win,stereo,binaural
+Clarity,7,6,tie,binaural,binaural
+Clarity,17,15,tie,stereo,stereo
+Clarity,17,8,tie,stereo,binaural
+Clarity,12,1,win,stereo,binaural
+Clarity,13,5,tie,stereo,binaural
+Clarity,6,15,lose,binaural,stereo
+Clarity,4,19,win,binaural,stereo
+Clarity,5,23,win,binaural,stereo
+Clarity,17,16,win,stereo,stereo
+Clarity,18,8,lose,stereo,binaural
+Clarity,15,11,win,stereo,binaural
+Clarity,2,7,win,binaural,binaural
+Clarity,11,16,tie,binaural,stereo
+Clarity,9,17,win,binaural,stereo
+Clarity,2,14,win,binaural,stereo
+Clarity,11,13,tie,binaural,stereo
+Clarity,19,22,win,stereo,stereo
+Clarity,17,0,win,stereo,binaural
+Clarity,13,9,tie,stereo,binaural
+Clarity,17,9,lose,stereo,binaural
+Clarity,17,0,win,stereo,binaural
+Clarity,22,3,win,stereo,binaural
+Clarity,19,4,win,stereo,binaural
+Clarity,2,1,win,binaural,binaural
+Clarity,1,2,win,binaural,binaural
+Clarity,19,7,win,stereo,binaural
+Clarity,22,1,lose,stereo,binaural
+Clarity,5,22,win,binaural,stereo
+Clarity,15,11,tie,stereo,binaural
+Clarity,20,11,lose,stereo,binaural
+Clarity,6,20,tie,binaural,stereo
+Clarity,21,15,tie,stereo,stereo
+Clarity,19,18,lose,stereo,stereo
+Clarity,9,12,tie,binaural,stereo
+Clarity,12,13,lose,stereo,stereo
+Clarity,16,14,win,stereo,stereo
+Clarity,8,16,lose,binaural,stereo
+Clarity,4,10,lose,binaural,binaural
+Clarity,13,4,win,stereo,binaural
+Clarity,6,2,win,binaural,binaural
+Clarity,10,9,win,binaural,binaural
+Clarity,19,15,win,stereo,stereo
+Clarity,13,21,lose,stereo,stereo
+Clarity,19,0,win,stereo,binaural
+Clarity,11,9,lose,binaural,binaural
+Clarity,21,11,tie,stereo,binaural
+Clarity,19,17,lose,stereo,stereo
+Clarity,10,11,tie,binaural,binaural
+Clarity,22,18,tie,stereo,stereo
+Clarity,14,6,lose,stereo,binaural
+Clarity,10,14,lose,binaural,stereo
+Clarity,20,19,lose,stereo,stereo
+Clarity,13,12,tie,stereo,stereo
+Clarity,14,8,lose,stereo,binaural
+Clarity,4,15,lose,binaural,stereo
+Clarity,3,12,lose,binaural,stereo
+Clarity,18,20,lose,stereo,stereo
+Clarity,14,5,lose,stereo,binaural
+Clarity,4,7,win,binaural,binaural
+Clarity,9,8,win,binaural,binaural
+Clarity,17,5,lose,stereo,binaural
+Clarity,15,9,lose,stereo,binaural
+Clarity,15,18,tie,stereo,stereo
+Clarity,10,4,lose,binaural,binaural
+Clarity,14,8,win,stereo,binaural
+Clarity,15,8,lose,stereo,binaural
+Clarity,10,13,tie,binaural,stereo
+Clarity,11,17,lose,binaural,stereo
+Spectral Balance,15,13,win,stereo,stereo
+Spectral Balance,14,6,win,stereo,binaural
+Spectral Balance,21,18,win,stereo,stereo
+Spectral Balance,0,22,lose,binaural,stereo
+Spectral Balance,14,1,lose,stereo,binaural
+Spectral Balance,9,14,lose,binaural,stereo
+Spectral Balance,18,20,tie,stereo,stereo
+Spectral Balance,5,2,tie,binaural,binaural
+Spectral Balance,20,23,tie,stereo,stereo
+Spectral Balance,12,17,lose,stereo,stereo
+Spectral Balance,18,2,tie,stereo,binaural
+Spectral Balance,4,1,win,binaural,binaural
+Spectral Balance,0,15,win,binaural,stereo
+Spectral Balance,11,13,lose,binaural,stereo
+Spectral Balance,17,19,tie,stereo,stereo
+Spectral Balance,23,0,win,stereo,binaural
+Spectral Balance,3,23,lose,binaural,stereo
+Spectral Balance,14,11,win,stereo,binaural
+Spectral Balance,5,4,win,binaural,binaural
+Spectral Balance,9,16,win,binaural,stereo
+Spectral Balance,23,11,win,stereo,binaural
+Spectral Balance,11,14,lose,binaural,stereo
+Spectral Balance,13,2,lose,stereo,binaural
+Spectral Balance,1,7,lose,binaural,binaural
+Spectral Balance,8,11,tie,binaural,binaural
+Spectral Balance,18,21,win,stereo,stereo
+Spectral Balance,3,23,win,binaural,stereo
+Spectral Balance,3,10,lose,binaural,binaural
+Spectral Balance,10,17,win,binaural,stereo
+Spectral Balance,20,9,tie,stereo,binaural
+Spectral Balance,18,13,lose,stereo,stereo
+Spectral Balance,11,7,win,binaural,binaural
+Spectral Balance,1,3,lose,binaural,binaural
+Spectral Balance,17,9,lose,stereo,binaural
+Spectral Balance,7,10,lose,binaural,binaural
+Spectral Balance,15,10,win,stereo,binaural
+Spectral Balance,5,13,win,binaural,stereo
+Spectral Balance,3,18,tie,binaural,stereo
+Spectral Balance,15,16,win,stereo,stereo
+Spectral Balance,17,12,win,stereo,stereo
+Spectral Balance,18,9,win,stereo,binaural
+Spectral Balance,23,17,lose,stereo,stereo
+Spectral Balance,2,17,win,binaural,stereo
+Spectral Balance,7,22,lose,binaural,stereo
+Spectral Balance,15,7,win,stereo,binaural
+Spectral Balance,16,9,lose,stereo,binaural
+Spectral Balance,23,18,lose,stereo,stereo
+Spectral Balance,7,13,lose,binaural,stereo
+Spectral Balance,10,15,win,binaural,stereo
+Spectral Balance,5,12,lose,binaural,stereo
+Spectral Balance,22,6,win,stereo,binaural
+Spectral Balance,6,7,tie,binaural,binaural
+Spectral Balance,4,6,lose,binaural,binaural
+Spectral Balance,18,8,tie,stereo,binaural
+Spectral Balance,2,12,lose,binaural,stereo
+Spectral Balance,2,11,lose,binaural,binaural
+Spectral Balance,4,17,lose,binaural,stereo
+Spectral Balance,12,6,tie,stereo,binaural
+Spectral Balance,13,3,win,stereo,binaural
+Spectral Balance,13,8,tie,stereo,binaural
+Spectral Balance,13,14,lose,stereo,stereo
+Spectral Balance,22,14,win,stereo,stereo
+Spectral Balance,14,11,win,stereo,binaural
+Spectral Balance,4,19,win,binaural,stereo
+Spectral Balance,7,21,tie,binaural,stereo
+Spectral Balance,20,8,lose,stereo,binaural
+Spectral Balance,19,23,lose,stereo,stereo
+Spectral Balance,7,18,win,binaural,stereo
+Spectral Balance,1,21,lose,binaural,stereo
+Spectral Balance,16,6,lose,stereo,binaural
+Spectral Balance,11,2,lose,binaural,binaural
+Spectral Balance,13,21,tie,stereo,stereo
+Spectral Balance,21,18,lose,stereo,stereo
+Spectral Balance,9,10,tie,binaural,binaural
+Spectral Balance,10,12,tie,binaural,stereo
+Spectral Balance,9,8,lose,binaural,binaural
+Spectral Balance,18,15,lose,stereo,stereo
+Spectral Balance,19,12,tie,stereo,stereo
+Spectral Balance,9,2,win,binaural,binaural
+Spectral Balance,23,21,tie,stereo,stereo
+Spectral Balance,13,5,win,stereo,binaural
+Spectral Balance,5,15,tie,binaural,stereo
+Spectral Balance,4,0,win,binaural,binaural
+Spectral Balance,14,0,lose,stereo,binaural
+Spectral Balance,13,3,lose,stereo,binaural
+Spectral Balance,22,13,lose,stereo,stereo
+Spectral Balance,21,14,tie,stereo,stereo
+Spectral Balance,12,17,lose,stereo,stereo
+Spectral Balance,22,16,lose,stereo,stereo
+Spectral Balance,6,13,lose,binaural,stereo
+Spectral Balance,1,10,tie,binaural,binaural
+Spectral Balance,4,23,lose,binaural,stereo
+Spectral Balance,22,13,lose,stereo,stereo
+Spectral Balance,9,21,lose,binaural,stereo
+Spectral Balance,7,13,tie,binaural,stereo
+Spectral Balance,20,12,lose,stereo,stereo
+Spectral Balance,23,3,tie,stereo,binaural
+Spectral Balance,1,23,win,binaural,stereo
+Spectral Balance,20,7,win,stereo,binaural
+Spectral Balance,8,11,win,binaural,binaural
+Spectral Balance,23,15,tie,stereo,stereo
+Spectral Balance,8,11,lose,binaural,binaural
+Spectral Balance,22,17,win,stereo,stereo
+Spectral Balance,15,14,win,stereo,stereo
+Spectral Balance,16,15,tie,stereo,stereo
+Spectral Balance,10,0,lose,binaural,binaural
+Spectral Balance,4,5,tie,binaural,binaural
+Spectral Balance,0,21,lose,binaural,stereo
+Spectral Balance,20,8,lose,stereo,binaural
+Spectral Balance,4,19,win,binaural,stereo
+Spectral Balance,2,20,lose,binaural,stereo
+Spectral Balance,2,19,lose,binaural,stereo
+Spectral Balance,9,16,tie,binaural,stereo
+Spectral Balance,7,11,lose,binaural,binaural
+Spectral Balance,0,9,win,binaural,binaural
+Spectral Balance,23,16,tie,stereo,stereo
+Spectral Balance,1,7,win,binaural,binaural
+Spectral Balance,21,14,win,stereo,stereo
+Spectral Balance,13,7,lose,stereo,binaural
+Spectral Balance,15,3,lose,stereo,binaural
+Spectral Balance,2,12,win,binaural,stereo
+Spectral Balance,18,8,win,stereo,binaural
+Spectral Balance,22,2,lose,stereo,binaural
+Spectral Balance,13,10,lose,stereo,binaural
+Spectral Balance,23,7,lose,stereo,binaural
+Spectral Balance,1,22,win,binaural,stereo
+Spectral Balance,17,14,tie,stereo,stereo
+Spectral Balance,1,20,lose,binaural,stereo
+Spectral Balance,20,12,tie,stereo,stereo
+Localization Precision,10,5,win,binaural,binaural
+Localization Precision,2,16,lose,binaural,stereo
+Localization Precision,6,9,lose,binaural,binaural
+Localization Precision,17,5,tie,stereo,binaural
+Localization Precision,10,23,win,binaural,stereo
+Localization Precision,5,9,lose,binaural,binaural
+Localization Precision,4,11,lose,binaural,binaural
+Localization Precision,5,13,win,binaural,stereo
+Localization Precision,19,20,lose,stereo,stereo
+Localization Precision,2,15,lose,binaural,stereo
+Localization Precision,15,23,lose,stereo,stereo
+Localization Precision,13,1,lose,stereo,binaural
+Localization Precision,13,0,lose,stereo,binaural
+Localization Precision,11,19,lose,binaural,stereo
+Localization Precision,16,10,tie,stereo,binaural
+Localization Precision,2,19,tie,binaural,stereo
+Localization Precision,11,9,lose,binaural,binaural
+Localization Precision,1,9,tie,binaural,binaural
+Localization Precision,13,11,win,stereo,binaural
+Localization Precision,21,12,tie,stereo,stereo
+Localization Precision,9,10,tie,binaural,binaural
+Localization Precision,2,20,tie,binaural,stereo
+Localization Precision,7,18,lose,binaural,stereo
+Localization Precision,5,20,lose,binaural,stereo
+Localization Precision,4,5,lose,binaural,binaural
+Localization Precision,18,22,lose,stereo,stereo
+Localization Precision,14,19,lose,stereo,stereo
+Localization Precision,7,14,lose,binaural,stereo
+Localization Precision,7,12,tie,binaural,stereo
+Localization Precision,19,4,lose,stereo,binaural
+Localization Precision,16,2,tie,stereo,binaural
+Localization Precision,17,2,win,stereo,binaural
+Localization Precision,7,13,lose,binaural,stereo
+Localization Precision,18,15,lose,stereo,stereo
+Localization Precision,1,13,lose,binaural,stereo
+Localization Precision,20,11,lose,stereo,binaural
+Localization Precision,13,16,lose,stereo,stereo
+Localization Precision,7,19,win,binaural,stereo
+Localization Precision,12,23,win,stereo,stereo
+Localization Precision,23,9,lose,stereo,binaural
+Localization Precision,5,21,tie,binaural,stereo
+Localization Precision,19,23,lose,stereo,stereo
+Localization Precision,9,16,lose,binaural,stereo
+Localization Precision,7,16,lose,binaural,stereo
+Localization Precision,8,6,tie,binaural,binaural
+Localization Precision,6,10,tie,binaural,binaural
+Localization Precision,20,17,win,stereo,stereo
+Localization Precision,2,13,win,binaural,stereo
+Localization Precision,11,16,tie,binaural,stereo
+Localization Precision,13,20,win,stereo,stereo
+Localization Precision,13,18,tie,stereo,stereo
+Localization Precision,18,9,lose,stereo,binaural
+Localization Precision,9,8,lose,binaural,binaural
+Localization Precision,18,11,win,stereo,binaural
+Localization Precision,14,19,win,stereo,stereo
+Localization Precision,23,2,win,stereo,binaural
+Localization Precision,17,10,win,stereo,binaural
+Localization Precision,0,18,win,binaural,stereo
+Localization Precision,14,9,tie,stereo,binaural
+Localization Precision,13,11,lose,stereo,binaural
+Localization Precision,9,22,lose,binaural,stereo
+Localization Precision,2,17,win,binaural,stereo
+Localization Precision,18,22,win,stereo,stereo
+Localization Precision,1,8,lose,binaural,binaural
+Localization Precision,18,3,lose,stereo,binaural
+Localization Precision,21,3,win,stereo,binaural
+Localization Precision,2,0,win,binaural,binaural
+Localization Precision,11,3,win,binaural,binaural
+Localization Precision,19,22,lose,stereo,stereo
+Localization Precision,18,8,lose,stereo,binaural
+Localization Precision,15,22,win,stereo,stereo
+Localization Precision,23,17,lose,stereo,stereo
+Localization Precision,5,2,lose,binaural,binaural
+Localization Precision,15,3,win,stereo,binaural
+Localization Precision,14,1,win,stereo,binaural
+Localization Precision,8,22,lose,binaural,stereo
+Localization Precision,5,6,lose,binaural,binaural
+Localization Precision,4,0,lose,binaural,binaural
+Localization Precision,3,9,lose,binaural,binaural
+Localization Precision,10,21,lose,binaural,stereo
+Localization Precision,14,10,tie,stereo,binaural
+Localization Precision,3,7,win,binaural,binaural
+Localization Precision,15,8,tie,stereo,binaural
+Localization Precision,6,9,win,binaural,binaural
+Localization Precision,7,8,lose,binaural,binaural
+Localization Precision,0,1,lose,binaural,binaural
+Localization Precision,18,2,lose,stereo,binaural
+Localization Precision,11,21,tie,binaural,stereo
+Localization Precision,12,4,win,stereo,binaural
+Localization Precision,12,11,win,stereo,binaural
+Localization Precision,3,7,tie,binaural,binaural
+Localization Precision,3,1,win,binaural,binaural
+Localization Precision,0,3,lose,binaural,binaural
+Localization Precision,5,19,lose,binaural,stereo
+Localization Precision,2,11,tie,binaural,binaural
+Localization Precision,21,4,lose,stereo,binaural
+Localization Precision,13,1,win,stereo,binaural
+Localization Precision,22,16,tie,stereo,stereo
+Localization Precision,23,2,tie,stereo,binaural
+Localization Precision,17,20,lose,stereo,stereo
+Localization Precision,5,19,lose,binaural,stereo
+Localization Precision,1,23,tie,binaural,stereo
+Localization Precision,8,5,lose,binaural,binaural
+Localization Precision,14,10,tie,stereo,binaural
+Localization Precision,4,0,lose,binaural,binaural
+Localization Precision,8,12,lose,binaural,stereo
+Localization Precision,18,20,tie,stereo,stereo
+Localization Precision,20,15,lose,stereo,stereo
+Localization Precision,7,16,win,binaural,stereo
+Localization Precision,3,17,win,binaural,stereo
+Localization Precision,16,5,win,stereo,binaural
+Localization Precision,23,22,lose,stereo,stereo
+Localization Precision,15,9,win,stereo,binaural
+Localization Precision,19,1,lose,stereo,binaural
+Localization Precision,23,14,win,stereo,stereo
+Localization Precision,9,11,tie,binaural,binaural
+Localization Precision,18,23,lose,stereo,stereo
+Localization Precision,17,18,lose,stereo,stereo
+Localization Precision,13,6,win,stereo,binaural
+Localization Precision,7,14,tie,binaural,stereo
+Localization Precision,7,12,tie,binaural,stereo
+Localization Precision,10,1,win,binaural,binaural
+Localization Precision,7,2,lose,binaural,binaural
+Localization Precision,7,8,win,binaural,binaural
+Localization Precision,8,19,tie,binaural,stereo
+Localization Precision,23,3,win,stereo,binaural
+Localization Precision,14,13,tie,stereo,stereo
+Localization Precision,18,9,win,stereo,binaural
+Localization Precision,4,13,win,binaural,stereo
+Localization Precision,0,22,win,binaural,stereo
+Localization Precision,11,6,win,binaural,binaural
+Localization Precision,5,19,tie,binaural,stereo
+Localization Precision,12,13,win,stereo,stereo
+Movement Continuity,9,15,lose,binaural,stereo
+Movement Continuity,0,5,win,binaural,binaural
+Movement Continuity,9,21,lose,binaural,stereo
+Movement Continuity,22,23,tie,stereo,stereo
+Movement Continuity,0,9,tie,binaural,binaural
+Movement Continuity,10,5,lose,binaural,binaural
+Movement Continuity,14,9,win,stereo,binaural
+Movement Continuity,16,11,tie,stereo,binaural
+Movement Continuity,16,3,win,stereo,binaural
+Movement Continuity,4,17,win,binaural,stereo
+Movement Continuity,23,21,lose,stereo,stereo
+Movement Continuity,11,15,tie,binaural,stereo
+Movement Continuity,15,19,tie,stereo,stereo
+Movement Continuity,18,22,tie,stereo,stereo
+Movement Continuity,12,11,win,stereo,binaural
+Movement Continuity,6,5,lose,binaural,binaural
+Movement Continuity,11,15,win,binaural,stereo
+Movement Continuity,3,15,lose,binaural,stereo
+Movement Continuity,23,15,lose,stereo,stereo
+Movement Continuity,18,19,tie,stereo,stereo
+Movement Continuity,19,13,win,stereo,stereo
+Movement Continuity,2,6,tie,binaural,binaural
+Movement Continuity,10,7,win,binaural,binaural
+Movement Continuity,5,20,win,binaural,stereo
+Movement Continuity,20,5,tie,stereo,binaural
+Movement Continuity,17,2,win,stereo,binaural
+Movement Continuity,23,19,lose,stereo,stereo
+Movement Continuity,16,14,win,stereo,stereo
+Movement Continuity,1,9,win,binaural,binaural
+Movement Continuity,19,10,lose,stereo,binaural
+Movement Continuity,1,5,lose,binaural,binaural
+Movement Continuity,5,15,lose,binaural,stereo
+Movement Continuity,13,5,win,stereo,binaural
+Movement Continuity,17,1,lose,stereo,binaural
+Movement Continuity,9,7,win,binaural,binaural
+Movement Continuity,0,5,win,binaural,binaural
+Movement Continuity,2,10,win,binaural,binaural
+Movement Continuity,13,12,lose,stereo,stereo
+Movement Continuity,8,3,win,binaural,binaural
+Movement Continuity,4,6,lose,binaural,binaural
+Movement Continuity,12,9,lose,stereo,binaural
+Movement Continuity,8,12,win,binaural,stereo
+Movement Continuity,17,18,win,stereo,stereo
+Movement Continuity,14,3,win,stereo,binaural
+Movement Continuity,18,13,lose,stereo,stereo
+Movement Continuity,19,0,win,stereo,binaural
+Movement Continuity,12,5,lose,stereo,binaural
+Movement Continuity,13,1,lose,stereo,binaural
+Movement Continuity,10,4,lose,binaural,binaural
+Movement Continuity,3,10,win,binaural,binaural
+Movement Continuity,5,4,lose,binaural,binaural
+Movement Continuity,17,1,win,stereo,binaural
+Movement Continuity,9,11,win,binaural,binaural
+Movement Continuity,20,1,lose,stereo,binaural
+Movement Continuity,21,14,tie,stereo,stereo
+Movement Continuity,14,5,win,stereo,binaural
+Movement Continuity,20,2,win,stereo,binaural
+Movement Continuity,2,20,tie,binaural,stereo
+Movement Continuity,6,18,tie,binaural,stereo
+Movement Continuity,7,2,lose,binaural,binaural
+Movement Continuity,8,19,win,binaural,stereo
+Movement Continuity,4,6,win,binaural,binaural
+Movement Continuity,20,21,lose,stereo,stereo
+Movement Continuity,13,10,win,stereo,binaural
+Movement Continuity,9,21,tie,binaural,stereo
+Movement Continuity,13,17,win,stereo,stereo
+Movement Continuity,3,12,win,binaural,stereo
+Movement Continuity,8,5,win,binaural,binaural
+Movement Continuity,17,6,tie,stereo,binaural
+Movement Continuity,9,14,lose,binaural,stereo
+Movement Continuity,1,8,tie,binaural,binaural
+Movement Continuity,21,23,lose,stereo,stereo
+Movement Continuity,3,22,win,binaural,stereo
+Movement Continuity,0,9,lose,binaural,binaural
+Movement Continuity,6,18,win,binaural,stereo
+Movement Continuity,2,14,lose,binaural,stereo
+Movement Continuity,21,0,lose,stereo,binaural
+Movement Continuity,14,11,lose,stereo,binaural
+Movement Continuity,13,19,tie,stereo,stereo
+Movement Continuity,0,14,lose,binaural,stereo
+Movement Continuity,1,18,lose,binaural,stereo
+Movement Continuity,9,12,win,binaural,stereo
+Movement Continuity,2,9,win,binaural,binaural
+Movement Continuity,19,2,win,stereo,binaural
+Movement Continuity,18,5,lose,stereo,binaural
+Movement Continuity,19,6,tie,stereo,binaural
+Movement Continuity,5,17,lose,binaural,stereo
+Movement Continuity,23,11,win,stereo,binaural
+Movement Continuity,21,5,lose,stereo,binaural
+Movement Continuity,23,11,tie,stereo,binaural
+Movement Continuity,5,8,lose,binaural,binaural
+Movement Continuity,19,8,win,stereo,binaural
+Movement Continuity,2,22,win,binaural,stereo
+Movement Continuity,4,22,tie,binaural,stereo
+Movement Continuity,16,14,win,stereo,stereo
+Movement Continuity,21,19,win,stereo,stereo
+Movement Continuity,4,2,win,binaural,binaural
+Movement Continuity,1,8,win,binaural,binaural
+Movement Continuity,1,18,lose,binaural,stereo
+Movement Continuity,20,9,lose,stereo,binaural
+Movement Continuity,22,8,win,stereo,binaural
+Movement Continuity,10,0,lose,binaural,binaural
+Movement Continuity,13,9,win,stereo,binaural
+Movement Continuity,1,17,win,binaural,stereo
+Movement Continuity,19,3,lose,stereo,binaural
+Movement Continuity,21,13,win,stereo,stereo
+Movement Continuity,6,2,lose,binaural,binaural
+Movement Continuity,22,21,tie,stereo,stereo
+Movement Continuity,9,13,win,binaural,stereo
+Movement Continuity,17,0,lose,stereo,binaural
+Movement Continuity,18,22,tie,stereo,stereo
+Movement Continuity,10,8,lose,binaural,binaural
+Movement Continuity,11,12,tie,binaural,stereo
+Movement Continuity,8,13,tie,binaural,stereo
+Movement Continuity,11,19,win,binaural,stereo
+Movement Continuity,20,8,tie,stereo,binaural
+Movement Continuity,7,9,win,binaural,binaural
+Movement Continuity,9,2,tie,binaural,binaural
+Movement Continuity,4,19,lose,binaural,stereo
+Movement Continuity,12,20,lose,stereo,stereo
+Movement Continuity,21,23,lose,stereo,stereo
+Movement Continuity,1,10,tie,binaural,binaural
+Movement Continuity,13,16,win,stereo,stereo
+Movement Continuity,5,21,lose,binaural,stereo
+Movement Continuity,4,7,win,binaural,binaural
+Movement Continuity,11,18,win,binaural,stereo
+Movement Continuity,16,2,tie,stereo,binaural
+Movement Continuity,17,12,lose,stereo,stereo
+Movement Continuity,2,15,tie,binaural,stereo
+Movement Continuity,8,2,win,binaural,binaural
+Movement Continuity,15,20,lose,stereo,stereo
+Movement Continuity,6,21,lose,binaural,stereo
+Movement Continuity,4,8,lose,binaural,binaural
+Movement Continuity,15,12,win,stereo,stereo
+Movement Continuity,2,14,lose,binaural,stereo
+Movement Continuity,3,13,lose,binaural,stereo
+Source Width,23,6,win,stereo,binaural
+Source Width,5,20,win,binaural,stereo
+Source Width,5,23,lose,binaural,stereo
+Source Width,15,16,lose,stereo,stereo
+Source Width,15,21,win,stereo,stereo
+Source Width,8,19,win,binaural,stereo
+Source Width,0,8,lose,binaural,binaural
+Source Width,6,15,tie,binaural,stereo
+Source Width,22,21,lose,stereo,stereo
+Source Width,14,1,win,stereo,binaural
+Source Width,1,20,tie,binaural,stereo
+Source Width,0,12,tie,binaural,stereo
+Source Width,14,15,win,stereo,stereo
+Source Width,11,21,win,binaural,stereo
+Source Width,6,22,win,binaural,stereo
+Source Width,7,2,lose,binaural,binaural
+Source Width,23,21,tie,stereo,stereo
+Source Width,17,15,win,stereo,stereo
+Source Width,3,11,win,binaural,binaural
+Source Width,4,18,lose,binaural,stereo
+Source Width,23,10,lose,stereo,binaural
+Source Width,0,3,win,binaural,binaural
+Source Width,18,1,tie,stereo,binaural
+Source Width,4,20,win,binaural,stereo
+Source Width,17,14,win,stereo,stereo
+Source Width,22,1,win,stereo,binaural
+Source Width,12,2,lose,stereo,binaural
+Source Width,16,7,win,stereo,binaural
+Source Width,0,3,lose,binaural,binaural
+Source Width,1,11,tie,binaural,binaural
+Source Width,13,5,tie,stereo,binaural
+Source Width,20,5,win,stereo,binaural
+Source Width,9,5,lose,binaural,binaural
+Source Width,21,4,win,stereo,binaural
+Source Width,20,9,win,stereo,binaural
+Source Width,11,16,lose,binaural,stereo
+Source Width,18,8,lose,stereo,binaural
+Source Width,2,22,tie,binaural,stereo
+Source Width,11,5,tie,binaural,binaural
+Source Width,2,13,lose,binaural,stereo
+Source Width,19,16,lose,stereo,stereo
+Source Width,9,6,tie,binaural,binaural
+Source Width,6,9,lose,binaural,binaural
+Source Width,22,6,lose,stereo,binaural
+Source Width,1,8,lose,binaural,binaural
+Source Width,18,2,tie,stereo,binaural
+Source Width,5,14,win,binaural,stereo
+Source Width,9,0,lose,binaural,binaural
+Source Width,10,9,lose,binaural,binaural
+Source Width,20,16,lose,stereo,stereo
+Source Width,2,14,win,binaural,stereo
+Source Width,4,12,win,binaural,stereo
+Source Width,13,21,win,stereo,stereo
+Source Width,7,14,win,binaural,stereo
+Source Width,18,3,win,stereo,binaural
+Source Width,17,22,win,stereo,stereo
+Source Width,2,7,win,binaural,binaural
+Source Width,2,0,tie,binaural,binaural
+Source Width,5,18,lose,binaural,stereo
+Source Width,7,23,tie,binaural,stereo
+Source Width,20,19,lose,stereo,stereo
+Source Width,4,3,tie,binaural,binaural
+Source Width,23,17,win,stereo,stereo
+Source Width,0,21,tie,binaural,stereo
+Source Width,21,6,lose,stereo,binaural
+Source Width,21,11,lose,stereo,binaural
+Source Width,8,12,win,binaural,stereo
+Source Width,14,23,lose,stereo,stereo
+Source Width,21,9,lose,stereo,binaural
+Source Width,13,6,win,stereo,binaural
+Source Width,15,23,tie,stereo,stereo
+Source Width,20,14,lose,stereo,stereo
+Source Width,9,13,win,binaural,stereo
+Source Width,21,15,win,stereo,stereo
+Source Width,17,8,tie,stereo,binaural
+Source Width,0,2,tie,binaural,binaural
+Source Width,23,20,tie,stereo,stereo
+Source Width,22,20,win,stereo,stereo
+Source Width,12,15,lose,stereo,stereo
+Source Width,1,11,tie,binaural,binaural
+Source Width,22,21,tie,stereo,stereo
+Source Width,21,19,lose,stereo,stereo
+Source Width,10,11,tie,binaural,binaural
+Source Width,13,2,lose,stereo,binaural
+Source Width,6,0,win,binaural,binaural
+Source Width,1,11,win,binaural,binaural
+Source Width,5,9,tie,binaural,binaural
+Source Width,7,21,tie,binaural,stereo
+Source Width,8,7,win,binaural,binaural
+Source Width,3,8,lose,binaural,binaural
+Source Width,10,4,tie,binaural,binaural
+Source Width,8,21,win,binaural,stereo
+Source Width,17,4,lose,stereo,binaural
+Source Width,10,13,lose,binaural,stereo
+Source Width,11,8,lose,binaural,binaural
+Source Width,6,0,tie,binaural,binaural
+Source Width,0,13,lose,binaural,stereo
+Source Width,1,13,win,binaural,stereo
+Source Width,0,3,win,binaural,binaural
+Source Width,8,6,lose,binaural,binaural
+Source Width,1,17,lose,binaural,stereo
+Source Width,16,21,lose,stereo,stereo
+Source Width,0,4,tie,binaural,binaural
+Source Width,8,9,win,binaural,binaural
+Source Width,0,4,win,binaural,binaural
+Source Width,12,8,tie,stereo,binaural
+Source Width,20,18,win,stereo,stereo
+Source Width,14,16,win,stereo,stereo
+Source Width,18,6,win,stereo,binaural
+Source Width,8,14,win,binaural,stereo
+Source Width,15,17,win,stereo,stereo
+Source Width,3,2,win,binaural,binaural
+Source Width,23,20,win,stereo,stereo
+Source Width,5,15,tie,binaural,stereo
+Source Width,20,1,lose,stereo,binaural
+Source Width,17,20,lose,stereo,stereo
+Source Width,13,22,tie,stereo,stereo
+Source Width,6,10,lose,binaural,binaural
+Source Width,22,13,lose,stereo,stereo
+Source Width,7,5,lose,binaural,binaural
+Source Width,14,7,lose,stereo,binaural
+Source Width,9,10,win,binaural,binaural
+Source Width,7,5,lose,binaural,binaural
+Source Width,4,20,tie,binaural,stereo
+Source Width,6,12,win,binaural,stereo
+Source Width,5,11,tie,binaural,binaural
+Source Width,22,0,win,stereo,binaural
+Source Width,12,2,tie,stereo,binaural
+Source Width,19,11,win,stereo,binaural
+Source Width,6,14,tie,binaural,stereo
+Source Width,10,23,win,binaural,stereo
+Source Width,20,19,tie,stereo,stereo
+Source Width,14,4,lose,stereo,binaural
+Source Width,18,16,lose,stereo,stereo
+Source Depth,12,17,win,stereo,stereo
+Source Depth,22,11,lose,stereo,binaural
+Source Depth,14,18,win,stereo,stereo
+Source Depth,19,12,lose,stereo,stereo
+Source Depth,4,11,win,binaural,binaural
+Source Depth,10,4,lose,binaural,binaural
+Source Depth,2,4,lose,binaural,binaural
+Source Depth,4,1,win,binaural,binaural
+Source Depth,4,9,tie,binaural,binaural
+Source Depth,13,23,tie,stereo,stereo
+Source Depth,0,8,lose,binaural,binaural
+Source Depth,12,9,tie,stereo,binaural
+Source Depth,11,2,lose,binaural,binaural
+Source Depth,3,16,lose,binaural,stereo
+Source Depth,17,12,lose,stereo,stereo
+Source Depth,4,9,lose,binaural,binaural
+Source Depth,12,0,lose,stereo,binaural
+Source Depth,23,4,tie,stereo,binaural
+Source Depth,23,7,tie,stereo,binaural
+Source Depth,23,19,lose,stereo,stereo
+Source Depth,15,19,lose,stereo,stereo
+Source Depth,3,22,lose,binaural,stereo
+Source Depth,19,17,lose,stereo,stereo
+Source Depth,14,1,win,stereo,binaural
+Source Depth,19,10,lose,stereo,binaural
+Source Depth,6,19,win,binaural,stereo
+Source Depth,14,17,lose,stereo,stereo
+Source Depth,15,1,lose,stereo,binaural
+Source Depth,15,12,win,stereo,stereo
+Source Depth,3,5,lose,binaural,binaural
+Source Depth,9,12,win,binaural,stereo
+Source Depth,23,4,win,stereo,binaural
+Source Depth,19,23,lose,stereo,stereo
+Source Depth,21,15,win,stereo,stereo
+Source Depth,23,11,tie,stereo,binaural
+Source Depth,16,17,lose,stereo,stereo
+Source Depth,1,7,lose,binaural,binaural
+Source Depth,22,9,tie,stereo,binaural
+Source Depth,1,2,lose,binaural,binaural
+Source Depth,21,17,tie,stereo,stereo
+Source Depth,12,6,win,stereo,binaural
+Source Depth,19,5,tie,stereo,binaural
+Source Depth,11,1,tie,binaural,binaural
+Source Depth,9,20,lose,binaural,stereo
+Source Depth,14,11,lose,stereo,binaural
+Source Depth,7,8,lose,binaural,binaural
+Source Depth,8,2,win,binaural,binaural
+Source Depth,5,4,win,binaural,binaural
+Source Depth,19,15,win,stereo,stereo
+Source Depth,17,1,win,stereo,binaural
+Source Depth,12,0,lose,stereo,binaural
+Source Depth,9,19,lose,binaural,stereo
+Source Depth,15,0,win,stereo,binaural
+Source Depth,8,7,tie,binaural,binaural
+Source Depth,8,11,lose,binaural,binaural
+Source Depth,11,0,win,binaural,binaural
+Source Depth,20,17,lose,stereo,stereo
+Source Depth,7,14,win,binaural,stereo
+Source Depth,12,21,lose,stereo,stereo
+Source Depth,20,9,win,stereo,binaural
+Source Depth,8,17,lose,binaural,stereo
+Source Depth,0,7,lose,binaural,binaural
+Source Depth,23,12,win,stereo,stereo
+Source Depth,3,0,lose,binaural,binaural
+Source Depth,3,15,lose,binaural,stereo
+Source Depth,12,10,win,stereo,binaural
+Source Depth,17,20,tie,stereo,stereo
+Source Depth,19,22,tie,stereo,stereo
+Source Depth,15,17,lose,stereo,stereo
+Source Depth,0,10,win,binaural,binaural
+Source Depth,14,12,win,stereo,stereo
+Source Depth,8,0,win,binaural,binaural
+Source Depth,1,13,lose,binaural,stereo
+Source Depth,6,12,win,binaural,stereo
+Source Depth,14,7,lose,stereo,binaural
+Source Depth,8,16,win,binaural,stereo
+Source Depth,12,18,tie,stereo,stereo
+Source Depth,18,0,win,stereo,binaural
+Source Depth,17,9,win,stereo,binaural
+Source Depth,5,1,lose,binaural,binaural
+Source Depth,9,18,win,binaural,stereo
+Source Depth,8,6,tie,binaural,binaural
+Source Depth,23,13,lose,stereo,stereo
+Source Depth,10,17,lose,binaural,stereo
+Source Depth,7,17,win,binaural,stereo
+Source Depth,23,20,win,stereo,stereo
+Source Depth,13,5,lose,stereo,binaural
+Source Depth,21,14,tie,stereo,stereo
+Source Depth,16,4,win,stereo,binaural
+Source Depth,2,19,lose,binaural,stereo
+Source Depth,21,16,win,stereo,stereo
+Source Depth,21,1,win,stereo,binaural
+Source Depth,5,12,lose,binaural,stereo
+Source Depth,10,20,lose,binaural,stereo
+Source Depth,14,5,tie,stereo,binaural
+Source Depth,14,21,win,stereo,stereo
+Source Depth,19,11,tie,stereo,binaural
+Source Depth,18,21,lose,stereo,stereo
+Source Depth,20,3,lose,stereo,binaural
+Source Depth,3,8,tie,binaural,binaural
+Source Depth,8,2,tie,binaural,binaural
+Source Depth,23,11,win,stereo,binaural
+Source Depth,20,11,win,stereo,binaural
+Source Depth,12,4,lose,stereo,binaural
+Source Depth,0,5,lose,binaural,binaural
+Source Depth,18,16,lose,stereo,stereo
+Source Depth,12,20,win,stereo,stereo
+Source Depth,4,12,win,binaural,stereo
+Source Depth,5,4,lose,binaural,binaural
+Source Depth,23,16,win,stereo,stereo
+Source Depth,3,13,lose,binaural,stereo
+Source Depth,8,23,tie,binaural,stereo
+Source Depth,5,16,win,binaural,stereo
+Source Depth,14,16,lose,stereo,stereo
+Source Depth,10,21,tie,binaural,stereo
+Source Depth,20,18,lose,stereo,stereo
+Source Depth,10,20,lose,binaural,stereo
+Source Depth,6,21,tie,binaural,stereo
+Source Depth,19,14,win,stereo,stereo
+Source Depth,19,14,win,stereo,stereo
+Source Depth,20,3,win,stereo,binaural
+Source Depth,2,9,win,binaural,binaural
+Source Depth,22,5,lose,stereo,binaural
+Source Depth,3,17,lose,binaural,stereo
+Source Depth,11,19,win,binaural,stereo
+Source Depth,5,14,win,binaural,stereo
+Source Depth,2,14,win,binaural,stereo
+Source Depth,9,16,lose,binaural,stereo
+Source Depth,19,8,lose,stereo,binaural
+Source Depth,14,6,win,stereo,binaural
+Source Depth,15,18,lose,stereo,stereo
+Envelopment/Immersion,3,23,win,binaural,stereo
+Envelopment/Immersion,21,2,win,stereo,binaural
+Envelopment/Immersion,19,8,tie,stereo,binaural
+Envelopment/Immersion,16,10,tie,stereo,binaural
+Envelopment/Immersion,18,15,win,stereo,stereo
+Envelopment/Immersion,4,20,lose,binaural,stereo
+Envelopment/Immersion,16,2,win,stereo,binaural
+Envelopment/Immersion,23,19,win,stereo,stereo
+Envelopment/Immersion,12,5,lose,stereo,binaural
+Envelopment/Immersion,1,2,lose,binaural,binaural
+Envelopment/Immersion,3,0,lose,binaural,binaural
+Envelopment/Immersion,8,5,win,binaural,binaural
+Envelopment/Immersion,18,6,lose,stereo,binaural
+Envelopment/Immersion,10,1,tie,binaural,binaural
+Envelopment/Immersion,0,21,tie,binaural,stereo
+Envelopment/Immersion,15,23,lose,stereo,stereo
+Envelopment/Immersion,3,23,win,binaural,stereo
+Envelopment/Immersion,3,4,win,binaural,binaural
+Envelopment/Immersion,16,9,win,stereo,binaural
+Envelopment/Immersion,16,20,lose,stereo,stereo
+Envelopment/Immersion,20,8,tie,stereo,binaural
+Envelopment/Immersion,19,22,lose,stereo,stereo
+Envelopment/Immersion,2,16,win,binaural,stereo
+Envelopment/Immersion,21,3,lose,stereo,binaural
+Envelopment/Immersion,6,14,win,binaural,stereo
+Envelopment/Immersion,9,10,lose,binaural,binaural
+Envelopment/Immersion,16,11,lose,stereo,binaural
+Envelopment/Immersion,23,6,win,stereo,binaural
+Envelopment/Immersion,17,10,win,stereo,binaural
+Envelopment/Immersion,6,3,tie,binaural,binaural
+Envelopment/Immersion,12,16,tie,stereo,stereo
+Envelopment/Immersion,0,3,lose,binaural,binaural
+Envelopment/Immersion,23,1,lose,stereo,binaural
+Envelopment/Immersion,5,1,win,binaural,binaural
+Envelopment/Immersion,14,18,win,stereo,stereo
+Envelopment/Immersion,6,12,tie,binaural,stereo
+Envelopment/Immersion,17,12,tie,stereo,stereo
+Envelopment/Immersion,7,2,lose,binaural,binaural
+Envelopment/Immersion,1,0,win,binaural,binaural
+Envelopment/Immersion,16,4,win,stereo,binaural
+Envelopment/Immersion,0,13,tie,binaural,stereo
+Envelopment/Immersion,19,15,win,stereo,stereo
+Envelopment/Immersion,18,21,win,stereo,stereo
+Envelopment/Immersion,20,5,lose,stereo,binaural
+Envelopment/Immersion,21,20,win,stereo,stereo
+Envelopment/Immersion,16,21,win,stereo,stereo
+Envelopment/Immersion,23,4,lose,stereo,binaural
+Envelopment/Immersion,15,17,tie,stereo,stereo
+Envelopment/Immersion,15,10,win,stereo,binaural
+Envelopment/Immersion,12,13,lose,stereo,stereo
+Envelopment/Immersion,14,9,tie,stereo,binaural
+Envelopment/Immersion,5,18,tie,binaural,stereo
+Envelopment/Immersion,12,22,lose,stereo,stereo
+Envelopment/Immersion,4,0,lose,binaural,binaural
+Envelopment/Immersion,13,20,tie,stereo,stereo
+Envelopment/Immersion,22,11,lose,stereo,binaural
+Envelopment/Immersion,16,17,lose,stereo,stereo
+Envelopment/Immersion,19,3,win,stereo,binaural
+Envelopment/Immersion,18,11,lose,stereo,binaural
+Envelopment/Immersion,11,20,win,binaural,stereo
+Envelopment/Immersion,3,5,lose,binaural,binaural
+Envelopment/Immersion,12,9,win,stereo,binaural
+Envelopment/Immersion,15,6,tie,stereo,binaural
+Envelopment/Immersion,19,22,lose,stereo,stereo
+Envelopment/Immersion,17,12,win,stereo,stereo
+Envelopment/Immersion,1,8,lose,binaural,binaural
+Envelopment/Immersion,15,6,win,stereo,binaural
+Envelopment/Immersion,7,20,tie,binaural,stereo
+Envelopment/Immersion,10,9,lose,binaural,binaural
+Envelopment/Immersion,18,0,win,stereo,binaural
+Envelopment/Immersion,14,5,tie,stereo,binaural
+Envelopment/Immersion,22,4,lose,stereo,binaural
+Envelopment/Immersion,18,2,win,stereo,binaural
+Envelopment/Immersion,21,14,lose,stereo,stereo
+Envelopment/Immersion,6,8,lose,binaural,binaural
+Envelopment/Immersion,17,20,win,stereo,stereo
+Envelopment/Immersion,11,18,tie,binaural,stereo
+Envelopment/Immersion,7,8,tie,binaural,binaural
+Envelopment/Immersion,10,3,lose,binaural,binaural
+Envelopment/Immersion,13,20,tie,stereo,stereo
+Envelopment/Immersion,18,1,lose,stereo,binaural
+Envelopment/Immersion,8,13,win,binaural,stereo
+Envelopment/Immersion,2,13,lose,binaural,stereo
+Envelopment/Immersion,13,1,win,stereo,binaural
+Envelopment/Immersion,21,10,tie,stereo,binaural
+Envelopment/Immersion,22,3,tie,stereo,binaural
+Envelopment/Immersion,6,9,lose,binaural,binaural
+Envelopment/Immersion,0,6,lose,binaural,binaural
+Envelopment/Immersion,15,13,lose,stereo,stereo
+Envelopment/Immersion,7,1,tie,binaural,binaural
+Envelopment/Immersion,10,6,lose,binaural,binaural
+Envelopment/Immersion,11,1,lose,binaural,binaural
+Envelopment/Immersion,14,5,win,stereo,binaural
+Envelopment/Immersion,2,22,tie,binaural,stereo
+Envelopment/Immersion,11,20,win,binaural,stereo
+Envelopment/Immersion,12,19,win,stereo,stereo
+Envelopment/Immersion,12,1,win,stereo,binaural
+Envelopment/Immersion,4,18,lose,binaural,stereo
+Envelopment/Immersion,23,11,lose,stereo,binaural
+Envelopment/Immersion,19,1,win,stereo,binaural
+Envelopment/Immersion,20,6,win,stereo,binaural
+Envelopment/Immersion,23,16,lose,stereo,stereo
+Envelopment/Immersion,4,13,lose,binaural,stereo
+Envelopment/Immersion,17,23,lose,stereo,stereo
+Envelopment/Immersion,16,3,win,stereo,binaural
+Envelopment/Immersion,9,2,tie,binaural,binaural
+Envelopment/Immersion,21,1,win,stereo,binaural
+Envelopment/Immersion,4,1,win,binaural,binaural
+Envelopment/Immersion,15,17,win,stereo,stereo
+Envelopment/Immersion,1,4,win,binaural,binaural
+Envelopment/Immersion,3,10,lose,binaural,binaural
+Envelopment/Immersion,21,1,lose,stereo,binaural
+Envelopment/Immersion,5,20,lose,binaural,stereo
+Envelopment/Immersion,21,7,win,stereo,binaural
+Envelopment/Immersion,20,18,lose,stereo,stereo
+Envelopment/Immersion,20,19,win,stereo,stereo
+Envelopment/Immersion,11,23,lose,binaural,stereo
+Envelopment/Immersion,4,8,tie,binaural,binaural
+Envelopment/Immersion,23,13,lose,stereo,stereo
+Envelopment/Immersion,7,15,lose,binaural,stereo
+Envelopment/Immersion,20,0,lose,stereo,binaural
+Envelopment/Immersion,20,21,lose,stereo,stereo
+Envelopment/Immersion,10,13,lose,binaural,stereo
+Envelopment/Immersion,5,7,tie,binaural,binaural
+Envelopment/Immersion,14,20,tie,stereo,stereo
+Envelopment/Immersion,14,10,win,stereo,binaural
+Envelopment/Immersion,9,7,win,binaural,binaural
+Envelopment/Immersion,12,7,lose,stereo,binaural
+Envelopment/Immersion,16,23,lose,stereo,stereo
+Envelopment/Immersion,15,17,win,stereo,stereo
+Envelopment/Immersion,8,18,win,binaural,stereo
+Envelopment/Immersion,1,22,tie,binaural,stereo
+Envelopment/Immersion,10,4,tie,binaural,binaural
+Externalization,18,16,lose,stereo,stereo
+Externalization,7,11,tie,binaural,binaural
+Externalization,4,2,win,binaural,binaural
+Externalization,22,21,win,stereo,stereo
+Externalization,4,17,win,binaural,stereo
+Externalization,3,1,tie,binaural,binaural
+Externalization,18,1,lose,stereo,binaural
+Externalization,4,18,tie,binaural,stereo
+Externalization,2,16,lose,binaural,stereo
+Externalization,13,21,win,stereo,stereo
+Externalization,22,3,tie,stereo,binaural
+Externalization,10,20,tie,binaural,stereo
+Externalization,10,8,lose,binaural,binaural
+Externalization,16,15,tie,stereo,stereo
+Externalization,12,15,win,stereo,stereo
+Externalization,2,20,lose,binaural,stereo
+Externalization,19,0,tie,stereo,binaural
+Externalization,16,3,lose,stereo,binaural
+Externalization,14,7,tie,stereo,binaural
+Externalization,23,21,tie,stereo,stereo
+Externalization,14,9,lose,stereo,binaural
+Externalization,9,16,lose,binaural,stereo
+Externalization,0,22,tie,binaural,stereo
+Externalization,13,12,win,stereo,stereo
+Externalization,19,9,lose,stereo,binaural
+Externalization,17,5,win,stereo,binaural
+Externalization,22,20,lose,stereo,stereo
+Externalization,22,13,win,stereo,stereo
+Externalization,7,20,win,binaural,stereo
+Externalization,10,4,win,binaural,binaural
+Externalization,2,20,tie,binaural,stereo
+Externalization,17,12,tie,stereo,stereo
+Externalization,1,11,tie,binaural,binaural
+Externalization,22,20,lose,stereo,stereo
+Externalization,0,3,win,binaural,binaural
+Externalization,15,10,lose,stereo,binaural
+Externalization,10,14,win,binaural,stereo
+Externalization,8,12,win,binaural,stereo
+Externalization,9,22,tie,binaural,stereo
+Externalization,17,6,lose,stereo,binaural
+Externalization,5,17,tie,binaural,stereo
+Externalization,9,7,lose,binaural,binaural
+Externalization,7,19,lose,binaural,stereo
+Externalization,2,18,lose,binaural,stereo
+Externalization,3,2,tie,binaural,binaural
+Externalization,0,20,lose,binaural,stereo
+Externalization,16,18,tie,stereo,stereo
+Externalization,14,8,win,stereo,binaural
+Externalization,2,4,lose,binaural,binaural
+Externalization,20,1,tie,stereo,binaural
+Externalization,20,19,lose,stereo,stereo
+Externalization,22,16,win,stereo,stereo
+Externalization,11,17,lose,binaural,stereo
+Externalization,8,13,win,binaural,stereo
+Externalization,10,13,lose,binaural,stereo
+Externalization,8,20,win,binaural,stereo
+Externalization,15,20,win,stereo,stereo
+Externalization,11,12,tie,binaural,stereo
+Externalization,5,13,tie,binaural,stereo
+Externalization,4,15,lose,binaural,stereo
+Externalization,11,2,win,binaural,binaural
+Externalization,0,15,lose,binaural,stereo
+Externalization,11,22,tie,binaural,stereo
+Externalization,6,13,tie,binaural,stereo
+Externalization,22,19,win,stereo,stereo
+Externalization,4,1,win,binaural,binaural
+Externalization,5,19,win,binaural,stereo
+Externalization,4,2,win,binaural,binaural
+Externalization,19,2,win,stereo,binaural
+Externalization,19,3,tie,stereo,binaural
+Externalization,8,0,lose,binaural,binaural
+Externalization,11,8,lose,binaural,binaural
+Externalization,11,9,lose,binaural,binaural
+Externalization,15,9,win,stereo,binaural
+Externalization,18,1,lose,stereo,binaural
+Externalization,16,5,lose,stereo,binaural
+Externalization,2,4,tie,binaural,binaural
+Externalization,5,8,lose,binaural,binaural
+Externalization,6,7,lose,binaural,binaural
+Externalization,21,23,lose,stereo,stereo
+Externalization,10,19,tie,binaural,stereo
+Externalization,4,2,win,binaural,binaural
+Externalization,14,5,win,stereo,binaural
+Externalization,16,3,win,stereo,binaural
+Externalization,20,7,tie,stereo,binaural
+Externalization,23,3,win,stereo,binaural
+Externalization,15,16,win,stereo,stereo
+Externalization,1,16,lose,binaural,stereo
+Externalization,10,9,win,binaural,binaural
+Externalization,0,1,tie,binaural,binaural
+Externalization,3,14,win,binaural,stereo
+Externalization,8,13,lose,binaural,stereo
+Externalization,2,20,lose,binaural,stereo
+Externalization,5,4,lose,binaural,binaural
+Externalization,5,18,win,binaural,stereo
+Externalization,8,6,win,binaural,binaural
+Externalization,3,22,win,binaural,stereo
+Externalization,10,2,win,binaural,binaural
+Externalization,13,10,lose,stereo,binaural
+Externalization,6,4,win,binaural,binaural
+Externalization,7,12,lose,binaural,stereo
+Externalization,22,23,win,stereo,stereo
+Externalization,22,12,win,stereo,stereo
+Externalization,15,13,win,stereo,stereo
+Externalization,6,7,lose,binaural,binaural
+Externalization,0,22,win,binaural,stereo
+Externalization,4,21,lose,binaural,stereo
+Externalization,7,20,tie,binaural,stereo
+Externalization,19,17,win,stereo,stereo
+Externalization,4,13,win,binaural,stereo
+Externalization,5,14,lose,binaural,stereo
+Externalization,0,10,win,binaural,binaural
+Externalization,18,19,win,stereo,stereo
+Externalization,9,13,win,binaural,stereo
+Externalization,17,19,win,stereo,stereo
+Externalization,12,9,lose,stereo,binaural
+Externalization,13,3,win,stereo,binaural
+Externalization,9,1,lose,binaural,binaural
+Externalization,19,17,win,stereo,stereo
+Externalization,10,9,lose,binaural,binaural
+Externalization,20,21,lose,stereo,stereo
+Externalization,0,10,win,binaural,binaural
+Externalization,3,2,win,binaural,binaural
+Externalization,8,16,win,binaural,stereo
+Externalization,12,8,lose,stereo,binaural
+Externalization,3,7,lose,binaural,binaural
+Externalization,1,10,lose,binaural,binaural
+Externalization,23,11,win,stereo,binaural
+Externalization,1,19,win,binaural,stereo
+Externalization,13,18,lose,stereo,stereo
+Externalization,6,12,win,binaural,stereo
+Externalization,7,4,win,binaural,binaural
+Externalization,15,11,lose,stereo,binaural
+Reverberation Quality,10,0,lose,binaural,binaural
+Reverberation Quality,16,9,win,stereo,binaural
+Reverberation Quality,0,23,win,binaural,stereo
+Reverberation Quality,18,2,win,stereo,binaural
+Reverberation Quality,14,17,lose,stereo,stereo
+Reverberation Quality,11,12,tie,binaural,stereo
+Reverberation Quality,3,23,win,binaural,stereo
+Reverberation Quality,8,18,lose,binaural,stereo
+Reverberation Quality,23,20,win,stereo,stereo
+Reverberation Quality,15,22,win,stereo,stereo
+Reverberation Quality,10,18,lose,binaural,stereo
+Reverberation Quality,18,23,win,stereo,stereo
+Reverberation Quality,15,12,lose,stereo,stereo
+Reverberation Quality,7,20,lose,binaural,stereo
+Reverberation Quality,17,21,lose,stereo,stereo
+Reverberation Quality,13,22,win,stereo,stereo
+Reverberation Quality,7,23,win,binaural,stereo
+Reverberation Quality,16,6,lose,stereo,binaural
+Reverberation Quality,17,10,win,stereo,binaural
+Reverberation Quality,13,19,lose,stereo,stereo
+Reverberation Quality,9,2,win,binaural,binaural
+Reverberation Quality,7,23,win,binaural,stereo
+Reverberation Quality,6,8,win,binaural,binaural
+Reverberation Quality,11,19,lose,binaural,stereo
+Reverberation Quality,1,0,win,binaural,binaural
+Reverberation Quality,6,15,tie,binaural,stereo
+Reverberation Quality,16,10,lose,stereo,binaural
+Reverberation Quality,17,4,lose,stereo,binaural
+Reverberation Quality,18,4,lose,stereo,binaural
+Reverberation Quality,2,8,lose,binaural,binaural
+Reverberation Quality,8,3,lose,binaural,binaural
+Reverberation Quality,21,17,lose,stereo,stereo
+Reverberation Quality,21,4,win,stereo,binaural
+Reverberation Quality,23,22,tie,stereo,stereo
+Reverberation Quality,23,2,lose,stereo,binaural
+Reverberation Quality,0,18,win,binaural,stereo
+Reverberation Quality,15,12,win,stereo,stereo
+Reverberation Quality,21,1,win,stereo,binaural
+Reverberation Quality,20,7,lose,stereo,binaural
+Reverberation Quality,3,1,win,binaural,binaural
+Reverberation Quality,6,3,win,binaural,binaural
+Reverberation Quality,3,15,win,binaural,stereo
+Reverberation Quality,1,14,tie,binaural,stereo
+Reverberation Quality,15,14,lose,stereo,stereo
+Reverberation Quality,13,23,lose,stereo,stereo
+Reverberation Quality,15,16,lose,stereo,stereo
+Reverberation Quality,17,1,lose,stereo,binaural
+Reverberation Quality,12,20,tie,stereo,stereo
+Reverberation Quality,3,19,lose,binaural,stereo
+Reverberation Quality,7,13,win,binaural,stereo
+Reverberation Quality,22,13,lose,stereo,stereo
+Reverberation Quality,8,0,win,binaural,binaural
+Reverberation Quality,19,23,win,stereo,stereo
+Reverberation Quality,11,14,tie,binaural,stereo
+Reverberation Quality,6,4,win,binaural,binaural
+Reverberation Quality,15,6,lose,stereo,binaural
+Reverberation Quality,1,21,win,binaural,stereo
+Reverberation Quality,5,20,lose,binaural,stereo
+Reverberation Quality,14,21,lose,stereo,stereo
+Reverberation Quality,15,14,tie,stereo,stereo
+Reverberation Quality,20,19,lose,stereo,stereo
+Reverberation Quality,23,13,lose,stereo,stereo
+Reverberation Quality,10,20,lose,binaural,stereo
+Reverberation Quality,13,9,lose,stereo,binaural
+Reverberation Quality,2,15,lose,binaural,stereo
+Reverberation Quality,11,10,win,binaural,binaural
+Reverberation Quality,21,18,lose,stereo,stereo
+Reverberation Quality,20,0,win,stereo,binaural
+Reverberation Quality,15,12,lose,stereo,stereo
+Reverberation Quality,23,0,win,stereo,binaural
+Reverberation Quality,8,19,win,binaural,stereo
+Reverberation Quality,6,10,win,binaural,binaural
+Reverberation Quality,6,21,win,binaural,stereo
+Reverberation Quality,6,17,lose,binaural,stereo
+Reverberation Quality,20,16,lose,stereo,stereo
+Reverberation Quality,18,23,tie,stereo,stereo
+Reverberation Quality,13,7,tie,stereo,binaural
+Reverberation Quality,22,4,lose,stereo,binaural
+Reverberation Quality,23,7,tie,stereo,binaural
+Reverberation Quality,6,15,win,binaural,stereo
+Reverberation Quality,7,22,win,binaural,stereo
+Reverberation Quality,17,14,lose,stereo,stereo
+Reverberation Quality,19,6,win,stereo,binaural
+Reverberation Quality,11,19,win,binaural,stereo
+Reverberation Quality,23,1,win,stereo,binaural
+Reverberation Quality,20,17,win,stereo,stereo
+Reverberation Quality,13,14,win,stereo,stereo
+Reverberation Quality,17,22,win,stereo,stereo
+Reverberation Quality,1,20,win,binaural,stereo
+Reverberation Quality,7,15,win,binaural,stereo
+Reverberation Quality,6,22,lose,binaural,stereo
+Reverberation Quality,18,19,tie,stereo,stereo
+Reverberation Quality,19,3,win,stereo,binaural
+Reverberation Quality,7,23,win,binaural,stereo
+Reverberation Quality,3,1,lose,binaural,binaural
+Reverberation Quality,17,16,win,stereo,stereo
+Reverberation Quality,8,2,tie,binaural,binaural
+Reverberation Quality,7,12,win,binaural,stereo
+Reverberation Quality,12,0,lose,stereo,binaural
+Reverberation Quality,11,9,tie,binaural,binaural
+Reverberation Quality,23,12,lose,stereo,stereo
+Reverberation Quality,5,20,tie,binaural,stereo
+Reverberation Quality,19,5,tie,stereo,binaural
+Reverberation Quality,4,23,win,binaural,stereo
+Reverberation Quality,22,13,win,stereo,stereo
+Reverberation Quality,23,22,lose,stereo,stereo
+Reverberation Quality,0,17,win,binaural,stereo
+Reverberation Quality,19,8,lose,stereo,binaural
+Reverberation Quality,18,17,lose,stereo,stereo
+Reverberation Quality,19,4,win,stereo,binaural
+Reverberation Quality,7,22,lose,binaural,stereo
+Reverberation Quality,16,12,lose,stereo,stereo
+Reverberation Quality,21,9,win,stereo,binaural
+Reverberation Quality,1,8,win,binaural,binaural
+Reverberation Quality,0,22,tie,binaural,stereo
+Reverberation Quality,23,6,win,stereo,binaural
+Reverberation Quality,21,11,lose,stereo,binaural
+Reverberation Quality,16,6,tie,stereo,binaural
+Reverberation Quality,7,23,lose,binaural,stereo
+Reverberation Quality,23,3,win,stereo,binaural
+Reverberation Quality,14,12,lose,stereo,stereo
+Reverberation Quality,22,7,tie,stereo,binaural
+Reverberation Quality,17,14,lose,stereo,stereo
+Reverberation Quality,5,17,win,binaural,stereo
+Reverberation Quality,12,18,tie,stereo,stereo
+Reverberation Quality,21,18,win,stereo,stereo
+Reverberation Quality,17,12,lose,stereo,stereo
+Reverberation Quality,10,9,tie,binaural,binaural
+Reverberation Quality,21,15,lose,stereo,stereo
+Reverberation Quality,4,15,win,binaural,stereo
+Reverberation Quality,18,21,lose,stereo,stereo
+Reverberation Quality,10,21,win,binaural,stereo
+Spatial Depth,19,6,win,stereo,binaural
+Spatial Depth,8,9,tie,binaural,binaural
+Spatial Depth,0,9,tie,binaural,binaural
+Spatial Depth,21,14,win,stereo,stereo
+Spatial Depth,11,2,lose,binaural,binaural
+Spatial Depth,11,5,lose,binaural,binaural
+Spatial Depth,22,21,tie,stereo,stereo
+Spatial Depth,16,8,win,stereo,binaural
+Spatial Depth,9,8,win,binaural,binaural
+Spatial Depth,19,10,lose,stereo,binaural
+Spatial Depth,3,16,win,binaural,stereo
+Spatial Depth,22,16,lose,stereo,stereo
+Spatial Depth,12,15,tie,stereo,stereo
+Spatial Depth,3,9,tie,binaural,binaural
+Spatial Depth,22,2,win,stereo,binaural
+Spatial Depth,14,23,lose,stereo,stereo
+Spatial Depth,23,16,win,stereo,stereo
+Spatial Depth,13,16,lose,stereo,stereo
+Spatial Depth,22,0,win,stereo,binaural
+Spatial Depth,0,6,tie,binaural,binaural
+Spatial Depth,0,14,win,binaural,stereo
+Spatial Depth,1,22,tie,binaural,stereo
+Spatial Depth,21,17,lose,stereo,stereo
+Spatial Depth,2,23,lose,binaural,stereo
+Spatial Depth,8,18,win,binaural,stereo
+Spatial Depth,21,9,lose,stereo,binaural
+Spatial Depth,14,3,win,stereo,binaural
+Spatial Depth,23,9,tie,stereo,binaural
+Spatial Depth,19,10,win,stereo,binaural
+Spatial Depth,2,20,win,binaural,stereo
+Spatial Depth,21,12,tie,stereo,stereo
+Spatial Depth,7,12,tie,binaural,stereo
+Spatial Depth,18,14,lose,stereo,stereo
+Spatial Depth,23,9,tie,stereo,binaural
+Spatial Depth,8,12,lose,binaural,stereo
+Spatial Depth,23,19,lose,stereo,stereo
+Spatial Depth,0,20,lose,binaural,stereo
+Spatial Depth,6,8,win,binaural,binaural
+Spatial Depth,19,4,win,stereo,binaural
+Spatial Depth,4,8,tie,binaural,binaural
+Spatial Depth,2,6,win,binaural,binaural
+Spatial Depth,7,8,tie,binaural,binaural
+Spatial Depth,7,1,lose,binaural,binaural
+Spatial Depth,3,5,tie,binaural,binaural
+Spatial Depth,18,3,win,stereo,binaural
+Spatial Depth,8,17,win,binaural,stereo
+Spatial Depth,1,22,win,binaural,stereo
+Spatial Depth,19,0,tie,stereo,binaural
+Spatial Depth,21,17,win,stereo,stereo
+Spatial Depth,19,14,win,stereo,stereo
+Spatial Depth,23,11,lose,stereo,binaural
+Spatial Depth,5,10,tie,binaural,binaural
+Spatial Depth,4,22,tie,binaural,stereo
+Spatial Depth,13,18,win,stereo,stereo
+Spatial Depth,20,8,lose,stereo,binaural
+Spatial Depth,6,7,tie,binaural,binaural
+Spatial Depth,2,0,lose,binaural,binaural
+Spatial Depth,12,22,win,stereo,stereo
+Spatial Depth,19,18,win,stereo,stereo
+Spatial Depth,19,5,win,stereo,binaural
+Spatial Depth,23,9,lose,stereo,binaural
+Spatial Depth,23,5,tie,stereo,binaural
+Spatial Depth,8,3,tie,binaural,binaural
+Spatial Depth,3,16,tie,binaural,stereo
+Spatial Depth,21,20,lose,stereo,stereo
+Spatial Depth,1,18,win,binaural,stereo
+Spatial Depth,6,10,lose,binaural,binaural
+Spatial Depth,22,3,win,stereo,binaural
+Spatial Depth,18,13,lose,stereo,stereo
+Spatial Depth,19,7,lose,stereo,binaural
+Spatial Depth,13,1,win,stereo,binaural
+Spatial Depth,15,11,lose,stereo,binaural
+Spatial Depth,19,7,lose,stereo,binaural
+Spatial Depth,11,8,lose,binaural,binaural
+Spatial Depth,19,17,lose,stereo,stereo
+Spatial Depth,16,8,win,stereo,binaural
+Spatial Depth,19,17,win,stereo,stereo
+Spatial Depth,11,16,lose,binaural,stereo
+Spatial Depth,23,9,lose,stereo,binaural
+Spatial Depth,16,9,tie,stereo,binaural
+Spatial Depth,19,5,win,stereo,binaural
+Spatial Depth,20,9,lose,stereo,binaural
+Spatial Depth,2,14,win,binaural,stereo
+Spatial Depth,21,1,tie,stereo,binaural
+Spatial Depth,4,7,win,binaural,binaural
+Spatial Depth,6,1,tie,binaural,binaural
+Spatial Depth,13,15,lose,stereo,stereo
+Spatial Depth,17,12,win,stereo,stereo
+Spatial Depth,21,8,win,stereo,binaural
+Spatial Depth,17,18,lose,stereo,stereo
+Spatial Depth,0,11,lose,binaural,binaural
+Spatial Depth,11,7,tie,binaural,binaural
+Spatial Depth,0,2,lose,binaural,binaural
+Spatial Depth,7,15,lose,binaural,stereo
+Spatial Depth,14,5,win,stereo,binaural
+Spatial Depth,19,18,win,stereo,stereo
+Spatial Depth,19,6,win,stereo,binaural
+Spatial Depth,12,9,win,stereo,binaural
+Spatial Depth,17,3,lose,stereo,binaural
+Spatial Depth,5,23,win,binaural,stereo
+Spatial Depth,15,11,win,stereo,binaural
+Spatial Depth,16,20,win,stereo,stereo
+Spatial Depth,15,13,win,stereo,stereo
+Spatial Depth,9,10,lose,binaural,binaural
+Spatial Depth,4,13,lose,binaural,stereo
+Spatial Depth,22,1,lose,stereo,binaural
+Spatial Depth,19,22,lose,stereo,stereo
+Spatial Depth,6,8,win,binaural,binaural
+Spatial Depth,17,2,win,stereo,binaural
+Spatial Depth,12,2,lose,stereo,binaural
+Spatial Depth,8,5,tie,binaural,binaural
+Spatial Depth,21,23,lose,stereo,stereo
+Spatial Depth,11,17,lose,binaural,stereo
+Spatial Depth,5,18,win,binaural,stereo
+Spatial Depth,18,15,lose,stereo,stereo
+Spatial Depth,0,8,lose,binaural,binaural
+Spatial Depth,9,2,win,binaural,binaural
+Spatial Depth,1,17,lose,binaural,stereo
+Spatial Depth,10,8,tie,binaural,binaural
+Spatial Depth,17,5,win,stereo,binaural
+Spatial Depth,18,15,win,stereo,stereo
+Spatial Depth,22,17,win,stereo,stereo
+Spatial Depth,0,14,lose,binaural,stereo
+Spatial Depth,14,11,lose,stereo,binaural
+Spatial Depth,22,20,win,stereo,stereo
+Spatial Depth,7,23,tie,binaural,stereo
+Spatial Depth,13,21,win,stereo,stereo
+Spatial Depth,6,1,win,binaural,binaural
+Spatial Depth,15,7,lose,stereo,binaural
+Spatial Depth,18,17,win,stereo,stereo
+Spatial Depth,0,22,win,binaural,stereo
+Spatial Depth,7,14,win,binaural,stereo
+Spatial Depth,8,19,lose,binaural,stereo
+Spatial Depth,6,4,win,binaural,binaural
+Spatial Depth,7,16,lose,binaural,stereo

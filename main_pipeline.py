@@ -314,9 +314,19 @@ class SpatialAudioPerceptualSystem:
             
             # 保存注意力权重（特征重要性）
             if 'feature_importance' in joint_results:
+                n_importance = len(joint_results['feature_importance'])
+                n_names = len(self.features['feature_names'])
+                
+                # 如果特征重要性维度多于原始特征名（因为KMeans增加了聚类特征）
+                feature_names = list(self.features['feature_names'])
+                if n_importance > n_names:
+                    # 添加聚类特征名称
+                    for i in range(n_importance - n_names):
+                        feature_names.append(f'cluster_{i}')
+                
                 feature_importance_df = pd.DataFrame({
-                    'feature_index': np.arange(len(joint_results['feature_importance'])),
-                    'feature_name': self.features['feature_names'],
+                    'feature_index': np.arange(n_importance),
+                    'feature_name': feature_names[:n_importance],
                     'importance': joint_results['feature_importance']
                 })
                 feature_importance_df = feature_importance_df.sort_values('importance', ascending=False)
@@ -400,11 +410,13 @@ class SpatialAudioPerceptualSystem:
         # 生成特征重要性图（如果有注意力权重）
         if 'feature_importance' in joint:
             logger.info("生成特征重要性可视化...")
-            PerceptualMLPTrainer.plot_feature_importance(
+            # 创建figures输出目录的可视化器
+            figures_visualizer = VisualizationSystem(self.output_dir / 'figures')
+            figures_visualizer.plot_feature_importance_attention(
                 feature_importance=joint['feature_importance'],
                 feature_names=feature_names,
                 top_k=min(20, len(feature_names)),
-                save_path=str(self.output_dir / 'figures' / 'feature_importance.pdf')
+                save_name='feature_importance.pdf'
             )
             logger.info("✓ 特征重要性图已生成")
         

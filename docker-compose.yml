@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # Streamlit Web UI
+  streamlit-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./audio_samples:/app/audio_samples
+      - ./data:/app/data
+      - ./results:/app/results
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      - STREAMLIT_SERVER_HEADLESS=true
+    profiles:
+      - streamlit
+
+  # Flask Web UI
+  flask-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.flask
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./audio_samples:/app/audio_samples
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+      - ./results:/app/results
+    environment:
+      - FLASK_ENV=production
+      - FLASK_APP=app_flask.py
+    profiles:
+      - flask
+
+  # Optional: NVIDIA GPU support
+  # Uncomment to use GPU with Docker
+  # runtime: nvidia
+  # environment:
+  #   - NVIDIA_VISIBLE_DEVICES=all
+
+# Usage:
+# Run Streamlit:   docker-compose --profile streamlit up
+# Run Flask:       docker-compose --profile flask up
+# Run both:        docker-compose --profile streamlit --profile flask up
