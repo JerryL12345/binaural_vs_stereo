@@ -37,13 +37,19 @@ logger = logging.getLogger(__name__)
 
 class PerceptualMLP(nn.Module):
     """
-    用于感知特征映射的单隐藏层神经网络。
+    基于特征注意力机制的感知 MLP 神经网络。
     
-    架构:
+    架构（Attention MLP）:
     - 输入层: n_objective_features (+ 可选分类特征)
-    - 隐藏层: hidden_dim=16, ReLU 激活
-    - Dropout: 0.1
+    - 特征注意力模块: 自动学习特征重要性权重
+    - 编码器: 128 → 64 → 32 (逐步降维 + BatchNorm + Dropout)
     - 输出层: 12 个主观维度 (每个感知维度一个)
+    
+    优势:
+    - 避免信息瓶颈：60+ 维逐步压缩，保留关键信息
+    - 特征选择：注意力机制自动学习哪些特征对预测重要
+    - 防过拟合：BatchNorm + 渐进式 Dropout (0.3 → 0.2 → 0.1)
+    - 可解释性：可提取注意力权重分析特征重要性
     """
     
     # Subjective perceptual dimensions (12 dims)
@@ -83,23 +89,23 @@ class PerceptualMLP(nn.Module):
     def __init__(
         self,
         input_dim: int,
-        hidden_dim: int = 16,
+        hidden_dim: int = 64,  # 默认改为 64（注意力后的主干维度）
         dropout_rate: float = 0.1,
         output_dim: int = 12
     ):
         """
-        初始化 MLP。
+        初始化 Attention MLP。
         
         参数:
         -----------
         input_dim : int
-            输入特征数量
+            输入特征数量（60+ 维 + 可选类别特征）
         hidden_dim : int
-            隐藏单元数量 (默认: 16)
+            主干网络隐藏维度（默认: 64，注意力模块会保持 input_dim）
         dropout_rate : float
-            丢弃率 (默认: 0.1)
+            基础丢弃率（默认: 0.1，编码器会使用递减策略）
         output_dim : int
-            输出维度数量 (默认: 12 个感知维度)
+            输出维度数量（默认: 12 个感知维度）
         """
         super(PerceptualMLP, self).__init__()
         
@@ -107,13 +113,49 @@ class PerceptualMLP(nn.Module):
         self.hidden_dim = hidden_dim
         self.output_dim = output_dim
         
-        # 网络架构
-        self.fc1 = nn.Linear(input_dim, hidden_dim)
-        self.relu = nn.ReLU()
-        self.dropout = nn.Dropout(dropout_rate)
-        self.fc2 = nn.Linear(hidden_dim, output_dim)
+        # ========== 特征注意力模块 ==========
+        # 学习每个特征的重要性权重
+        self.feature_attention = nn.Sequential(
+            nn.Linear(input_dim, input_dim),
+            nn.LayerNorm(input_dim),  # 稳定训练
+            nn.Sigmoid()  # 输出 [0,1] 权重
+        )
         
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # ========== 输入归一化 ==========
+        self.input_bn = nn.BatchNorm1d(input_dim)
+        
+        # ========== 编码器：逐步降维 ==========
+        # 128 维：初步提取高层特征
+        self.encoder_layer1 = nn.Sequential(
+            nn.Linear(input_dim, 128),
+            nn.BatchNorm1d(128),
+            nn.ReLU(),
+            nn.Dropout(0.3)  # 较高 dropout，防止过拟合
+        )
+        
+        # 64 维：中层特征压缩
+        self.encoder_layer2 = nn.Sequential(
+            nn.Linear(128, 64),
+            nn.BatchNorm1d(64),
+            nn.ReLU(),
+            nn.Dropout(0.2)  # 中等 dropout
+        )
+        
+        # 32 维：最终特征表示
+        self.encoder_layer3 = nn.Sequential(
+            nn.Linear(64, 32),
+            nn.BatchNorm1d(32),
+            nn.ReLU(),
+            nn.Dropout(dropout_rate)  # 最低 dropout (0.1)
+        )
+        
+        # ========== 输出层 ==========
+        self.output_layer = nn.Linear(32, output_dim)
+        
+        # 用于存储最后一次前向传播的注意力权重（可用于可视化）
+        self.last_attention_weights = None
+        
+    def forward(self, x: torch.Tensor, return_attention: bool = False) -> torch.Tensor:
         """
         前向传播。
         
@@ -121,35 +163,84 @@ class PerceptualMLP(nn.Module):
         -----------
         x : torch.Tensor (batch_size, input_dim)
             输入特征
+        return_attention : bool
+            是否返回注意力权重（用于可视化分析）
             
         返回:
         --------
         out : torch.Tensor (batch_size, output_dim)
             预测的感知分值
+        或 (out, attention_weights) 如果 return_attention=True
         """
-        x = self.fc1(x)
-        x = self.relu(x)
-        x = self.dropout(x)
-        x = self.fc2(x)
-        return x
+        # 输入归一化（处理单样本情况）
+        if x.size(0) > 1:
+            x_norm = self.input_bn(x)
+        else:
+            # 单样本时跳过 BatchNorm
+            x_norm = x
+        
+        # 计算特征注意力权重
+        attention_weights = self.feature_attention(x_norm)
+        self.last_attention_weights = attention_weights.detach()  # 存储用于分析
+        
+        # 应用注意力加权
+        x_weighted = x_norm * attention_weights
+        
+        # 逐层编码（单样本时 BatchNorm 自动切换到 eval 模式）
+        h1 = self.encoder_layer1(x_weighted)
+        h2 = self.encoder_layer2(h1)
+        h3 = self.encoder_layer3(h2)
+        
+        # 输出预测
+        out = self.output_layer(h3)
+        
+        if return_attention:
+            return out, attention_weights
+        return out
+    
+    def get_feature_importance(self, X: torch.Tensor) -> np.ndarray:
+        """
+        获取特征重要性（平均注意力权重）。
+        
+        参数:
+        -----------
+        X : torch.Tensor (n_samples, input_dim)
+            输入特征张量
+            
+        返回:
+        --------
+        importance : np.ndarray (input_dim,)
+            每个特征的平均重要性分数
+        """
+        self.eval()
+        with torch.no_grad():
+            _, attention_weights = self.forward(X, return_attention=True)
+            importance = attention_weights.mean(dim=0).cpu().numpy()
+        return importance
 
 
 class PerceptualMLPTrainer:
     """
-    使用留一法交叉验证的感知 MLP 训练器。
+    使用留一法交叉验证的感知 MLP 训练器（Attention MLP 版本）。
+    
+    特点：
+    - 特征注意力机制：自动学习特征重要性
+    - 深层架构：128→64→32 逐步降维，避免信息瓶颈
+    - 防过拟合：BatchNorm + 渐进式 Dropout
+    - 可解释性：可提取注意力权重分析
     
     参数:
     -----------
     input_dim : int
-        客观特征数量
+        客观特征数量（60+ 维）
     hidden_dim : int
-        隐藏单元数量 (默认: 16)
+        主干隐藏维度（默认: 64）
     learning_rate : float
-        优化器学习率 (默认: 0.001)
+        优化器学习率（默认: 0.001）
     batch_size : int
-        训练期间的批大小 (默认: 4)
+        训练批大小（默认: 4）
     max_epochs : int
-        最大训练周期 (默认: 500)
+        最大训练周期（默认: 500）
     device : str
         'cpu' 或 'cuda'
     verbose : bool
@@ -159,7 +250,7 @@ class PerceptualMLPTrainer:
     def __init__(
         self,
         input_dim: int,
-        hidden_dim: int = 16,
+        hidden_dim: int = 64,  # 从 16 改为 64
         learning_rate: float = 0.001,
         batch_size: int = 4,
         max_epochs: int = 500,
@@ -325,8 +416,9 @@ class PerceptualMLPTrainer:
         all_predictions = np.zeros_like(Y)
         all_correlations = []
         all_rmse = []
+        all_attention_weights = []  # 存储所有样本的注意力权重
         
-        logger.info(f"开始 LOOCV，样本数: {n_samples}...")
+        logger.info(f"开始 LOOCV（Attention MLP），样本数: {n_samples}，特征维度: {X.shape[1]}...")
         
         for test_idx in tqdm(range(n_samples), desc="LOOCV 进度", disable=not self.verbose):
             # 创建训练/测试分割
@@ -392,12 +484,17 @@ class PerceptualMLPTrainer:
                     if patience_counter >= patience:
                         break
             
-            # 获取预测
+            # 获取预测和注意力权重
             with torch.no_grad():
                 model.eval()
                 X_test_dev = X_test_t.to(self.device)
-                pred_scaled = model(X_test_dev).cpu().numpy()
+                pred_scaled, attention_weights = model(X_test_dev, return_attention=True)
+                pred_scaled = pred_scaled.cpu().numpy()
                 pred = self.scaler_Y.inverse_transform(pred_scaled)
+                
+                # 收集注意力权重
+                attention_weights_np = attention_weights.cpu().numpy()[0]  # (input_dim,)
+                all_attention_weights.append(attention_weights_np)
             
             all_predictions[test_idx] = pred[0]
         
@@ -413,6 +510,10 @@ class PerceptualMLPTrainer:
                 logger.info(f"维度 {dim_idx+1} ({dimension_names[dim_idx]}): "
                            f"r={corr:.4f}, RMSE={rmse:.4f}")
         
+        # 计算平均注意力权重（特征重要性）
+        attention_weights_matrix = np.array(all_attention_weights)  # (n_samples, input_dim)
+        feature_importance = attention_weights_matrix.mean(axis=0)  # (input_dim,)
+        
         results = {
             'predictions': all_predictions,
             'actual': Y,
@@ -423,12 +524,15 @@ class PerceptualMLPTrainer:
             'dimension_names': dimension_names,
             'categories_used': categories_used,
             'categories_inferred': categories_inferred,
+            'attention_weights': attention_weights_matrix,  # (n_samples, input_dim)
+            'feature_importance': feature_importance,  # (input_dim,) 平均重要性
         }
         
         if self.verbose:
-            logger.info(f"\nLOOCV 完成:")
+            logger.info(f"\nLOOCV 完成 (Attention MLP):")
             logger.info(f"  平均相关系数: {results['mean_correlation']:.4f}")
             logger.info(f"  平均 RMSE: {results['mean_rmse']:.4f}")
+            logger.info(f"  特征重要性: 已计算（{len(feature_importance)} 个特征）")
             if categories_inferred:
                 logger.info(f"  类别标签：自动推断 (KMeans)")
             else:
@@ -483,4 +587,47 @@ class PerceptualMLPTrainer:
         
         results = trainer_single.train_loocv(X, Y_single, [dimension_name])
         
-        return results
+        return results    
+    @staticmethod
+    def plot_feature_importance(
+        feature_importance: np.ndarray,
+        feature_names: List[str],
+        top_k: int = 20,
+        save_path: str = None
+    ):
+        """
+        可视化特征重要性（注意力权重）。
+        
+        参数:
+        -----------
+        feature_importance : np.ndarray
+            特征重要性分数 (input_dim,)
+        feature_names : List[str]
+            特征名称列表
+        top_k : int
+            显示前 k 个最重要的特征（默认: 20）
+        save_path : str
+            保存路径（如果为 None 则显示）
+        """
+        import matplotlib.pyplot as plt
+        
+        # 排序并选择 top_k
+        sorted_indices = np.argsort(feature_importance)[::-1][:top_k]
+        top_importance = feature_importance[sorted_indices]
+        top_names = [feature_names[i] for i in sorted_indices]
+        
+        # 绘图
+        plt.figure(figsize=(10, 8))
+        plt.barh(range(top_k), top_importance, color='steelblue')
+        plt.yticks(range(top_k), top_names, fontsize=9)
+        plt.xlabel('Attention Weight (Feature Importance)', fontsize=12)
+        plt.title(f'Top {top_k} Most Important Features', fontsize=14, fontweight='bold')
+        plt.gca().invert_yaxis()
+        plt.tight_layout()
+        
+        if save_path:
+            plt.savefig(save_path, dpi=300, bbox_inches='tight')
+            logger.info(f"特征重要性图已保存: {save_path}")
+        else:
+            plt.show()
+        plt.close()

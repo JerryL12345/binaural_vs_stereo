@@ -315,6 +315,22 @@ class SpatialAudioPerceptualSystem:
                 'n_dimensions': int(joint_results['predictions'].shape[1])
             }
             
+            # 保存注意力权重（特征重要性）
+            if 'feature_importance' in joint_results:
+                feature_importance_df = pd.DataFrame({
+                    'feature_index': np.arange(len(joint_results['feature_importance'])),
+                    'feature_name': self.features['feature_names'],
+                    'importance': joint_results['feature_importance']
+                })
+                feature_importance_df = feature_importance_df.sort_values('importance', ascending=False)
+                feature_importance_df.to_csv(
+                    self.output_dir / 'feature_importance.csv',
+                    index=False
+                )
+                logger.info("已保存特征重要性（注意力权重）")
+                
+                summary_stats['feature_importance_computed'] = True
+            
             with open(self.output_dir / 'mlp_summary.json', 'w') as f:
                 json.dump(summary_stats, f, indent=2)
             
@@ -383,6 +399,17 @@ class SpatialAudioPerceptualSystem:
         
         # 生成所有图表
         visualizer.generate_all_figures(system_results)
+        
+        # 生成特征重要性图（如果有注意力权重）
+        if 'feature_importance' in joint:
+            logger.info("生成特征重要性可视化...")
+            PerceptualMLPTrainer.plot_feature_importance(
+                feature_importance=joint['feature_importance'],
+                feature_names=feature_names,
+                top_k=min(20, len(feature_names)),
+                save_path=str(self.output_dir / 'figures' / 'feature_importance.pdf')
+            )
+            logger.info("✓ 特征重要性图已生成")
         
         logger.info("论文图表生成完成！")
 
