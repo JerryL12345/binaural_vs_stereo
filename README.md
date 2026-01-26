@@ -1,7 +1,14 @@
 # 🎵 空间音频感知建模系统
 # Spatial Audio Perceptual Modeling System
 
+[![GitHub release](https://img.shields.io/badge/release-v2.1.0-blue.svg)](https://github.com/JerryL12345/binaural_vs_stereo/releases/tag/v2.1.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.8+-green.svg)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-1.10+-orange.svg)](https://pytorch.org/)
+
 > **用于分析双耳渲染与立体声渲染的感知差异**
+>
+> 📦 **[下载最新版本 v2.1.0](https://github.com/JerryL12345/binaural_vs_stereo/releases/tag/v2.1.0)** | 📚 **[使用文档](USAGE_GUIDE.md)** | 🔬 **[特征说明](FEATURES.md)**
 
 ## 📖 项目简介
 
@@ -113,7 +120,41 @@ code/
   └── requirements.txt          依赖包列表
 ```
 
-## 🚀 快速开始 (3 分钟)
+## � 下载与安装
+
+### 从 GitHub Releases 下载（推荐）
+
+**最新版本**: [v2.1.0](https://github.com/JerryL12345/binaural_vs_stereo/releases/tag/v2.1.0) (2026-01-27)
+
+选择适合你系统的发布包：
+
+- **Linux/macOS**: [`binaural_vs_stereo-v2.1.0.tar.gz`](https://github.com/JerryL12345/binaural_vs_stereo/releases/download/v2.1.0/binaural_vs_stereo-v2.1.0.tar.gz) (7.9 MB)
+- **Windows**: [`binaural_vs_stereo-v2.1.0.zip`](https://github.com/JerryL12345/binaural_vs_stereo/releases/download/v2.1.0/binaural_vs_stereo-v2.1.0.zip) (7.9 MB)
+
+**包含内容**：
+- ✅ 所有源代码（6 个 Python 模块）
+- ✅ 完整文档（README, FEATURES, USAGE_GUIDE, INSTALL）
+- ✅ 示例数据（24 个音频样本 + 配对比较数据）
+- ✅ 依赖列表和配置文件
+
+**解压并验证**：
+```bash
+# Linux/macOS
+tar -xzf binaural_vs_stereo-v2.1.0.tar.gz
+cd binaural_vs_stereo-v2.1.0
+
+# 验证安装
+python -c "from audio_features import AudioFeatureExtractor; print('✅ 模块加载成功')"
+```
+
+### 从源码克隆
+
+```bash
+git clone https://github.com/JerryL12345/binaural_vs_stereo.git
+cd binaural_vs_stereo/code
+```
+
+## �🚀 快速开始 (3 分钟)
 
 ### 1️⃣ 安装依赖
 
@@ -566,12 +607,48 @@ print(results['categories_inferred'])  # True/False
 - ✅ FEATURES.md 详细文档（含公式）
 - ✅ 代码清理（删除 v2 分支）
 
+---
+
+### 🎯 v2.1.0 - 统一特征提取架构 (2026-01-27)
+
+**主要更新**：
+- 🔧 **统一特征提取**：整合 v1/v2 为单一 `AudioFeatureExtractor`（63 维）
+- 🤖 **分类支持增强**：`PerceptualMLPTrainer` 支持有标签/无标签 KMeans 聚类
+- 📚 **完善文档**：新增 `FEATURES.md`（特征详细说明）、`INSTALL.md`（安装指南）
+- 🔗 **Python API 指南**：`USAGE_GUIDE.md` 新增完整的 API 使用示例
+
+**Breaking Changes**：
+- ⚠️ 移除 `--use-v2-features` 参数（统一使用 63 维特征）
+- ⚠️ 删除 `audio_features_v2.py` 文件（功能已整合）
+
+**下载地址**：
+- [📥 Linux/macOS (tar.gz)](https://github.com/JerryL12345/binaural_vs_stereo/releases/download/v2.1.0/binaural_vs_stereo-v2.1.0.tar.gz)
+- [📥 Windows (zip)](https://github.com/JerryL12345/binaural_vs_stereo/releases/download/v2.1.0/binaural_vs_stereo-v2.1.0.zip)
+- [📝 完整更新日志](RELEASE_NOTES_v2.1.0.md)
+
+---
+
 #### 💾 迁移指南
 
-**从 v1.0 升级到 v2.0:**
+**从 v2.0.x 升级到 v2.1.0:**
 
 ```bash
-# 1. 更新代码
+# 1. 下载新版本
+wget https://github.com/JerryL12345/binaural_vs_stereo/releases/download/v2.1.0/binaural_vs_stereo-v2.1.0.tar.gz
+tar -xzf binaural_vs_stereo-v2.1.0.tar.gz
+
+# 2. 更新代码调用
+# 移除 --use-v2-features 参数
+python main_pipeline.py \
+  --audio-dir ./audio_samples \
+  --comparison-file ./data/comparison_data.csv
+  # 不再需要 --use-v2-features
+```
+
+**从 v1.0 升级到 v2.1.0:**
+
+```bash
+# 1. 下载新版本
 git pull origin main
 
 # 2. 无需新依赖安装
