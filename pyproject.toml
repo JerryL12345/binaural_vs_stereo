@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spatial-audio-perceptual-modeling"
-version = "3.0.0"
-description = "空间音频感知建模系统 - 用于分析双耳渲染与立体声渲染的感知差异"
+version = "3.2.0"
+description = "空间音频感知建模系统 - 用于分析双耳渲染与立体声渲染的感知差异（V3.2.0：维度级独立注意力机制）"
 readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "MIT"}
