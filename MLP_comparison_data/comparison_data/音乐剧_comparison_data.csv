@@ -1,0 +1,395 @@
+﻿dimension,sample_i,sample_j,result
+Brightness,16,17,lose
+Brightness,16,17,lose
+Brightness,16,17,win
+Brightness,16,17,win
+Brightness,16,17,lose
+Brightness,16,17,lose
+Brightness,16,17,lose
+Brightness,16,17,win
+Brightness,16,17,win
+Brightness,16,17,win
+Brightness,16,17,win
+Brightness,16,17,lose
+Brightness,16,17,win
+Brightness,16,17,win
+Brightness,16,17,win
+Brightness,16,17,win
+Brightness,16,17,win
+Brightness,16,17,win
+Brightness,18,19,lose
+Brightness,18,19,lose
+Brightness,18,19,win
+Brightness,18,19,tie
+Brightness,18,19,win
+Brightness,18,19,lose
+Brightness,18,19,win
+Brightness,18,19,lose
+Brightness,18,19,win
+Brightness,18,19,tie
+Brightness,18,19,lose
+Brightness,18,19,win
+Brightness,18,19,lose
+Brightness,18,19,win
+Brightness,18,19,win
+Brightness,18,19,tie
+Brightness,18,19,lose
+Brightness,18,19,lose
+Fullness/Thickness,16,17,win
+Fullness/Thickness,16,17,lose
+Fullness/Thickness,16,17,lose
+Fullness/Thickness,16,17,lose
+Fullness/Thickness,16,17,win
+Fullness/Thickness,16,17,win
+Fullness/Thickness,16,17,win
+Fullness/Thickness,16,17,lose
+Fullness/Thickness,16,17,win
+Fullness/Thickness,16,17,lose
+Fullness/Thickness,16,17,lose
+Fullness/Thickness,16,17,lose
+Fullness/Thickness,16,17,lose
+Fullness/Thickness,16,17,win
+Fullness/Thickness,16,17,tie
+Fullness/Thickness,16,17,lose
+Fullness/Thickness,16,17,win
+Fullness/Thickness,16,17,lose
+Fullness/Thickness,18,19,win
+Fullness/Thickness,18,19,win
+Fullness/Thickness,18,19,lose
+Fullness/Thickness,18,19,win
+Fullness/Thickness,18,19,win
+Fullness/Thickness,18,19,win
+Fullness/Thickness,18,19,tie
+Fullness/Thickness,18,19,win
+Fullness/Thickness,18,19,lose
+Fullness/Thickness,18,19,tie
+Fullness/Thickness,18,19,tie
+Fullness/Thickness,18,19,lose
+Fullness/Thickness,18,19,win
+Fullness/Thickness,18,19,lose
+Fullness/Thickness,18,19,lose
+Fullness/Thickness,18,19,lose
+Fullness/Thickness,18,19,lose
+Fullness/Thickness,18,19,win
+Clarity,16,17,win
+Clarity,16,17,win
+Clarity,16,17,lose
+Clarity,16,17,win
+Clarity,16,17,win
+Clarity,16,17,lose
+Clarity,16,17,lose
+Clarity,16,17,win
+Clarity,16,17,win
+Clarity,16,17,win
+Clarity,16,17,win
+Clarity,16,17,lose
+Clarity,16,17,win
+Clarity,16,17,win
+Clarity,16,17,win
+Clarity,16,17,win
+Clarity,16,17,lose
+Clarity,16,17,win
+Clarity,18,19,tie
+Clarity,18,19,lose
+Clarity,18,19,win
+Clarity,18,19,lose
+Clarity,18,19,win
+Clarity,18,19,win
+Clarity,18,19,win
+Clarity,18,19,lose
+Clarity,18,19,lose
+Clarity,18,19,tie
+Clarity,18,19,lose
+Clarity,18,19,lose
+Clarity,18,19,lose
+Clarity,18,19,tie
+Clarity,18,19,tie
+Clarity,18,19,tie
+Clarity,18,19,win
+Clarity,18,19,win
+Spectral Balance,16,17,tie
+Spectral Balance,16,17,win
+Spectral Balance,16,17,lose
+Spectral Balance,16,17,lose
+Spectral Balance,16,17,lose
+Spectral Balance,16,17,lose
+Spectral Balance,16,17,win
+Spectral Balance,16,17,lose
+Spectral Balance,16,17,lose
+Spectral Balance,16,17,lose
+Spectral Balance,16,17,win
+Spectral Balance,16,17,lose
+Spectral Balance,16,17,lose
+Spectral Balance,16,17,win
+Spectral Balance,16,17,tie
+Spectral Balance,16,17,lose
+Spectral Balance,16,17,win
+Spectral Balance,16,17,lose
+Spectral Balance,18,19,win
+Spectral Balance,18,19,lose
+Spectral Balance,18,19,win
+Spectral Balance,18,19,win
+Spectral Balance,18,19,lose
+Spectral Balance,18,19,win
+Spectral Balance,18,19,lose
+Spectral Balance,18,19,lose
+Spectral Balance,18,19,tie
+Spectral Balance,18,19,win
+Spectral Balance,18,19,lose
+Spectral Balance,18,19,win
+Spectral Balance,18,19,tie
+Spectral Balance,18,19,tie
+Spectral Balance,18,19,tie
+Spectral Balance,18,19,lose
+Spectral Balance,18,19,win
+Localization Precision,16,17,win
+Localization Precision,16,17,win
+Localization Precision,16,17,lose
+Localization Precision,16,17,win
+Localization Precision,16,17,win
+Localization Precision,16,17,lose
+Localization Precision,16,17,lose
+Localization Precision,16,17,lose
+Localization Precision,16,17,win
+Localization Precision,16,17,tie
+Localization Precision,16,17,win
+Localization Precision,16,17,lose
+Localization Precision,16,17,win
+Localization Precision,16,17,win
+Localization Precision,16,17,win
+Localization Precision,16,17,lose
+Localization Precision,16,17,win
+Localization Precision,16,17,win
+Localization Precision,18,19,tie
+Localization Precision,18,19,lose
+Localization Precision,18,19,win
+Localization Precision,18,19,lose
+Localization Precision,18,19,win
+Localization Precision,18,19,win
+Localization Precision,18,19,tie
+Localization Precision,18,19,lose
+Localization Precision,18,19,tie
+Localization Precision,18,19,win
+Localization Precision,18,19,lose
+Localization Precision,18,19,win
+Localization Precision,18,19,lose
+Localization Precision,18,19,lose
+Localization Precision,18,19,lose
+Localization Precision,18,19,tie
+Localization Precision,18,19,lose
+Source Width,16,17,lose
+Source Width,16,17,lose
+Source Width,16,17,lose
+Source Width,16,17,lose
+Source Width,16,17,win
+Source Width,16,17,lose
+Source Width,16,17,tie
+Source Width,16,17,lose
+Source Width,16,17,lose
+Source Width,16,17,win
+Source Width,16,17,win
+Source Width,16,17,win
+Source Width,16,17,lose
+Source Width,16,17,tie
+Source Width,16,17,tie
+Source Width,16,17,win
+Source Width,16,17,lose
+Source Width,16,17,win
+Source Width,18,19,tie
+Source Width,18,19,lose
+Source Width,18,19,win
+Source Width,18,19,lose
+Source Width,18,19,win
+Source Width,18,19,lose
+Source Width,18,19,lose
+Source Width,18,19,win
+Source Width,18,19,win
+Source Width,18,19,tie
+Source Width,18,19,win
+Source Width,18,19,win
+Source Width,18,19,lose
+Source Width,18,19,tie
+Source Width,18,19,lose
+Source Width,18,19,lose
+Source Width,18,19,lose
+Source Width,18,19,win
+Source Depth,16,17,win
+Source Depth,16,17,win
+Source Depth,16,17,win
+Source Depth,16,17,lose
+Source Depth,16,17,win
+Source Depth,16,17,win
+Source Depth,16,17,win
+Source Depth,16,17,lose
+Source Depth,16,17,win
+Source Depth,16,17,win
+Source Depth,16,17,win
+Source Depth,16,17,win
+Source Depth,16,17,lose
+Source Depth,16,17,lose
+Source Depth,16,17,win
+Source Depth,16,17,win
+Source Depth,16,17,lose
+Source Depth,16,17,lose
+Source Depth,18,19,tie
+Source Depth,18,19,lose
+Source Depth,18,19,lose
+Source Depth,18,19,win
+Source Depth,18,19,tie
+Source Depth,18,19,win
+Source Depth,18,19,lose
+Source Depth,18,19,lose
+Source Depth,18,19,lose
+Source Depth,18,19,tie
+Source Depth,18,19,win
+Source Depth,18,19,win
+Source Depth,18,19,lose
+Source Depth,18,19,lose
+Source Depth,18,19,lose
+Source Depth,18,19,lose
+Source Depth,18,19,win
+Source Depth,18,19,lose
+Envelopment/Immersion,16,17,win
+Envelopment/Immersion,16,17,win
+Envelopment/Immersion,16,17,lose
+Envelopment/Immersion,16,17,lose
+Envelopment/Immersion,16,17,win
+Envelopment/Immersion,16,17,lose
+Envelopment/Immersion,16,17,win
+Envelopment/Immersion,16,17,win
+Envelopment/Immersion,16,17,lose
+Envelopment/Immersion,16,17,win
+Envelopment/Immersion,16,17,lose
+Envelopment/Immersion,16,17,lose
+Envelopment/Immersion,16,17,lose
+Envelopment/Immersion,16,17,lose
+Envelopment/Immersion,16,17,win
+Envelopment/Immersion,16,17,win
+Envelopment/Immersion,16,17,win
+Envelopment/Immersion,16,17,lose
+Envelopment/Immersion,18,19,win
+Envelopment/Immersion,18,19,lose
+Envelopment/Immersion,18,19,lose
+Envelopment/Immersion,18,19,win
+Envelopment/Immersion,18,19,win
+Envelopment/Immersion,18,19,win
+Envelopment/Immersion,18,19,win
+Envelopment/Immersion,18,19,lose
+Envelopment/Immersion,18,19,win
+Envelopment/Immersion,18,19,tie
+Envelopment/Immersion,18,19,lose
+Envelopment/Immersion,18,19,win
+Envelopment/Immersion,18,19,win
+Envelopment/Immersion,18,19,lose
+Envelopment/Immersion,18,19,lose
+Envelopment/Immersion,18,19,lose
+Envelopment/Immersion,18,19,lose
+Envelopment/Immersion,18,19,win
+Externalization,16,17,win
+Externalization,16,17,lose
+Externalization,16,17,lose
+Externalization,16,17,lose
+Externalization,16,17,win
+Externalization,16,17,lose
+Externalization,16,17,win
+Externalization,16,17,win
+Externalization,16,17,win
+Externalization,16,17,tie
+Externalization,16,17,lose
+Externalization,16,17,win
+Externalization,16,17,win
+Externalization,16,17,lose
+Externalization,16,17,tie
+Externalization,16,17,win
+Externalization,16,17,win
+Externalization,16,17,lose
+Externalization,18,19,lose
+Externalization,18,19,lose
+Externalization,18,19,lose
+Externalization,18,19,win
+Externalization,18,19,win
+Externalization,18,19,win
+Externalization,18,19,win
+Externalization,18,19,lose
+Externalization,18,19,win
+Externalization,18,19,tie
+Externalization,18,19,lose
+Externalization,18,19,win
+Externalization,18,19,lose
+Externalization,18,19,tie
+Externalization,18,19,lose
+Externalization,18,19,lose
+Externalization,18,19,lose
+Externalization,18,19,win
+Reverberation Quality,16,17,win
+Reverberation Quality,16,17,win
+Reverberation Quality,16,17,lose
+Reverberation Quality,16,17,lose
+Reverberation Quality,16,17,lose
+Reverberation Quality,16,17,lose
+Reverberation Quality,16,17,win
+Reverberation Quality,16,17,lose
+Reverberation Quality,16,17,lose
+Reverberation Quality,16,17,tie
+Reverberation Quality,16,17,lose
+Reverberation Quality,16,17,lose
+Reverberation Quality,16,17,lose
+Reverberation Quality,16,17,tie
+Reverberation Quality,16,17,tie
+Reverberation Quality,16,17,tie
+Reverberation Quality,16,17,tie
+Reverberation Quality,16,17,lose
+Reverberation Quality,18,19,win
+Reverberation Quality,18,19,win
+Reverberation Quality,18,19,lose
+Reverberation Quality,18,19,win
+Reverberation Quality,18,19,lose
+Reverberation Quality,18,19,lose
+Reverberation Quality,18,19,lose
+Reverberation Quality,18,19,tie
+Reverberation Quality,18,19,win
+Reverberation Quality,18,19,tie
+Reverberation Quality,18,19,lose
+Reverberation Quality,18,19,win
+Reverberation Quality,18,19,lose
+Reverberation Quality,18,19,lose
+Reverberation Quality,18,19,tie
+Reverberation Quality,18,19,tie
+Reverberation Quality,18,19,lose
+Reverberation Quality,18,19,win
+Spatial Depth,16,17,tie
+Spatial Depth,16,17,win
+Spatial Depth,16,17,lose
+Spatial Depth,16,17,lose
+Spatial Depth,16,17,lose
+Spatial Depth,16,17,lose
+Spatial Depth,16,17,win
+Spatial Depth,16,17,lose
+Spatial Depth,16,17,win
+Spatial Depth,16,17,win
+Spatial Depth,16,17,lose
+Spatial Depth,16,17,win
+Spatial Depth,16,17,lose
+Spatial Depth,16,17,lose
+Spatial Depth,16,17,win
+Spatial Depth,16,17,tie
+Spatial Depth,16,17,lose
+Spatial Depth,16,17,lose
+Spatial Depth,18,19,win
+Spatial Depth,18,19,win
+Spatial Depth,18,19,win
+Spatial Depth,18,19,win
+Spatial Depth,18,19,lose
+Spatial Depth,18,19,lose
+Spatial Depth,18,19,lose
+Spatial Depth,18,19,tie
+Spatial Depth,18,19,win
+Spatial Depth,18,19,tie
+Spatial Depth,18,19,lose
+Spatial Depth,18,19,win
+Spatial Depth,18,19,lose
+Spatial Depth,18,19,lose
+Spatial Depth,18,19,tie
+Spatial Depth,18,19,tie
+Spatial Depth,18,19,lose
+Spatial Depth,18,19,win

@@ -1,0 +1,485 @@
+﻿genre,participant,part_order,part_header,dimension_cn,dimension,sample_i,sample_j,raw_choice,result
+影视配乐管弦配乐,刘一,1,Part1,明亮度,Brightness,12,13,A,win
+影视配乐管弦配乐,刘奕杉,1,Part1,明亮度,Brightness,12,13,B,lose
+影视配乐管弦配乐,刘家祎,1,Part1,明亮度,Brightness,12,13,B,lose
+影视配乐管弦配乐,刘晔瞳,1,Part1,明亮度,Brightness,12,13,B,lose
+影视配乐管弦配乐,叶思峤,1,Part1,明亮度,Brightness,12,13,A,win
+影视配乐管弦配乐,姜笑,1,Part1,明亮度,Brightness,12,13,B,lose
+影视配乐管弦配乐,孙楚皓,1,Part1,明亮度,Brightness,12,13,A,win
+影视配乐管弦配乐,孙浩然,1,Part1,明亮度,Brightness,12,13,B,lose
+影视配乐管弦配乐,李奕葳,1,Part1,明亮度,Brightness,12,13,B,lose
+影视配乐管弦配乐,杨梓彤,1,Part1,明亮度,Brightness,12,13,B,lose
+影视配乐管弦配乐,杨艺丹,1,Part1,明亮度,Brightness,12,13,A,win
+影视配乐管弦配乐,杨若晗,1,Part1,明亮度,Brightness,12,13,B,lose
+影视配乐管弦配乐,王金钰,1,Part1,明亮度,Brightness,12,13,A,win
+影视配乐管弦配乐,王黄滋,1,Part1,明亮度,Brightness,12,13,A,win
+影视配乐管弦配乐,秦嘉惠,1,Part1,明亮度,Brightness,12,13,A,win
+影视配乐管弦配乐,胡源铭,1,Part7,明亮度,Brightness,12,13,无差,tie
+影视配乐管弦配乐,董欣宜,1,Part1,明亮度,Brightness,12,13,a,win
+影视配乐管弦配乐,薛相宜,1,Part1,明亮度,Brightness,12,13,A,win
+影视配乐管弦配乐,赵洋逸,1,Part1,明亮度,Brightness,12,13,B,lose
+影视配乐管弦配乐,郑卓凡,1,Part1,明亮度,Brightness,12,13,B,lose
+影视配乐管弦配乐,陈羽瑶,1,Part1,明亮度,Brightness,12,13,B,lose
+影视配乐管弦配乐,陈苏琦,1,Part1,明亮度,Brightness,12,13,b,lose
+影视配乐管弦配乐,刘一,2,Part2,明亮度,Brightness,14,15,A,win
+影视配乐管弦配乐,刘奕杉,2,Part2,明亮度,Brightness,14,15,A,win
+影视配乐管弦配乐,刘家祎,2,Part2,明亮度,Brightness,14,15,A,win
+影视配乐管弦配乐,刘晔瞳,2,Part2,明亮度,Brightness,14,15,A,win
+影视配乐管弦配乐,叶思峤,2,Part2,明亮度,Brightness,14,15,B,lose
+影视配乐管弦配乐,姜笑,2,Part2,明亮度,Brightness,14,15,B,lose
+影视配乐管弦配乐,孙楚皓,2,Part2,明亮度,Brightness,14,15,A,win
+影视配乐管弦配乐,孙浩然,2,Part2,明亮度,Brightness,14,15,A,win
+影视配乐管弦配乐,李奕葳,2,Part2,明亮度,Brightness,14,15,无差,tie
+影视配乐管弦配乐,杨梓彤,2,Part2,明亮度,Brightness,14,15,A,win
+影视配乐管弦配乐,杨艺丹,2,Part2,明亮度,Brightness,14,15,B,lose
+影视配乐管弦配乐,杨若晗,2,Part2,明亮度,Brightness,14,15,B,lose
+影视配乐管弦配乐,王金钰,2,Part2,明亮度,Brightness,14,15,B,lose
+影视配乐管弦配乐,王黄滋,2,Part2,明亮度,Brightness,14,15,A,win
+影视配乐管弦配乐,秦嘉惠,2,Part2,明亮度,Brightness,14,15,B,lose
+影视配乐管弦配乐,胡源铭,2,Part8,明亮度,Brightness,14,15,无差,tie
+影视配乐管弦配乐,董欣宜,2,Part2,明亮度,Brightness,14,15,b,lose
+影视配乐管弦配乐,薛相宜,2,Part2,明亮度,Brightness,14,15,A,win
+影视配乐管弦配乐,赵洋逸,2,Part2,明亮度,Brightness,14,15,B,lose
+影视配乐管弦配乐,郑卓凡,2,Part2,明亮度,Brightness,14,15,A,win
+影视配乐管弦配乐,陈羽瑶,2,Part2,明亮度,Brightness,14,15,B,lose
+影视配乐管弦配乐,陈苏琦,2,Part2,明亮度,Brightness,14,15,b,lose
+影视配乐管弦配乐,刘一,1,Part1,厚重感,Fullness/Thickness,12,13,B,lose
+影视配乐管弦配乐,刘奕杉,1,Part1,厚重感,Fullness/Thickness,12,13,B,lose
+影视配乐管弦配乐,刘家祎,1,Part1,厚重感,Fullness/Thickness,12,13,A,win
+影视配乐管弦配乐,刘晔瞳,1,Part1,厚重感,Fullness/Thickness,12,13,A,win
+影视配乐管弦配乐,叶思峤,1,Part1,厚重感,Fullness/Thickness,12,13,B,lose
+影视配乐管弦配乐,姜笑,1,Part1,厚重感,Fullness/Thickness,12,13,A,win
+影视配乐管弦配乐,孙楚皓,1,Part1,厚重感,Fullness/Thickness,12,13,B,lose
+影视配乐管弦配乐,孙浩然,1,Part1,厚重感,Fullness/Thickness,12,13,A,win
+影视配乐管弦配乐,李奕葳,1,Part1,厚重感,Fullness/Thickness,12,13,A,win
+影视配乐管弦配乐,杨梓彤,1,Part1,厚重感,Fullness/Thickness,12,13,A,win
+影视配乐管弦配乐,杨艺丹,1,Part1,厚重感,Fullness/Thickness,12,13,B,lose
+影视配乐管弦配乐,杨若晗,1,Part1,厚重感,Fullness/Thickness,12,13,A,win
+影视配乐管弦配乐,王金钰,1,Part1,厚重感,Fullness/Thickness,12,13,B,lose
+影视配乐管弦配乐,王黄滋,1,Part1,厚重感,Fullness/Thickness,12,13,B,lose
+影视配乐管弦配乐,秦嘉惠,1,Part1,厚重感,Fullness/Thickness,12,13,B,lose
+影视配乐管弦配乐,胡源铭,1,Part7,厚重感,Fullness/Thickness,12,13,无差,tie
+影视配乐管弦配乐,董欣宜,1,Part1,厚重感,Fullness/Thickness,12,13,b,lose
+影视配乐管弦配乐,薛相宜,1,Part1,厚重感,Fullness/Thickness,12,13,B,lose
+影视配乐管弦配乐,赵洋逸,1,Part1,厚重感,Fullness/Thickness,12,13,B,lose
+影视配乐管弦配乐,郑卓凡,1,Part1,厚重感,Fullness/Thickness,12,13,B,lose
+影视配乐管弦配乐,陈羽瑶,1,Part1,厚重感,Fullness/Thickness,12,13,A,win
+影视配乐管弦配乐,陈苏琦,1,Part1,厚重感,Fullness/Thickness,12,13,a,win
+影视配乐管弦配乐,刘一,2,Part2,厚重感,Fullness/Thickness,14,15,A,win
+影视配乐管弦配乐,刘奕杉,2,Part2,厚重感,Fullness/Thickness,14,15,A,win
+影视配乐管弦配乐,刘家祎,2,Part2,厚重感,Fullness/Thickness,14,15,B,lose
+影视配乐管弦配乐,刘晔瞳,2,Part2,厚重感,Fullness/Thickness,14,15,B,lose
+影视配乐管弦配乐,叶思峤,2,Part2,厚重感,Fullness/Thickness,14,15,A,win
+影视配乐管弦配乐,姜笑,2,Part2,厚重感,Fullness/Thickness,14,15,A,win
+影视配乐管弦配乐,孙楚皓,2,Part2,厚重感,Fullness/Thickness,14,15,无差别,tie
+影视配乐管弦配乐,孙浩然,2,Part2,厚重感,Fullness/Thickness,14,15,A,win
+影视配乐管弦配乐,李奕葳,2,Part2,厚重感,Fullness/Thickness,14,15,A,win
+影视配乐管弦配乐,杨梓彤,2,Part2,厚重感,Fullness/Thickness,14,15,B,lose
+影视配乐管弦配乐,杨艺丹,2,Part2,厚重感,Fullness/Thickness,14,15,A,win
+影视配乐管弦配乐,杨若晗,2,Part2,厚重感,Fullness/Thickness,14,15,A,win
+影视配乐管弦配乐,王金钰,2,Part2,厚重感,Fullness/Thickness,14,15,A,win
+影视配乐管弦配乐,王黄滋,2,Part2,厚重感,Fullness/Thickness,14,15,A,win
+影视配乐管弦配乐,秦嘉惠,2,Part2,厚重感,Fullness/Thickness,14,15,A,win
+影视配乐管弦配乐,胡源铭,2,Part8,厚重感,Fullness/Thickness,14,15,无差,tie
+影视配乐管弦配乐,董欣宜,2,Part2,厚重感,Fullness/Thickness,14,15,b,lose
+影视配乐管弦配乐,薛相宜,2,Part2,厚重感,Fullness/Thickness,14,15,B,lose
+影视配乐管弦配乐,赵洋逸,2,Part2,厚重感,Fullness/Thickness,14,15,A,win
+影视配乐管弦配乐,郑卓凡,2,Part2,厚重感,Fullness/Thickness,14,15,B,lose
+影视配乐管弦配乐,陈羽瑶,2,Part2,厚重感,Fullness/Thickness,14,15,A,win
+影视配乐管弦配乐,陈苏琦,2,Part2,厚重感,Fullness/Thickness,14,15,a,win
+影视配乐管弦配乐,刘一,1,Part1,清晰度,Clarity,12,13,B,lose
+影视配乐管弦配乐,刘奕杉,1,Part1,清晰度,Clarity,12,13,A,win
+影视配乐管弦配乐,刘家祎,1,Part1,清晰度,Clarity,12,13,B,lose
+影视配乐管弦配乐,刘晔瞳,1,Part1,清晰度,Clarity,12,13,B,lose
+影视配乐管弦配乐,叶思峤,1,Part1,清晰度,Clarity,12,13,B,lose
+影视配乐管弦配乐,姜笑,1,Part1,清晰度,Clarity,12,13,B,lose
+影视配乐管弦配乐,孙楚皓,1,Part1,清晰度,Clarity,12,13,B,lose
+影视配乐管弦配乐,孙浩然,1,Part1,清晰度,Clarity,12,13,B,lose
+影视配乐管弦配乐,李奕葳,1,Part1,清晰度,Clarity,12,13,B,lose
+影视配乐管弦配乐,杨梓彤,1,Part1,清晰度,Clarity,12,13,B,lose
+影视配乐管弦配乐,杨艺丹,1,Part1,清晰度,Clarity,12,13,A,win
+影视配乐管弦配乐,杨若晗,1,Part1,清晰度,Clarity,12,13,B,lose
+影视配乐管弦配乐,王金钰,1,Part1,清晰度,Clarity,12,13,B,lose
+影视配乐管弦配乐,王黄滋,1,Part1,清晰度,Clarity,12,13,A,win
+影视配乐管弦配乐,秦嘉惠,1,Part1,清晰度,Clarity,12,13,A,win
+影视配乐管弦配乐,胡源铭,1,Part7,清晰度,Clarity,12,13,无差,tie
+影视配乐管弦配乐,董欣宜,1,Part1,清晰度,Clarity,12,13,a,win
+影视配乐管弦配乐,薛相宜,1,Part1,清晰度,Clarity,12,13,A,win
+影视配乐管弦配乐,赵洋逸,1,Part1,清晰度,Clarity,12,13,A,win
+影视配乐管弦配乐,郑卓凡,1,Part1,清晰度,Clarity,12,13,B,lose
+影视配乐管弦配乐,陈羽瑶,1,Part1,清晰度,Clarity,12,13,B,lose
+影视配乐管弦配乐,陈苏琦,1,Part1,清晰度,Clarity,12,13,b,lose
+影视配乐管弦配乐,刘一,2,Part2,清晰度,Clarity,14,15,B,lose
+影视配乐管弦配乐,刘奕杉,2,Part2,清晰度,Clarity,14,15,B,lose
+影视配乐管弦配乐,刘家祎,2,Part2,清晰度,Clarity,14,15,A,win
+影视配乐管弦配乐,刘晔瞳,2,Part2,清晰度,Clarity,14,15,A,win
+影视配乐管弦配乐,叶思峤,2,Part2,清晰度,Clarity,14,15,B,lose
+影视配乐管弦配乐,姜笑,2,Part2,清晰度,Clarity,14,15,B,lose
+影视配乐管弦配乐,孙楚皓,2,Part2,清晰度,Clarity,14,15,B,lose
+影视配乐管弦配乐,孙浩然,2,Part2,清晰度,Clarity,14,15,A,win
+影视配乐管弦配乐,李奕葳,2,Part2,清晰度,Clarity,14,15,A,win
+影视配乐管弦配乐,杨梓彤,2,Part2,清晰度,Clarity,14,15,B,lose
+影视配乐管弦配乐,杨艺丹,2,Part2,清晰度,Clarity,14,15,B,lose
+影视配乐管弦配乐,杨若晗,2,Part2,清晰度,Clarity,14,15,B,lose
+影视配乐管弦配乐,王金钰,2,Part2,清晰度,Clarity,14,15,B,lose
+影视配乐管弦配乐,王黄滋,2,Part2,清晰度,Clarity,14,15,A,win
+影视配乐管弦配乐,秦嘉惠,2,Part2,清晰度,Clarity,14,15,A,win
+影视配乐管弦配乐,胡源铭,2,Part8,清晰度,Clarity,14,15,无差,tie
+影视配乐管弦配乐,董欣宜,2,Part2,清晰度,Clarity,14,15,b,lose
+影视配乐管弦配乐,薛相宜,2,Part2,清晰度,Clarity,14,15,B,lose
+影视配乐管弦配乐,赵洋逸,2,Part2,清晰度,Clarity,14,15,A,win
+影视配乐管弦配乐,郑卓凡,2,Part2,清晰度,Clarity,14,15,A,win
+影视配乐管弦配乐,陈羽瑶,2,Part2,清晰度,Clarity,14,15,B,lose
+影视配乐管弦配乐,陈苏琦,2,Part2,清晰度,Clarity,14,15,a,win
+影视配乐管弦配乐,刘一,1,Part1,频谱均衡,Spectral Balance,12,13,B,lose
+影视配乐管弦配乐,刘奕杉,1,Part1,频谱均衡,Spectral Balance,12,13,A,win
+影视配乐管弦配乐,刘家祎,1,Part1,频谱均衡,Spectral Balance,12,13,B,lose
+影视配乐管弦配乐,刘晔瞳,1,Part1,频谱均衡,Spectral Balance,12,13,A,win
+影视配乐管弦配乐,叶思峤,1,Part1,频谱均衡,Spectral Balance,12,13,A,win
+影视配乐管弦配乐,姜笑,1,Part1,频谱均衡,Spectral Balance,12,13,B,lose
+影视配乐管弦配乐,孙楚皓,1,Part1,频谱均衡,Spectral Balance,12,13,B,lose
+影视配乐管弦配乐,孙浩然,1,Part1,频谱均衡,Spectral Balance,12,13,B,lose
+影视配乐管弦配乐,李奕葳,1,Part1,频谱均衡,Spectral Balance,12,13,B,lose
+影视配乐管弦配乐,杨梓彤,1,Part1,频谱均衡,Spectral Balance,12,13,B,lose
+影视配乐管弦配乐,杨艺丹,1,Part1,频谱均衡,Spectral Balance,12,13,A,win
+影视配乐管弦配乐,杨若晗,1,Part1,频谱均衡,Spectral Balance,12,13,B,lose
+影视配乐管弦配乐,王金钰,1,Part1,频谱均衡,Spectral Balance,12,13,A,win
+影视配乐管弦配乐,王黄滋,1,Part1,频谱均衡,Spectral Balance,12,13,B,lose
+影视配乐管弦配乐,秦嘉惠,1,Part1,频谱均衡,Spectral Balance,12,13,无差别,tie
+影视配乐管弦配乐,胡源铭,1,Part7,频谱均衡,Spectral Balance,12,13,无差,tie
+影视配乐管弦配乐,董欣宜,1,Part1,频谱均衡,Spectral Balance,12,13,b,lose
+影视配乐管弦配乐,薛相宜,1,Part1,频谱均衡,Spectral Balance,12,13,A,win
+影视配乐管弦配乐,赵洋逸,1,Part1,频谱均衡,Spectral Balance,12,13,B,lose
+影视配乐管弦配乐,郑卓凡,1,Part1,频谱均衡,Spectral Balance,12,13,B,lose
+影视配乐管弦配乐,陈羽瑶,1,Part1,频谱均衡,Spectral Balance,12,13,B,lose
+影视配乐管弦配乐,陈苏琦,1,Part1,频谱均衡,Spectral Balance,12,13,b,lose
+影视配乐管弦配乐,刘一,2,Part2,频谱均衡,Spectral Balance,14,15,B,lose
+影视配乐管弦配乐,刘奕杉,2,Part2,频谱均衡,Spectral Balance,14,15,A,win
+影视配乐管弦配乐,刘家祎,2,Part2,频谱均衡,Spectral Balance,14,15,A,win
+影视配乐管弦配乐,刘晔瞳,2,Part2,频谱均衡,Spectral Balance,14,15,A,win
+影视配乐管弦配乐,叶思峤,2,Part2,频谱均衡,Spectral Balance,14,15,B,lose
+影视配乐管弦配乐,姜笑,2,Part2,频谱均衡,Spectral Balance,14,15,B,lose
+影视配乐管弦配乐,孙楚皓,2,Part2,频谱均衡,Spectral Balance,14,15,B,lose
+影视配乐管弦配乐,孙浩然,2,Part2,频谱均衡,Spectral Balance,14,15,B,lose
+影视配乐管弦配乐,李奕葳,2,Part2,频谱均衡,Spectral Balance,14,15,A,win
+影视配乐管弦配乐,杨梓彤,2,Part2,频谱均衡,Spectral Balance,14,15,B,lose
+影视配乐管弦配乐,杨艺丹,2,Part2,频谱均衡,Spectral Balance,14,15,B,lose
+影视配乐管弦配乐,杨若晗,2,Part2,频谱均衡,Spectral Balance,14,15,B,lose
+影视配乐管弦配乐,王金钰,2,Part2,频谱均衡,Spectral Balance,14,15,A,win
+影视配乐管弦配乐,王黄滋,2,Part2,频谱均衡,Spectral Balance,14,15,A,win
+影视配乐管弦配乐,秦嘉惠,2,Part2,频谱均衡,Spectral Balance,14,15,A,win
+影视配乐管弦配乐,胡源铭,2,Part8,频谱均衡,Spectral Balance,14,15,无差,tie
+影视配乐管弦配乐,董欣宜,2,Part2,频谱均衡,Spectral Balance,14,15,b,lose
+影视配乐管弦配乐,薛相宜,2,Part2,频谱均衡,Spectral Balance,14,15,A,win
+影视配乐管弦配乐,赵洋逸,2,Part2,频谱均衡,Spectral Balance,14,15,B,lose
+影视配乐管弦配乐,郑卓凡,2,Part2,频谱均衡,Spectral Balance,14,15,A,win
+影视配乐管弦配乐,陈羽瑶,2,Part2,频谱均衡,Spectral Balance,14,15,无差别,tie
+影视配乐管弦配乐,陈苏琦,2,Part2,频谱均衡,Spectral Balance,14,15,a,win
+影视配乐管弦配乐,刘一,1,Part1,定位精准度,Localization Precision,12,13,A,win
+影视配乐管弦配乐,刘奕杉,1,Part1,定位精准度,Localization Precision,12,13,A,win
+影视配乐管弦配乐,刘家祎,1,Part1,定位精准度,Localization Precision,12,13,B,lose
+影视配乐管弦配乐,刘晔瞳,1,Part1,定位精准度,Localization Precision,12,13,B,lose
+影视配乐管弦配乐,叶思峤,1,Part1,定位精准度,Localization Precision,12,13,A,win
+影视配乐管弦配乐,姜笑,1,Part1,定位精准度,Localization Precision,12,13,B,lose
+影视配乐管弦配乐,孙楚皓,1,Part1,定位精准度,Localization Precision,12,13,B,lose
+影视配乐管弦配乐,孙浩然,1,Part1,定位精准度,Localization Precision,12,13,B,lose
+影视配乐管弦配乐,李奕葳,1,Part1,定位精准度,Localization Precision,12,13,无差,tie
+影视配乐管弦配乐,杨梓彤,1,Part1,定位精准度,Localization Precision,12,13,A,win
+影视配乐管弦配乐,杨艺丹,1,Part1,定位精准度,Localization Precision,12,13,B,lose
+影视配乐管弦配乐,杨若晗,1,Part1,定位精准度,Localization Precision,12,13,B,lose
+影视配乐管弦配乐,王金钰,1,Part1,定位精准度,Localization Precision,12,13,B,lose
+影视配乐管弦配乐,王黄滋,1,Part1,定位精准度,Localization Precision,12,13,B,lose
+影视配乐管弦配乐,秦嘉惠,1,Part1,定位精准度,Localization Precision,12,13,B,lose
+影视配乐管弦配乐,胡源铭,1,Part7,定位精准度,Localization Precision,12,13,无差,tie
+影视配乐管弦配乐,董欣宜,1,Part1,定位精准度,Localization Precision,12,13,a,win
+影视配乐管弦配乐,薛相宜,1,Part1,定位精准度,Localization Precision,12,13,A,win
+影视配乐管弦配乐,赵洋逸,1,Part1,定位精准度,Localization Precision,12,13,A,win
+影视配乐管弦配乐,郑卓凡,1,Part1,定位精准度,Localization Precision,12,13,B,lose
+影视配乐管弦配乐,陈羽瑶,1,Part1,定位精准度,Localization Precision,12,13,无差别,tie
+影视配乐管弦配乐,陈苏琦,1,Part1,定位精准度,Localization Precision,12,13,a,win
+影视配乐管弦配乐,刘一,2,Part2,定位精准度,Localization Precision,14,15,B,lose
+影视配乐管弦配乐,刘奕杉,2,Part2,定位精准度,Localization Precision,14,15,B,lose
+影视配乐管弦配乐,刘家祎,2,Part2,定位精准度,Localization Precision,14,15,B,lose
+影视配乐管弦配乐,刘晔瞳,2,Part2,定位精准度,Localization Precision,14,15,B,lose
+影视配乐管弦配乐,叶思峤,2,Part2,定位精准度,Localization Precision,14,15,A,win
+影视配乐管弦配乐,姜笑,2,Part2,定位精准度,Localization Precision,14,15,B,lose
+影视配乐管弦配乐,孙楚皓,2,Part2,定位精准度,Localization Precision,14,15,无差别,tie
+影视配乐管弦配乐,孙浩然,2,Part2,定位精准度,Localization Precision,14,15,A,win
+影视配乐管弦配乐,李奕葳,2,Part2,定位精准度,Localization Precision,14,15,B,lose
+影视配乐管弦配乐,杨梓彤,2,Part2,定位精准度,Localization Precision,14,15,B,lose
+影视配乐管弦配乐,杨艺丹,2,Part2,定位精准度,Localization Precision,14,15,B,lose
+影视配乐管弦配乐,杨若晗,2,Part2,定位精准度,Localization Precision,14,15,A,win
+影视配乐管弦配乐,王金钰,2,Part2,定位精准度,Localization Precision,14,15,B,lose
+影视配乐管弦配乐,王黄滋,2,Part2,定位精准度,Localization Precision,14,15,A,win
+影视配乐管弦配乐,秦嘉惠,2,Part2,定位精准度,Localization Precision,14,15,B,lose
+影视配乐管弦配乐,胡源铭,2,Part8,定位精准度,Localization Precision,14,15,无差,tie
+影视配乐管弦配乐,董欣宜,2,Part2,定位精准度,Localization Precision,14,15,无差别,tie
+影视配乐管弦配乐,薛相宜,2,Part2,定位精准度,Localization Precision,14,15,B,lose
+影视配乐管弦配乐,赵洋逸,2,Part2,定位精准度,Localization Precision,14,15,B,lose
+影视配乐管弦配乐,郑卓凡,2,Part2,定位精准度,Localization Precision,14,15,A,win
+影视配乐管弦配乐,陈羽瑶,2,Part2,定位精准度,Localization Precision,14,15,无差别,tie
+影视配乐管弦配乐,陈苏琦,2,Part2,定位精准度,Localization Precision,14,15,a,win
+影视配乐管弦配乐,刘一,1,Part1,声源宽度,Source Width,12,13,A,win
+影视配乐管弦配乐,刘奕杉,1,Part1,声源宽度,Source Width,12,13,B,lose
+影视配乐管弦配乐,刘家祎,1,Part1,声源宽度,Source Width,12,13,A,win
+影视配乐管弦配乐,刘晔瞳,1,Part1,声源宽度,Source Width,12,13,B,lose
+影视配乐管弦配乐,叶思峤,1,Part1,声源宽度,Source Width,12,13,A,win
+影视配乐管弦配乐,姜笑,1,Part1,声源宽度,Source Width,12,13,B,lose
+影视配乐管弦配乐,孙楚皓,1,Part1,声源宽度,Source Width,12,13,A,win
+影视配乐管弦配乐,孙浩然,1,Part1,声源宽度,Source Width,12,13,无差别,tie
+影视配乐管弦配乐,李奕葳,1,Part1,声源宽度,Source Width,12,13,B,lose
+影视配乐管弦配乐,杨梓彤,1,Part1,声源宽度,Source Width,12,13,B,lose
+影视配乐管弦配乐,杨艺丹,1,Part1,声源宽度,Source Width,12,13,B,lose
+影视配乐管弦配乐,杨若晗,1,Part1,声源宽度,Source Width,12,13,A,win
+影视配乐管弦配乐,王金钰,1,Part1,声源宽度,Source Width,12,13,无差别,tie
+影视配乐管弦配乐,王黄滋,1,Part1,声源宽度,Source Width,12,13,A,win
+影视配乐管弦配乐,秦嘉惠,1,Part1,声源宽度,Source Width,12,13,B,lose
+影视配乐管弦配乐,胡源铭,1,Part7,声源宽度,Source Width,12,13,B,lose
+影视配乐管弦配乐,董欣宜,1,Part1,声源宽度,Source Width,12,13,a,win
+影视配乐管弦配乐,薛相宜,1,Part1,声源宽度,Source Width,12,13,A,win
+影视配乐管弦配乐,赵洋逸,1,Part1,声源宽度,Source Width,12,13,B,lose
+影视配乐管弦配乐,郑卓凡,1,Part1,声源宽度,Source Width,12,13,B,lose
+影视配乐管弦配乐,陈羽瑶,1,Part1,声源宽度,Source Width,12,13,B,lose
+影视配乐管弦配乐,陈苏琦,1,Part1,声源宽度,Source Width,12,13,a,win
+影视配乐管弦配乐,刘一,2,Part2,声源宽度,Source Width,14,15,无差别,tie
+影视配乐管弦配乐,刘奕杉,2,Part2,声源宽度,Source Width,14,15,B,lose
+影视配乐管弦配乐,刘家祎,2,Part2,声源宽度,Source Width,14,15,B,lose
+影视配乐管弦配乐,刘晔瞳,2,Part2,声源宽度,Source Width,14,15,B,lose
+影视配乐管弦配乐,叶思峤,2,Part2,声源宽度,Source Width,14,15,A,win
+影视配乐管弦配乐,姜笑,2,Part2,声源宽度,Source Width,14,15,B,lose
+影视配乐管弦配乐,孙楚皓,2,Part2,声源宽度,Source Width,14,15,B,lose
+影视配乐管弦配乐,孙浩然,2,Part2,声源宽度,Source Width,14,15,B,lose
+影视配乐管弦配乐,李奕葳,2,Part2,声源宽度,Source Width,14,15,A,win
+影视配乐管弦配乐,杨梓彤,2,Part2,声源宽度,Source Width,14,15,A,win
+影视配乐管弦配乐,杨艺丹,2,Part2,声源宽度,Source Width,14,15,A,win
+影视配乐管弦配乐,杨若晗,2,Part2,声源宽度,Source Width,14,15,B,lose
+影视配乐管弦配乐,王金钰,2,Part2,声源宽度,Source Width,14,15,A,win
+影视配乐管弦配乐,王黄滋,2,Part2,声源宽度,Source Width,14,15,A,win
+影视配乐管弦配乐,秦嘉惠,2,Part2,声源宽度,Source Width,14,15,A,win
+影视配乐管弦配乐,胡源铭,2,Part8,声源宽度,Source Width,14,15,B,lose
+影视配乐管弦配乐,董欣宜,2,Part2,声源宽度,Source Width,14,15,b,lose
+影视配乐管弦配乐,薛相宜,2,Part2,声源宽度,Source Width,14,15,B,lose
+影视配乐管弦配乐,赵洋逸,2,Part2,声源宽度,Source Width,14,15,B,lose
+影视配乐管弦配乐,郑卓凡,2,Part2,声源宽度,Source Width,14,15,A,win
+影视配乐管弦配乐,陈羽瑶,2,Part2,声源宽度,Source Width,14,15,A,win
+影视配乐管弦配乐,陈苏琦,2,Part2,声源宽度,Source Width,14,15,a,win
+影视配乐管弦配乐,刘一,1,Part1,声源深度,Source Depth,12,13,B,lose
+影视配乐管弦配乐,刘奕杉,1,Part1,声源深度,Source Depth,12,13,A,win
+影视配乐管弦配乐,刘家祎,1,Part1,声源深度,Source Depth,12,13,B,lose
+影视配乐管弦配乐,刘晔瞳,1,Part1,声源深度,Source Depth,12,13,B,lose
+影视配乐管弦配乐,叶思峤,1,Part1,声源深度,Source Depth,12,13,A,win
+影视配乐管弦配乐,姜笑,1,Part1,声源深度,Source Depth,12,13,A,win
+影视配乐管弦配乐,孙楚皓,1,Part1,声源深度,Source Depth,12,13,B,lose
+影视配乐管弦配乐,孙浩然,1,Part1,声源深度,Source Depth,12,13,A,win
+影视配乐管弦配乐,李奕葳,1,Part1,声源深度,Source Depth,12,13,无差,tie
+影视配乐管弦配乐,杨梓彤,1,Part1,声源深度,Source Depth,12,13,B,lose
+影视配乐管弦配乐,杨艺丹,1,Part1,声源深度,Source Depth,12,13,B,lose
+影视配乐管弦配乐,杨若晗,1,Part1,声源深度,Source Depth,12,13,B,lose
+影视配乐管弦配乐,王金钰,1,Part1,声源深度,Source Depth,12,13,A,win
+影视配乐管弦配乐,王黄滋,1,Part1,声源深度,Source Depth,12,13,B,lose
+影视配乐管弦配乐,秦嘉惠,1,Part1,声源深度,Source Depth,12,13,A,win
+影视配乐管弦配乐,胡源铭,1,Part7,声源深度,Source Depth,12,13,无差,tie
+影视配乐管弦配乐,董欣宜,1,Part1,声源深度,Source Depth,12,13,b,lose
+影视配乐管弦配乐,薛相宜,1,Part1,声源深度,Source Depth,12,13,B,lose
+影视配乐管弦配乐,赵洋逸,1,Part1,声源深度,Source Depth,12,13,无差,tie
+影视配乐管弦配乐,郑卓凡,1,Part1,声源深度,Source Depth,12,13,B,lose
+影视配乐管弦配乐,陈羽瑶,1,Part1,声源深度,Source Depth,12,13,A,win
+影视配乐管弦配乐,陈苏琦,1,Part1,声源深度,Source Depth,12,13,b,lose
+影视配乐管弦配乐,刘一,2,Part2,声源深度,Source Depth,14,15,A,win
+影视配乐管弦配乐,刘奕杉,2,Part2,声源深度,Source Depth,14,15,A,win
+影视配乐管弦配乐,刘家祎,2,Part2,声源深度,Source Depth,14,15,A,win
+影视配乐管弦配乐,刘晔瞳,2,Part2,声源深度,Source Depth,14,15,A,win
+影视配乐管弦配乐,叶思峤,2,Part2,声源深度,Source Depth,14,15,B,lose
+影视配乐管弦配乐,姜笑,2,Part2,声源深度,Source Depth,14,15,A,win
+影视配乐管弦配乐,孙楚皓,2,Part2,声源深度,Source Depth,14,15,A,win
+影视配乐管弦配乐,孙浩然,2,Part2,声源深度,Source Depth,14,15,A,win
+影视配乐管弦配乐,李奕葳,2,Part2,声源深度,Source Depth,14,15,A,win
+影视配乐管弦配乐,杨梓彤,2,Part2,声源深度,Source Depth,14,15,A,win
+影视配乐管弦配乐,杨艺丹,2,Part2,声源深度,Source Depth,14,15,B,lose
+影视配乐管弦配乐,杨若晗,2,Part2,声源深度,Source Depth,14,15,A,win
+影视配乐管弦配乐,王金钰,2,Part2,声源深度,Source Depth,14,15,A,win
+影视配乐管弦配乐,王黄滋,2,Part2,声源深度,Source Depth,14,15,B,lose
+影视配乐管弦配乐,秦嘉惠,2,Part2,声源深度,Source Depth,14,15,A,win
+影视配乐管弦配乐,胡源铭,2,Part8,声源深度,Source Depth,14,15,无差,tie
+影视配乐管弦配乐,董欣宜,2,Part2,声源深度,Source Depth,14,15,b,lose
+影视配乐管弦配乐,薛相宜,2,Part2,声源深度,Source Depth,14,15,无差别,tie
+影视配乐管弦配乐,赵洋逸,2,Part2,声源深度,Source Depth,14,15,A,win
+影视配乐管弦配乐,郑卓凡,2,Part2,声源深度,Source Depth,14,15,A,win
+影视配乐管弦配乐,陈羽瑶,2,Part2,声源深度,Source Depth,14,15,B,lose
+影视配乐管弦配乐,陈苏琦,2,Part2,声源深度,Source Depth,14,15,b,lose
+影视配乐管弦配乐,刘一,1,Part1,沉浸感,Envelopment/Immersion,12,13,B,lose
+影视配乐管弦配乐,刘奕杉,1,Part1,沉浸感,Envelopment/Immersion,12,13,B,lose
+影视配乐管弦配乐,刘家祎,1,Part1,沉浸感,Envelopment/Immersion,12,13,A,win
+影视配乐管弦配乐,刘晔瞳,1,Part1,沉浸感,Envelopment/Immersion,12,13,B,lose
+影视配乐管弦配乐,叶思峤,1,Part1,沉浸感,Envelopment/Immersion,12,13,B,lose
+影视配乐管弦配乐,姜笑,1,Part1,沉浸感,Envelopment/Immersion,12,13,A,win
+影视配乐管弦配乐,孙楚皓,1,Part1,沉浸感,Envelopment/Immersion,12,13,B,lose
+影视配乐管弦配乐,孙浩然,1,Part1,沉浸感,Envelopment/Immersion,12,13,A,win
+影视配乐管弦配乐,李奕葳,1,Part1,沉浸感,Envelopment/Immersion,12,13,B,lose
+影视配乐管弦配乐,杨梓彤,1,Part1,沉浸感,Envelopment/Immersion,12,13,B,lose
+影视配乐管弦配乐,杨艺丹,1,Part1,沉浸感,Envelopment/Immersion,12,13,B,lose
+影视配乐管弦配乐,杨若晗,1,Part1,沉浸感,Envelopment/Immersion,12,13,B,lose
+影视配乐管弦配乐,王金钰,1,Part1,沉浸感,Envelopment/Immersion,12,13,A,win
+影视配乐管弦配乐,王黄滋,1,Part1,沉浸感,Envelopment/Immersion,12,13,B,lose
+影视配乐管弦配乐,秦嘉惠,1,Part1,沉浸感,Envelopment/Immersion,12,13,B,lose
+影视配乐管弦配乐,胡源铭,1,Part7,沉浸感,Envelopment/Immersion,12,13,无差,tie
+影视配乐管弦配乐,董欣宜,1,Part1,沉浸感,Envelopment/Immersion,12,13,b,lose
+影视配乐管弦配乐,薛相宜,1,Part1,沉浸感,Envelopment/Immersion,12,13,B,lose
+影视配乐管弦配乐,赵洋逸,1,Part1,沉浸感,Envelopment/Immersion,12,13,B,lose
+影视配乐管弦配乐,郑卓凡,1,Part1,沉浸感,Envelopment/Immersion,12,13,B,lose
+影视配乐管弦配乐,陈羽瑶,1,Part1,沉浸感,Envelopment/Immersion,12,13,B,lose
+影视配乐管弦配乐,陈苏琦,1,Part1,沉浸感,Envelopment/Immersion,12,13,a,win
+影视配乐管弦配乐,刘一,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,刘奕杉,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,刘家祎,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,刘晔瞳,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,叶思峤,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,姜笑,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,孙楚皓,2,Part2,沉浸感,Envelopment/Immersion,14,15,B,lose
+影视配乐管弦配乐,孙浩然,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,李奕葳,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,杨梓彤,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,杨艺丹,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,杨若晗,2,Part2,沉浸感,Envelopment/Immersion,14,15,B,lose
+影视配乐管弦配乐,王金钰,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,王黄滋,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,秦嘉惠,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,胡源铭,2,Part8,沉浸感,Envelopment/Immersion,14,15,无差,tie
+影视配乐管弦配乐,董欣宜,2,Part2,沉浸感,Envelopment/Immersion,14,15,无差别,tie
+影视配乐管弦配乐,薛相宜,2,Part2,沉浸感,Envelopment/Immersion,14,15,B,lose
+影视配乐管弦配乐,赵洋逸,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,郑卓凡,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,陈羽瑶,2,Part2,沉浸感,Envelopment/Immersion,14,15,A,win
+影视配乐管弦配乐,陈苏琦,2,Part2,沉浸感,Envelopment/Immersion,14,15,a,win
+影视配乐管弦配乐,刘一,1,Part1,声音外化感,Externalization,12,13,B,lose
+影视配乐管弦配乐,刘奕杉,1,Part1,声音外化感,Externalization,12,13,B,lose
+影视配乐管弦配乐,刘家祎,1,Part1,声音外化感,Externalization,12,13,A,win
+影视配乐管弦配乐,刘晔瞳,1,Part1,声音外化感,Externalization,12,13,B,lose
+影视配乐管弦配乐,叶思峤,1,Part1,声音外化感,Externalization,12,13,B,lose
+影视配乐管弦配乐,姜笑,1,Part1,声音外化感,Externalization,12,13,B,lose
+影视配乐管弦配乐,孙楚皓,1,Part1,声音外化感,Externalization,12,13,B,lose
+影视配乐管弦配乐,孙浩然,1,Part1,声音外化感,Externalization,12,13,A,win
+影视配乐管弦配乐,李奕葳,1,Part1,声音外化感,Externalization,12,13,B,lose
+影视配乐管弦配乐,杨梓彤,1,Part1,声音外化感,Externalization,12,13,B,lose
+影视配乐管弦配乐,杨艺丹,1,Part1,声音外化感,Externalization,12,13,A,win
+影视配乐管弦配乐,杨若晗,1,Part1,声音外化感,Externalization,12,13,B,lose
+影视配乐管弦配乐,王金钰,1,Part1,声音外化感,Externalization,12,13,B,lose
+影视配乐管弦配乐,王黄滋,1,Part1,声音外化感,Externalization,12,13,B,lose
+影视配乐管弦配乐,秦嘉惠,1,Part1,声音外化感,Externalization,12,13,B,lose
+影视配乐管弦配乐,胡源铭,1,Part7,声音外化感,Externalization,12,13,无差,tie
+影视配乐管弦配乐,董欣宜,1,Part1,声音外化感,Externalization,12,13,a,win
+影视配乐管弦配乐,薛相宜,1,Part1,声音外化感,Externalization,12,13,B,lose
+影视配乐管弦配乐,赵洋逸,1,Part1,声音外化感,Externalization,12,13,B,lose
+影视配乐管弦配乐,郑卓凡,1,Part1,声音外化感,Externalization,12,13,B,lose
+影视配乐管弦配乐,陈羽瑶,1,Part1,声音外化感,Externalization,12,13,A,win
+影视配乐管弦配乐,陈苏琦,1,Part1,声音外化感,Externalization,12,13,b,lose
+影视配乐管弦配乐,刘一,2,Part2,声音外化感,Externalization,14,15,A,win
+影视配乐管弦配乐,刘奕杉,2,Part2,声音外化感,Externalization,14,15,B,lose
+影视配乐管弦配乐,刘家祎,2,Part2,声音外化感,Externalization,14,15,A,win
+影视配乐管弦配乐,刘晔瞳,2,Part2,声音外化感,Externalization,14,15,A,win
+影视配乐管弦配乐,叶思峤,2,Part2,声音外化感,Externalization,14,15,B,lose
+影视配乐管弦配乐,姜笑,2,Part2,声音外化感,Externalization,14,15,B,lose
+影视配乐管弦配乐,孙楚皓,2,Part2,声音外化感,Externalization,14,15,B,lose
+影视配乐管弦配乐,孙浩然,2,Part2,声音外化感,Externalization,14,15,A,win
+影视配乐管弦配乐,李奕葳,2,Part2,声音外化感,Externalization,14,15,A,win
+影视配乐管弦配乐,杨梓彤,2,Part2,声音外化感,Externalization,14,15,A,win
+影视配乐管弦配乐,杨艺丹,2,Part2,声音外化感,Externalization,14,15,B,lose
+影视配乐管弦配乐,杨若晗,2,Part2,声音外化感,Externalization,14,15,A,win
+影视配乐管弦配乐,王金钰,2,Part2,声音外化感,Externalization,14,15,B,lose
+影视配乐管弦配乐,王黄滋,2,Part2,声音外化感,Externalization,14,15,A,win
+影视配乐管弦配乐,秦嘉惠,2,Part2,声音外化感,Externalization,14,15,无差别,tie
+影视配乐管弦配乐,胡源铭,2,Part8,声音外化感,Externalization,14,15,无差,tie
+影视配乐管弦配乐,董欣宜,2,Part2,声音外化感,Externalization,14,15,a,win
+影视配乐管弦配乐,薛相宜,2,Part2,声音外化感,Externalization,14,15,无差别,tie
+影视配乐管弦配乐,赵洋逸,2,Part2,声音外化感,Externalization,14,15,B,lose
+影视配乐管弦配乐,郑卓凡,2,Part2,声音外化感,Externalization,14,15,A,win
+影视配乐管弦配乐,陈羽瑶,2,Part2,声音外化感,Externalization,14,15,B,lose
+影视配乐管弦配乐,陈苏琦,2,Part2,声音外化感,Externalization,14,15,a,win
+影视配乐管弦配乐,刘一,1,Part1,混响声质量,Reverberation Quality,12,13,B,lose
+影视配乐管弦配乐,刘奕杉,1,Part1,混响声质量,Reverberation Quality,12,13,B,lose
+影视配乐管弦配乐,刘家祎,1,Part1,混响声质量,Reverberation Quality,12,13,B,lose
+影视配乐管弦配乐,刘晔瞳,1,Part1,混响声质量,Reverberation Quality,12,13,B,lose
+影视配乐管弦配乐,叶思峤,1,Part1,混响声质量,Reverberation Quality,12,13,A,win
+影视配乐管弦配乐,姜笑,1,Part1,混响声质量,Reverberation Quality,12,13,B,lose
+影视配乐管弦配乐,孙楚皓,1,Part1,混响声质量,Reverberation Quality,12,13,B,lose
+影视配乐管弦配乐,孙浩然,1,Part1,混响声质量,Reverberation Quality,12,13,B,lose
+影视配乐管弦配乐,李奕葳,1,Part1,混响声质量,Reverberation Quality,12,13,无差,tie
+影视配乐管弦配乐,杨梓彤,1,Part1,混响声质量,Reverberation Quality,12,13,B,lose
+影视配乐管弦配乐,杨艺丹,1,Part1,混响声质量,Reverberation Quality,12,13,B,lose
+影视配乐管弦配乐,杨若晗,1,Part1,混响声质量,Reverberation Quality,12,13,B,lose
+影视配乐管弦配乐,王金钰,1,Part1,混响声质量,Reverberation Quality,12,13,B,lose
+影视配乐管弦配乐,王黄滋,1,Part1,混响声质量,Reverberation Quality,12,13,B,lose
+影视配乐管弦配乐,秦嘉惠,1,Part1,混响声质量,Reverberation Quality,12,13,B,lose
+影视配乐管弦配乐,胡源铭,1,Part7,混响声质量,Reverberation Quality,12,13,无差,tie
+影视配乐管弦配乐,董欣宜,1,Part1,混响声质量,Reverberation Quality,12,13,b,lose
+影视配乐管弦配乐,薛相宜,1,Part1,混响声质量,Reverberation Quality,12,13,无差别,tie
+影视配乐管弦配乐,赵洋逸,1,Part1,混响声质量,Reverberation Quality,12,13,无差,tie
+影视配乐管弦配乐,郑卓凡,1,Part1,混响声质量,Reverberation Quality,12,13,B,lose
+影视配乐管弦配乐,陈羽瑶,1,Part1,混响声质量,Reverberation Quality,12,13,B,lose
+影视配乐管弦配乐,陈苏琦,1,Part1,混响声质量,Reverberation Quality,12,13,b,lose
+影视配乐管弦配乐,刘一,2,Part2,混响声质量,Reverberation Quality,14,15,B,lose
+影视配乐管弦配乐,刘奕杉,2,Part2,混响声质量,Reverberation Quality,14,15,A,win
+影视配乐管弦配乐,刘家祎,2,Part2,混响声质量,Reverberation Quality,14,15,A,win
+影视配乐管弦配乐,刘晔瞳,2,Part2,混响声质量,Reverberation Quality,14,15,A,win
+影视配乐管弦配乐,叶思峤,2,Part2,混响声质量,Reverberation Quality,14,15,B,lose
+影视配乐管弦配乐,姜笑,2,Part2,混响声质量,Reverberation Quality,14,15,B,lose
+影视配乐管弦配乐,孙楚皓,2,Part2,混响声质量,Reverberation Quality,14,15,A,win
+影视配乐管弦配乐,孙浩然,2,Part2,混响声质量,Reverberation Quality,14,15,A,win
+影视配乐管弦配乐,李奕葳,2,Part2,混响声质量,Reverberation Quality,14,15,无差,tie
+影视配乐管弦配乐,杨梓彤,2,Part2,混响声质量,Reverberation Quality,14,15,A,win
+影视配乐管弦配乐,杨艺丹,2,Part2,混响声质量,Reverberation Quality,14,15,B,lose
+影视配乐管弦配乐,杨若晗,2,Part2,混响声质量,Reverberation Quality,14,15,B,lose
+影视配乐管弦配乐,王金钰,2,Part2,混响声质量,Reverberation Quality,14,15,A,win
+影视配乐管弦配乐,王黄滋,2,Part2,混响声质量,Reverberation Quality,14,15,A,win
+影视配乐管弦配乐,秦嘉惠,2,Part2,混响声质量,Reverberation Quality,14,15,A,win
+影视配乐管弦配乐,胡源铭,2,Part8,混响声质量,Reverberation Quality,14,15,无差,tie
+影视配乐管弦配乐,董欣宜,2,Part2,混响声质量,Reverberation Quality,14,15,b,lose
+影视配乐管弦配乐,薛相宜,2,Part2,混响声质量,Reverberation Quality,14,15,无差别,tie
+影视配乐管弦配乐,赵洋逸,2,Part2,混响声质量,Reverberation Quality,14,15,无差,tie
+影视配乐管弦配乐,郑卓凡,2,Part2,混响声质量,Reverberation Quality,14,15,A,win
+影视配乐管弦配乐,陈羽瑶,2,Part2,混响声质量,Reverberation Quality,14,15,A,win
+影视配乐管弦配乐,陈苏琦,2,Part2,混响声质量,Reverberation Quality,14,15,a,win
+影视配乐管弦配乐,刘一,1,Part1,混响声能量,Spatial Depth,12,13,A,win
+影视配乐管弦配乐,刘奕杉,1,Part1,混响声能量,Spatial Depth,12,13,B,lose
+影视配乐管弦配乐,刘家祎,1,Part1,混响声能量,Spatial Depth,12,13,A,win
+影视配乐管弦配乐,刘晔瞳,1,Part1,混响声能量,Spatial Depth,12,13,A,win
+影视配乐管弦配乐,叶思峤,1,Part1,混响声能量,Spatial Depth,12,13,A,win
+影视配乐管弦配乐,姜笑,1,Part1,混响声能量,Spatial Depth,12,13,B,lose
+影视配乐管弦配乐,孙楚皓,1,Part1,混响声能量,Spatial Depth,12,13,A,win
+影视配乐管弦配乐,孙浩然,1,Part1,混响声能量,Spatial Depth,12,13,A,win
+影视配乐管弦配乐,李奕葳,1,Part1,混响声能量,Spatial Depth,12,13,无差,tie
+影视配乐管弦配乐,杨梓彤,1,Part1,混响声能量,Spatial Depth,12,13,B,lose
+影视配乐管弦配乐,杨艺丹,1,Part1,混响声能量,Spatial Depth,12,13,A,win
+影视配乐管弦配乐,杨若晗,1,Part1,混响声能量,Spatial Depth,12,13,B,lose
+影视配乐管弦配乐,王金钰,1,Part1,混响声能量,Spatial Depth,12,13,B,lose
+影视配乐管弦配乐,王黄滋,1,Part1,混响声能量,Spatial Depth,12,13,B,lose
+影视配乐管弦配乐,秦嘉惠,1,Part1,混响声能量,Spatial Depth,12,13,A,win
+影视配乐管弦配乐,胡源铭,1,Part7,混响声能量,Spatial Depth,12,13,A,win
+影视配乐管弦配乐,董欣宜,1,Part1,混响声能量,Spatial Depth,12,13,b,lose
+影视配乐管弦配乐,薛相宜,1,Part1,混响声能量,Spatial Depth,12,13,B,lose
+影视配乐管弦配乐,赵洋逸,1,Part1,混响声能量,Spatial Depth,12,13,无差,tie
+影视配乐管弦配乐,郑卓凡,1,Part1,混响声能量,Spatial Depth,12,13,B,lose
+影视配乐管弦配乐,陈羽瑶,1,Part1,混响声能量,Spatial Depth,12,13,B,lose
+影视配乐管弦配乐,陈苏琦,1,Part1,混响声能量,Spatial Depth,12,13,b,lose
+影视配乐管弦配乐,刘一,2,Part2,混响声能量,Spatial Depth,14,15,A,win
+影视配乐管弦配乐,刘奕杉,2,Part2,混响声能量,Spatial Depth,14,15,A,win
+影视配乐管弦配乐,刘家祎,2,Part2,混响声能量,Spatial Depth,14,15,A,win
+影视配乐管弦配乐,刘晔瞳,2,Part2,混响声能量,Spatial Depth,14,15,B,lose
+影视配乐管弦配乐,叶思峤,2,Part2,混响声能量,Spatial Depth,14,15,A,win
+影视配乐管弦配乐,姜笑,2,Part2,混响声能量,Spatial Depth,14,15,B,lose
+影视配乐管弦配乐,孙楚皓,2,Part2,混响声能量,Spatial Depth,14,15,A,win
+影视配乐管弦配乐,孙浩然,2,Part2,混响声能量,Spatial Depth,14,15,无差别,tie
+影视配乐管弦配乐,李奕葳,2,Part2,混响声能量,Spatial Depth,14,15,A,win
+影视配乐管弦配乐,杨梓彤,2,Part2,混响声能量,Spatial Depth,14,15,A,win
+影视配乐管弦配乐,杨艺丹,2,Part2,混响声能量,Spatial Depth,14,15,A,win
+影视配乐管弦配乐,杨若晗,2,Part2,混响声能量,Spatial Depth,14,15,A,win
+影视配乐管弦配乐,王金钰,2,Part2,混响声能量,Spatial Depth,14,15,A,win
+影视配乐管弦配乐,王黄滋,2,Part2,混响声能量,Spatial Depth,14,15,B,lose
+影视配乐管弦配乐,秦嘉惠,2,Part2,混响声能量,Spatial Depth,14,15,A,win
+影视配乐管弦配乐,胡源铭,2,Part8,混响声能量,Spatial Depth,14,15,无差,tie
+影视配乐管弦配乐,董欣宜,2,Part2,混响声能量,Spatial Depth,14,15,a,win
+影视配乐管弦配乐,薛相宜,2,Part2,混响声能量,Spatial Depth,14,15,A,win
+影视配乐管弦配乐,赵洋逸,2,Part2,混响声能量,Spatial Depth,14,15,A,win
+影视配乐管弦配乐,郑卓凡,2,Part2,混响声能量,Spatial Depth,14,15,A,win
+影视配乐管弦配乐,陈羽瑶,2,Part2,混响声能量,Spatial Depth,14,15,A,win
+影视配乐管弦配乐,陈苏琦,2,Part2,混响声能量,Spatial Depth,14,15,a,win

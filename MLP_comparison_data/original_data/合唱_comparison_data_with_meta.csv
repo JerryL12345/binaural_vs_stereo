@@ -1,0 +1,485 @@
+﻿dimension,sample_i,sample_j,result,participant,part_order,part_label,dimension_cn,choice_raw
+Brightness,8,9,lose,刘一,1,Part6,明亮度,B
+Brightness,10,11,lose,刘一,2,Part7,明亮度,B
+Brightness,8,9,lose,刘奕杉,1,Part1,明亮度,B
+Brightness,10,11,win,刘奕杉,2,Part2,明亮度,A
+Brightness,8,9,lose,刘家祎,1,Part6,明亮度,B
+Brightness,10,11,lose,刘家祎,2,Part7,明亮度,B
+Brightness,8,9,lose,刘晔瞳,1,Part1,明亮度,B
+Brightness,10,11,win,刘晔瞳,2,Part2,明亮度,A
+Brightness,8,9,lose,叶思峤,1,Part6,明亮度,B
+Brightness,10,11,lose,叶思峤,2,Part7,明亮度,B
+Brightness,8,9,lose,姜笑,1,Part1,明亮度,B
+Brightness,10,11,lose,姜笑,2,Part2,明亮度,B
+Brightness,8,9,tie,孙楚皓,1,Part6,明亮度,无差别
+Brightness,10,11,lose,孙楚皓,2,Part7,明亮度,B
+Brightness,8,9,lose,孙浩然,1,Part6,明亮度,B
+Brightness,10,11,win,孙浩然,2,Part7,明亮度,A
+Brightness,8,9,lose,李奕葳,1,Part1,明亮度,B
+Brightness,10,11,tie,李奕葳,2,Part2,明亮度,无差
+Brightness,8,9,lose,杨梓彤,1,Part1,明亮度,B
+Brightness,10,11,win,杨梓彤,2,Part2,明亮度,A
+Brightness,8,9,lose,杨艺丹,1,Part6,明亮度,B
+Brightness,10,11,lose,杨艺丹,2,Part7,明亮度,B
+Brightness,8,9,lose,杨若晗,1,Part6,明亮度,B
+Brightness,10,11,lose,杨若晗,2,Part7,明亮度,B
+Brightness,8,9,win,王金钰,1,Part1,明亮度,A
+Brightness,10,11,lose,王金钰,2,Part2,明亮度,B
+Brightness,8,9,win,王黄滋,1,Part6,明亮度,A
+Brightness,10,11,lose,王黄滋,2,Part7,明亮度,B
+Brightness,8,9,win,秦嘉惠,1,Part1,明亮度,A
+Brightness,10,11,lose,秦嘉惠,2,Part2,明亮度,B
+Brightness,8,9,tie,胡源铭,1,Part1,明亮度,无差
+Brightness,10,11,lose,胡源铭,2,Part2,明亮度,B
+Brightness,8,9,lose,董欣宜,1,Part6,明亮度,b
+Brightness,10,11,lose,董欣宜,2,Part7,明亮度,b
+Brightness,8,9,win,薛相宜,1,Part6,明亮度,A
+Brightness,10,11,win,薛相宜,2,Part7,明亮度,A
+Brightness,8,9,lose,赵洋逸,1,Part1,明亮度,B
+Brightness,10,11,lose,赵洋逸,2,Part2,明亮度,B
+Brightness,8,9,lose,郑卓凡,1,Part6,明亮度,B
+Brightness,10,11,lose,郑卓凡,2,Part7,明亮度,B
+Brightness,8,9,lose,陈羽瑶,1,Part6,明亮度,B
+Brightness,10,11,lose,陈羽瑶,2,Part7,明亮度,B
+Brightness,8,9,lose,陈苏琦,1,Part1,明亮度,b
+Brightness,10,11,lose,陈苏琦,2,Part2,明亮度,b
+Fullness/Thickness,8,9,win,刘一,1,Part6,厚重感,A
+Fullness/Thickness,10,11,lose,刘一,2,Part7,厚重感,B
+Fullness/Thickness,8,9,lose,刘奕杉,1,Part1,厚重感,B
+Fullness/Thickness,10,11,win,刘奕杉,2,Part2,厚重感,A
+Fullness/Thickness,8,9,win,刘家祎,1,Part6,厚重感,A
+Fullness/Thickness,10,11,lose,刘家祎,2,Part7,厚重感,B
+Fullness/Thickness,8,9,win,刘晔瞳,1,Part1,厚重感,A
+Fullness/Thickness,10,11,lose,刘晔瞳,2,Part2,厚重感,B
+Fullness/Thickness,8,9,win,叶思峤,1,Part6,厚重感,A
+Fullness/Thickness,10,11,win,叶思峤,2,Part7,厚重感,A
+Fullness/Thickness,8,9,win,姜笑,1,Part1,厚重感,A
+Fullness/Thickness,10,11,win,姜笑,2,Part2,厚重感,A
+Fullness/Thickness,8,9,lose,孙楚皓,1,Part6,厚重感,B
+Fullness/Thickness,10,11,lose,孙楚皓,2,Part7,厚重感,B
+Fullness/Thickness,8,9,win,孙浩然,1,Part6,厚重感,A
+Fullness/Thickness,10,11,lose,孙浩然,2,Part7,厚重感,B
+Fullness/Thickness,8,9,win,李奕葳,1,Part1,厚重感,A
+Fullness/Thickness,10,11,win,李奕葳,2,Part2,厚重感,A
+Fullness/Thickness,8,9,win,杨梓彤,1,Part1,厚重感,A
+Fullness/Thickness,10,11,lose,杨梓彤,2,Part2,厚重感,B
+Fullness/Thickness,8,9,lose,杨艺丹,1,Part6,厚重感,B
+Fullness/Thickness,10,11,win,杨艺丹,2,Part7,厚重感,A
+Fullness/Thickness,8,9,win,杨若晗,1,Part6,厚重感,A
+Fullness/Thickness,10,11,lose,杨若晗,2,Part7,厚重感,B
+Fullness/Thickness,8,9,lose,王金钰,1,Part1,厚重感,B
+Fullness/Thickness,10,11,win,王金钰,2,Part2,厚重感,A
+Fullness/Thickness,8,9,lose,王黄滋,1,Part6,厚重感,B
+Fullness/Thickness,10,11,lose,王黄滋,2,Part7,厚重感,B
+Fullness/Thickness,8,9,lose,秦嘉惠,1,Part1,厚重感,B
+Fullness/Thickness,10,11,win,秦嘉惠,2,Part2,厚重感,A
+Fullness/Thickness,8,9,tie,胡源铭,1,Part1,厚重感,无差
+Fullness/Thickness,10,11,lose,胡源铭,2,Part2,厚重感,B
+Fullness/Thickness,8,9,lose,董欣宜,1,Part6,厚重感,b
+Fullness/Thickness,10,11,lose,董欣宜,2,Part7,厚重感,b
+Fullness/Thickness,8,9,win,薛相宜,1,Part6,厚重感,A
+Fullness/Thickness,10,11,lose,薛相宜,2,Part7,厚重感,B
+Fullness/Thickness,8,9,lose,赵洋逸,1,Part1,厚重感,B
+Fullness/Thickness,10,11,win,赵洋逸,2,Part2,厚重感,A
+Fullness/Thickness,8,9,lose,郑卓凡,1,Part6,厚重感,B
+Fullness/Thickness,10,11,lose,郑卓凡,2,Part7,厚重感,B
+Fullness/Thickness,8,9,lose,陈羽瑶,1,Part6,厚重感,B
+Fullness/Thickness,10,11,win,陈羽瑶,2,Part7,厚重感,A
+Fullness/Thickness,8,9,win,陈苏琦,1,Part1,厚重感,a
+Fullness/Thickness,10,11,win,陈苏琦,2,Part2,厚重感,a
+Clarity,8,9,lose,刘一,1,Part6,清晰度,B
+Clarity,10,11,lose,刘一,2,Part7,清晰度,B
+Clarity,8,9,win,刘奕杉,1,Part1,清晰度,A
+Clarity,10,11,lose,刘奕杉,2,Part2,清晰度,B
+Clarity,8,9,lose,刘家祎,1,Part6,清晰度,B
+Clarity,10,11,lose,刘家祎,2,Part7,清晰度,B
+Clarity,8,9,lose,刘晔瞳,1,Part1,清晰度,B
+Clarity,10,11,win,刘晔瞳,2,Part2,清晰度,A
+Clarity,8,9,lose,叶思峤,1,Part6,清晰度,B
+Clarity,10,11,lose,叶思峤,2,Part7,清晰度,B
+Clarity,8,9,lose,姜笑,1,Part1,清晰度,B
+Clarity,10,11,lose,姜笑,2,Part2,清晰度,B
+Clarity,8,9,lose,孙楚皓,1,Part6,清晰度,B
+Clarity,10,11,lose,孙楚皓,2,Part7,清晰度,B
+Clarity,8,9,lose,孙浩然,1,Part6,清晰度,B
+Clarity,10,11,lose,孙浩然,2,Part7,清晰度,B
+Clarity,8,9,lose,李奕葳,1,Part1,清晰度,B
+Clarity,10,11,win,李奕葳,2,Part2,清晰度,A
+Clarity,8,9,lose,杨梓彤,1,Part1,清晰度,B
+Clarity,10,11,lose,杨梓彤,2,Part2,清晰度,B
+Clarity,8,9,lose,杨艺丹,1,Part6,清晰度,B
+Clarity,10,11,lose,杨艺丹,2,Part7,清晰度,B
+Clarity,8,9,win,杨若晗,1,Part6,清晰度,A
+Clarity,10,11,lose,杨若晗,2,Part7,清晰度,B
+Clarity,8,9,lose,王金钰,1,Part1,清晰度,B
+Clarity,10,11,lose,王金钰,2,Part2,清晰度,B
+Clarity,8,9,lose,王黄滋,1,Part6,清晰度,B
+Clarity,10,11,lose,王黄滋,2,Part7,清晰度,B
+Clarity,8,9,win,秦嘉惠,1,Part1,清晰度,A
+Clarity,10,11,win,秦嘉惠,2,Part2,清晰度,A
+Clarity,8,9,tie,胡源铭,1,Part1,清晰度,无差
+Clarity,10,11,lose,胡源铭,2,Part2,清晰度,B
+Clarity,8,9,lose,董欣宜,1,Part6,清晰度,b
+Clarity,10,11,lose,董欣宜,2,Part7,清晰度,b
+Clarity,8,9,lose,薛相宜,1,Part6,清晰度,B
+Clarity,10,11,lose,薛相宜,2,Part7,清晰度,B
+Clarity,8,9,win,赵洋逸,1,Part1,清晰度,A
+Clarity,10,11,win,赵洋逸,2,Part2,清晰度,A
+Clarity,8,9,lose,郑卓凡,1,Part6,清晰度,B
+Clarity,10,11,lose,郑卓凡,2,Part7,清晰度,B
+Clarity,8,9,lose,陈羽瑶,1,Part6,清晰度,B
+Clarity,10,11,lose,陈羽瑶,2,Part7,清晰度,B
+Clarity,8,9,lose,陈苏琦,1,Part1,清晰度,b
+Clarity,10,11,win,陈苏琦,2,Part2,清晰度,a
+Spectral Balance,8,9,win,刘一,1,Part6,频谱均衡,A
+Spectral Balance,10,11,lose,刘一,2,Part7,频谱均衡,B
+Spectral Balance,8,9,win,刘奕杉,1,Part1,频谱均衡,A
+Spectral Balance,10,11,win,刘奕杉,2,Part2,频谱均衡,A
+Spectral Balance,8,9,win,刘家祎,1,Part6,频谱均衡,A
+Spectral Balance,10,11,lose,刘家祎,2,Part7,频谱均衡,B
+Spectral Balance,8,9,win,刘晔瞳,1,Part1,频谱均衡,A
+Spectral Balance,10,11,win,刘晔瞳,2,Part2,频谱均衡,A
+Spectral Balance,8,9,lose,叶思峤,1,Part6,频谱均衡,B
+Spectral Balance,10,11,win,叶思峤,2,Part7,频谱均衡,A
+Spectral Balance,8,9,lose,姜笑,1,Part1,频谱均衡,B
+Spectral Balance,10,11,lose,姜笑,2,Part2,频谱均衡,B
+Spectral Balance,8,9,lose,孙楚皓,1,Part6,频谱均衡,B
+Spectral Balance,10,11,lose,孙楚皓,2,Part7,频谱均衡,B
+Spectral Balance,8,9,lose,孙浩然,1,Part6,频谱均衡,B
+Spectral Balance,10,11,lose,孙浩然,2,Part7,频谱均衡,B
+Spectral Balance,8,9,lose,李奕葳,1,Part1,频谱均衡,B
+Spectral Balance,10,11,win,李奕葳,2,Part2,频谱均衡,A
+Spectral Balance,8,9,lose,杨梓彤,1,Part1,频谱均衡,B
+Spectral Balance,10,11,lose,杨梓彤,2,Part2,频谱均衡,B
+Spectral Balance,8,9,win,杨艺丹,1,Part6,频谱均衡,A
+Spectral Balance,10,11,lose,杨艺丹,2,Part7,频谱均衡,B
+Spectral Balance,8,9,win,杨若晗,1,Part6,频谱均衡,A
+Spectral Balance,10,11,lose,杨若晗,2,Part7,频谱均衡,B
+Spectral Balance,8,9,win,王金钰,1,Part1,频谱均衡,A
+Spectral Balance,10,11,win,王金钰,2,Part2,频谱均衡,A
+Spectral Balance,8,9,lose,王黄滋,1,Part6,频谱均衡,B
+Spectral Balance,10,11,lose,王黄滋,2,Part7,频谱均衡,B
+Spectral Balance,8,9,tie,秦嘉惠,1,Part1,频谱均衡,无差别
+Spectral Balance,10,11,win,秦嘉惠,2,Part2,频谱均衡,A
+Spectral Balance,8,9,tie,胡源铭,1,Part1,频谱均衡,无差
+Spectral Balance,10,11,lose,胡源铭,2,Part2,频谱均衡,B
+Spectral Balance,8,9,lose,董欣宜,1,Part6,频谱均衡,b
+Spectral Balance,10,11,lose,董欣宜,2,Part7,频谱均衡,b
+Spectral Balance,8,9,lose,薛相宜,1,Part6,频谱均衡,B
+Spectral Balance,10,11,lose,薛相宜,2,Part7,频谱均衡,B
+Spectral Balance,8,9,lose,赵洋逸,1,Part1,频谱均衡,B
+Spectral Balance,10,11,lose,赵洋逸,2,Part2,频谱均衡,B
+Spectral Balance,8,9,lose,郑卓凡,1,Part6,频谱均衡,B
+Spectral Balance,10,11,lose,郑卓凡,2,Part7,频谱均衡,B
+Spectral Balance,8,9,win,陈羽瑶,1,Part6,频谱均衡,A
+Spectral Balance,10,11,lose,陈羽瑶,2,Part7,频谱均衡,B
+Spectral Balance,8,9,lose,陈苏琦,1,Part1,频谱均衡,b
+Spectral Balance,10,11,win,陈苏琦,2,Part2,频谱均衡,a
+Localization Precision,8,9,lose,刘一,1,Part6,定位精准度,B
+Localization Precision,10,11,lose,刘一,2,Part7,定位精准度,B
+Localization Precision,8,9,win,刘奕杉,1,Part1,定位精准度,A
+Localization Precision,10,11,lose,刘奕杉,2,Part2,定位精准度,B
+Localization Precision,8,9,lose,刘家祎,1,Part6,定位精准度,B
+Localization Precision,10,11,tie,刘家祎,2,Part7,定位精准度,无差别
+Localization Precision,8,9,lose,刘晔瞳,1,Part1,定位精准度,B
+Localization Precision,10,11,lose,刘晔瞳,2,Part2,定位精准度,B
+Localization Precision,8,9,lose,叶思峤,1,Part6,定位精准度,B
+Localization Precision,10,11,win,叶思峤,2,Part7,定位精准度,A
+Localization Precision,8,9,lose,姜笑,1,Part1,定位精准度,B
+Localization Precision,10,11,lose,姜笑,2,Part2,定位精准度,B
+Localization Precision,8,9,lose,孙楚皓,1,Part6,定位精准度,B
+Localization Precision,10,11,tie,孙楚皓,2,Part7,定位精准度,无差别
+Localization Precision,8,9,lose,孙浩然,1,Part6,定位精准度,B
+Localization Precision,10,11,lose,孙浩然,2,Part7,定位精准度,B
+Localization Precision,8,9,tie,李奕葳,1,Part1,定位精准度,无差
+Localization Precision,10,11,lose,李奕葳,2,Part2,定位精准度,B
+Localization Precision,8,9,win,杨梓彤,1,Part1,定位精准度,A
+Localization Precision,10,11,lose,杨梓彤,2,Part2,定位精准度,B
+Localization Precision,8,9,lose,杨艺丹,1,Part6,定位精准度,B
+Localization Precision,10,11,lose,杨艺丹,2,Part7,定位精准度,B
+Localization Precision,8,9,lose,杨若晗,1,Part6,定位精准度,B
+Localization Precision,10,11,lose,杨若晗,2,Part7,定位精准度,B
+Localization Precision,8,9,lose,王金钰,1,Part1,定位精准度,B
+Localization Precision,10,11,lose,王金钰,2,Part2,定位精准度,B
+Localization Precision,8,9,lose,王黄滋,1,Part6,定位精准度,B
+Localization Precision,10,11,lose,王黄滋,2,Part7,定位精准度,B
+Localization Precision,8,9,lose,秦嘉惠,1,Part1,定位精准度,B
+Localization Precision,10,11,lose,秦嘉惠,2,Part2,定位精准度,B
+Localization Precision,8,9,lose,胡源铭,1,Part1,定位精准度,B
+Localization Precision,10,11,lose,胡源铭,2,Part2,定位精准度,B
+Localization Precision,8,9,lose,董欣宜,1,Part6,定位精准度,b
+Localization Precision,10,11,lose,董欣宜,2,Part7,定位精准度,b
+Localization Precision,8,9,tie,薛相宜,1,Part6,定位精准度,无差别
+Localization Precision,10,11,lose,薛相宜,2,Part7,定位精准度,B
+Localization Precision,8,9,win,赵洋逸,1,Part1,定位精准度,A
+Localization Precision,10,11,lose,赵洋逸,2,Part2,定位精准度,B
+Localization Precision,8,9,lose,郑卓凡,1,Part6,定位精准度,B
+Localization Precision,10,11,lose,郑卓凡,2,Part7,定位精准度,B
+Localization Precision,8,9,lose,陈羽瑶,1,Part6,定位精准度,B
+Localization Precision,10,11,lose,陈羽瑶,2,Part7,定位精准度,B
+Localization Precision,8,9,win,陈苏琦,1,Part1,定位精准度,a
+Localization Precision,10,11,win,陈苏琦,2,Part2,定位精准度,a
+Source Width,8,9,lose,刘一,1,Part6,声源宽度,B
+Source Width,10,11,lose,刘一,2,Part7,声源宽度,B
+Source Width,8,9,lose,刘奕杉,1,Part1,声源宽度,B
+Source Width,10,11,lose,刘奕杉,2,Part2,声源宽度,B
+Source Width,8,9,lose,刘家祎,1,Part6,声源宽度,B
+Source Width,10,11,lose,刘家祎,2,Part7,声源宽度,B
+Source Width,8,9,lose,刘晔瞳,1,Part1,声源宽度,B
+Source Width,10,11,lose,刘晔瞳,2,Part2,声源宽度,B
+Source Width,8,9,lose,叶思峤,1,Part6,声源宽度,B
+Source Width,10,11,lose,叶思峤,2,Part7,声源宽度,B
+Source Width,8,9,lose,姜笑,1,Part1,声源宽度,B
+Source Width,10,11,lose,姜笑,2,Part2,声源宽度,B
+Source Width,8,9,lose,孙楚皓,1,Part6,声源宽度,B
+Source Width,10,11,lose,孙楚皓,2,Part7,声源宽度,B
+Source Width,8,9,lose,孙浩然,1,Part6,声源宽度,B
+Source Width,10,11,lose,孙浩然,2,Part7,声源宽度,B
+Source Width,8,9,lose,李奕葳,1,Part1,声源宽度,B
+Source Width,10,11,win,李奕葳,2,Part2,声源宽度,A
+Source Width,8,9,lose,杨梓彤,1,Part1,声源宽度,B
+Source Width,10,11,win,杨梓彤,2,Part2,声源宽度,A
+Source Width,8,9,lose,杨艺丹,1,Part6,声源宽度,B
+Source Width,10,11,win,杨艺丹,2,Part7,声源宽度,A
+Source Width,8,9,lose,杨若晗,1,Part6,声源宽度,B
+Source Width,10,11,lose,杨若晗,2,Part7,声源宽度,B
+Source Width,8,9,tie,王金钰,1,Part1,声源宽度,无差别
+Source Width,10,11,win,王金钰,2,Part2,声源宽度,A
+Source Width,8,9,lose,王黄滋,1,Part6,声源宽度,B
+Source Width,10,11,lose,王黄滋,2,Part7,声源宽度,B
+Source Width,8,9,lose,秦嘉惠,1,Part1,声源宽度,B
+Source Width,10,11,win,秦嘉惠,2,Part2,声源宽度,A
+Source Width,8,9,lose,胡源铭,1,Part1,声源宽度,B
+Source Width,10,11,lose,胡源铭,2,Part2,声源宽度,B
+Source Width,8,9,lose,董欣宜,1,Part6,声源宽度,b
+Source Width,10,11,win,董欣宜,2,Part7,声源宽度,a
+Source Width,8,9,lose,薛相宜,1,Part6,声源宽度,B
+Source Width,10,11,lose,薛相宜,2,Part7,声源宽度,B
+Source Width,8,9,lose,赵洋逸,1,Part1,声源宽度,B
+Source Width,10,11,lose,赵洋逸,2,Part2,声源宽度,B
+Source Width,8,9,lose,郑卓凡,1,Part6,声源宽度,B
+Source Width,10,11,lose,郑卓凡,2,Part7,声源宽度,B
+Source Width,8,9,lose,陈羽瑶,1,Part6,声源宽度,B
+Source Width,10,11,lose,陈羽瑶,2,Part7,声源宽度,B
+Source Width,8,9,win,陈苏琦,1,Part1,声源宽度,a
+Source Width,10,11,win,陈苏琦,2,Part2,声源宽度,a
+Source Depth,8,9,win,刘一,1,Part6,声源深度,A
+Source Depth,10,11,win,刘一,2,Part7,声源深度,A
+Source Depth,8,9,win,刘奕杉,1,Part1,声源深度,A
+Source Depth,10,11,win,刘奕杉,2,Part2,声源深度,A
+Source Depth,8,9,lose,刘家祎,1,Part6,声源深度,B
+Source Depth,10,11,win,刘家祎,2,Part7,声源深度,A
+Source Depth,8,9,lose,刘晔瞳,1,Part1,声源深度,B
+Source Depth,10,11,win,刘晔瞳,2,Part2,声源深度,A
+Source Depth,8,9,lose,叶思峤,1,Part6,声源深度,B
+Source Depth,10,11,lose,叶思峤,2,Part7,声源深度,B
+Source Depth,8,9,win,姜笑,1,Part1,声源深度,A
+Source Depth,10,11,win,姜笑,2,Part2,声源深度,A
+Source Depth,8,9,lose,孙楚皓,1,Part6,声源深度,B
+Source Depth,10,11,lose,孙楚皓,2,Part7,声源深度,B
+Source Depth,8,9,lose,孙浩然,1,Part6,声源深度,B
+Source Depth,10,11,win,孙浩然,2,Part7,声源深度,A
+Source Depth,8,9,tie,李奕葳,1,Part1,声源深度,无差
+Source Depth,10,11,win,李奕葳,2,Part2,声源深度,A
+Source Depth,8,9,lose,杨梓彤,1,Part1,声源深度,B
+Source Depth,10,11,win,杨梓彤,2,Part2,声源深度,A
+Source Depth,8,9,win,杨艺丹,1,Part6,声源深度,A
+Source Depth,10,11,win,杨艺丹,2,Part7,声源深度,A
+Source Depth,8,9,win,杨若晗,1,Part6,声源深度,A
+Source Depth,10,11,win,杨若晗,2,Part7,声源深度,A
+Source Depth,8,9,win,王金钰,1,Part1,声源深度,A
+Source Depth,10,11,win,王金钰,2,Part2,声源深度,A
+Source Depth,8,9,win,王黄滋,1,Part6,声源深度,A
+Source Depth,10,11,win,王黄滋,2,Part7,声源深度,A
+Source Depth,8,9,win,秦嘉惠,1,Part1,声源深度,A
+Source Depth,10,11,win,秦嘉惠,2,Part2,声源深度,A
+Source Depth,8,9,lose,胡源铭,1,Part1,声源深度,B
+Source Depth,10,11,win,胡源铭,2,Part2,声源深度,A
+Source Depth,8,9,lose,董欣宜,1,Part6,声源深度,b
+Source Depth,10,11,lose,董欣宜,2,Part7,声源深度,b
+Source Depth,8,9,lose,薛相宜,1,Part6,声源深度,B
+Source Depth,10,11,win,薛相宜,2,Part7,声源深度,A
+Source Depth,8,9,tie,赵洋逸,1,Part1,声源深度,无差
+Source Depth,10,11,win,赵洋逸,2,Part2,声源深度,A
+Source Depth,8,9,lose,郑卓凡,1,Part6,声源深度,B
+Source Depth,10,11,lose,郑卓凡,2,Part7,声源深度,B
+Source Depth,8,9,win,陈羽瑶,1,Part6,声源深度,A
+Source Depth,10,11,win,陈羽瑶,2,Part7,声源深度,A
+Source Depth,8,9,lose,陈苏琦,1,Part1,声源深度,b
+Source Depth,10,11,lose,陈苏琦,2,Part2,声源深度,b
+Envelopment/Immersion,8,9,lose,刘一,1,Part6,沉浸感,B
+Envelopment/Immersion,10,11,lose,刘一,2,Part7,沉浸感,B
+Envelopment/Immersion,8,9,lose,刘奕杉,1,Part1,沉浸感,B
+Envelopment/Immersion,10,11,win,刘奕杉,2,Part2,沉浸感,A
+Envelopment/Immersion,8,9,win,刘家祎,1,Part6,沉浸感,A
+Envelopment/Immersion,10,11,lose,刘家祎,2,Part7,沉浸感,B
+Envelopment/Immersion,8,9,lose,刘晔瞳,1,Part1,沉浸感,B
+Envelopment/Immersion,10,11,win,刘晔瞳,2,Part2,沉浸感,A
+Envelopment/Immersion,8,9,lose,叶思峤,1,Part6,沉浸感,B
+Envelopment/Immersion,10,11,lose,叶思峤,2,Part7,沉浸感,B
+Envelopment/Immersion,8,9,win,姜笑,1,Part1,沉浸感,A
+Envelopment/Immersion,10,11,win,姜笑,2,Part2,沉浸感,A
+Envelopment/Immersion,8,9,lose,孙楚皓,1,Part6,沉浸感,B
+Envelopment/Immersion,10,11,lose,孙楚皓,2,Part7,沉浸感,B
+Envelopment/Immersion,8,9,lose,孙浩然,1,Part6,沉浸感,B
+Envelopment/Immersion,10,11,lose,孙浩然,2,Part7,沉浸感,B
+Envelopment/Immersion,8,9,lose,李奕葳,1,Part1,沉浸感,B
+Envelopment/Immersion,10,11,win,李奕葳,2,Part2,沉浸感,A
+Envelopment/Immersion,8,9,lose,杨梓彤,1,Part1,沉浸感,B
+Envelopment/Immersion,10,11,win,杨梓彤,2,Part2,沉浸感,A
+Envelopment/Immersion,8,9,win,杨艺丹,1,Part6,沉浸感,A
+Envelopment/Immersion,10,11,win,杨艺丹,2,Part7,沉浸感,A
+Envelopment/Immersion,8,9,lose,杨若晗,1,Part6,沉浸感,B
+Envelopment/Immersion,10,11,lose,杨若晗,2,Part7,沉浸感,B
+Envelopment/Immersion,8,9,win,王金钰,1,Part1,沉浸感,A
+Envelopment/Immersion,10,11,win,王金钰,2,Part2,沉浸感,A
+Envelopment/Immersion,8,9,lose,王黄滋,1,Part6,沉浸感,B
+Envelopment/Immersion,10,11,lose,王黄滋,2,Part7,沉浸感,B
+Envelopment/Immersion,8,9,lose,秦嘉惠,1,Part1,沉浸感,B
+Envelopment/Immersion,10,11,win,秦嘉惠,2,Part2,沉浸感,A
+Envelopment/Immersion,8,9,lose,胡源铭,1,Part1,沉浸感,B
+Envelopment/Immersion,10,11,lose,胡源铭,2,Part2,沉浸感,B
+Envelopment/Immersion,8,9,lose,董欣宜,1,Part6,沉浸感,b
+Envelopment/Immersion,10,11,lose,董欣宜,2,Part7,沉浸感,b
+Envelopment/Immersion,8,9,lose,薛相宜,1,Part6,沉浸感,B
+Envelopment/Immersion,10,11,lose,薛相宜,2,Part7,沉浸感,B
+Envelopment/Immersion,8,9,lose,赵洋逸,1,Part1,沉浸感,B
+Envelopment/Immersion,10,11,win,赵洋逸,2,Part2,沉浸感,A
+Envelopment/Immersion,8,9,lose,郑卓凡,1,Part6,沉浸感,B
+Envelopment/Immersion,10,11,lose,郑卓凡,2,Part7,沉浸感,B
+Envelopment/Immersion,8,9,lose,陈羽瑶,1,Part6,沉浸感,B
+Envelopment/Immersion,10,11,lose,陈羽瑶,2,Part7,沉浸感,B
+Envelopment/Immersion,8,9,win,陈苏琦,1,Part1,沉浸感,a
+Envelopment/Immersion,10,11,win,陈苏琦,2,Part2,沉浸感,a
+Externalization,8,9,lose,刘一,1,Part6,声音外化感,B
+Externalization,10,11,lose,刘一,2,Part7,声音外化感,B
+Externalization,8,9,lose,刘奕杉,1,Part1,声音外化感,B
+Externalization,10,11,lose,刘奕杉,2,Part2,声音外化感,B
+Externalization,8,9,lose,刘家祎,1,Part6,声音外化感,B
+Externalization,10,11,lose,刘家祎,2,Part7,声音外化感,B
+Externalization,8,9,lose,刘晔瞳,1,Part1,声音外化感,B
+Externalization,10,11,win,刘晔瞳,2,Part2,声音外化感,A
+Externalization,8,9,lose,叶思峤,1,Part6,声音外化感,B
+Externalization,10,11,lose,叶思峤,2,Part7,声音外化感,B
+Externalization,8,9,lose,姜笑,1,Part1,声音外化感,B
+Externalization,10,11,lose,姜笑,2,Part2,声音外化感,B
+Externalization,8,9,lose,孙楚皓,1,Part6,声音外化感,B
+Externalization,10,11,lose,孙楚皓,2,Part7,声音外化感,B
+Externalization,8,9,lose,孙浩然,1,Part6,声音外化感,B
+Externalization,10,11,win,孙浩然,2,Part7,声音外化感,A
+Externalization,8,9,lose,李奕葳,1,Part1,声音外化感,B
+Externalization,10,11,win,李奕葳,2,Part2,声音外化感,A
+Externalization,8,9,lose,杨梓彤,1,Part1,声音外化感,B
+Externalization,10,11,win,杨梓彤,2,Part2,声音外化感,A
+Externalization,8,9,lose,杨艺丹,1,Part6,声音外化感,B
+Externalization,10,11,win,杨艺丹,2,Part7,声音外化感,A
+Externalization,8,9,lose,杨若晗,1,Part6,声音外化感,B
+Externalization,10,11,lose,杨若晗,2,Part7,声音外化感,B
+Externalization,8,9,lose,王金钰,1,Part1,声音外化感,B
+Externalization,10,11,lose,王金钰,2,Part2,声音外化感,B
+Externalization,8,9,lose,王黄滋,1,Part6,声音外化感,B
+Externalization,10,11,lose,王黄滋,2,Part7,声音外化感,B
+Externalization,8,9,lose,秦嘉惠,1,Part1,声音外化感,B
+Externalization,10,11,tie,秦嘉惠,2,Part2,声音外化感,无差别
+Externalization,8,9,lose,胡源铭,1,Part1,声音外化感,B
+Externalization,10,11,lose,胡源铭,2,Part2,声音外化感,B
+Externalization,8,9,lose,董欣宜,1,Part6,声音外化感,b
+Externalization,10,11,lose,董欣宜,2,Part7,声音外化感,b
+Externalization,8,9,lose,薛相宜,1,Part6,声音外化感,B
+Externalization,10,11,lose,薛相宜,2,Part7,声音外化感,B
+Externalization,8,9,lose,赵洋逸,1,Part1,声音外化感,B
+Externalization,10,11,lose,赵洋逸,2,Part2,声音外化感,B
+Externalization,8,9,lose,郑卓凡,1,Part6,声音外化感,B
+Externalization,10,11,lose,郑卓凡,2,Part7,声音外化感,B
+Externalization,8,9,lose,陈羽瑶,1,Part6,声音外化感,B
+Externalization,10,11,lose,陈羽瑶,2,Part7,声音外化感,B
+Externalization,8,9,lose,陈苏琦,1,Part1,声音外化感,b
+Externalization,10,11,win,陈苏琦,2,Part2,声音外化感,a
+Reverberation Quality,8,9,lose,刘一,1,Part6,混响声质量,B
+Reverberation Quality,10,11,lose,刘一,2,Part7,混响声质量,B
+Reverberation Quality,8,9,lose,刘奕杉,1,Part1,混响声质量,B
+Reverberation Quality,10,11,win,刘奕杉,2,Part2,混响声质量,A
+Reverberation Quality,8,9,lose,刘家祎,1,Part6,混响声质量,B
+Reverberation Quality,10,11,lose,刘家祎,2,Part7,混响声质量,B
+Reverberation Quality,8,9,lose,刘晔瞳,1,Part1,混响声质量,B
+Reverberation Quality,10,11,win,刘晔瞳,2,Part2,混响声质量,A
+Reverberation Quality,8,9,lose,叶思峤,1,Part6,混响声质量,B
+Reverberation Quality,10,11,lose,叶思峤,2,Part7,混响声质量,B
+Reverberation Quality,8,9,lose,姜笑,1,Part1,混响声质量,B
+Reverberation Quality,10,11,lose,姜笑,2,Part2,混响声质量,B
+Reverberation Quality,8,9,lose,孙楚皓,1,Part6,混响声质量,B
+Reverberation Quality,10,11,lose,孙楚皓,2,Part7,混响声质量,B
+Reverberation Quality,8,9,lose,孙浩然,1,Part6,混响声质量,B
+Reverberation Quality,10,11,lose,孙浩然,2,Part7,混响声质量,B
+Reverberation Quality,8,9,tie,李奕葳,1,Part1,混响声质量,无差
+Reverberation Quality,10,11,tie,李奕葳,2,Part2,混响声质量,无差
+Reverberation Quality,8,9,lose,杨梓彤,1,Part1,混响声质量,B
+Reverberation Quality,10,11,win,杨梓彤,2,Part2,混响声质量,A
+Reverberation Quality,8,9,win,杨艺丹,1,Part6,混响声质量,A
+Reverberation Quality,10,11,lose,杨艺丹,2,Part7,混响声质量,B
+Reverberation Quality,8,9,lose,杨若晗,1,Part6,混响声质量,B
+Reverberation Quality,10,11,lose,杨若晗,2,Part7,混响声质量,B
+Reverberation Quality,8,9,lose,王金钰,1,Part1,混响声质量,B
+Reverberation Quality,10,11,win,王金钰,2,Part2,混响声质量,A
+Reverberation Quality,8,9,lose,王黄滋,1,Part6,混响声质量,B
+Reverberation Quality,10,11,lose,王黄滋,2,Part7,混响声质量,B
+Reverberation Quality,8,9,lose,秦嘉惠,1,Part1,混响声质量,B
+Reverberation Quality,10,11,win,秦嘉惠,2,Part2,混响声质量,A
+Reverberation Quality,8,9,lose,胡源铭,1,Part1,混响声质量,B
+Reverberation Quality,10,11,lose,胡源铭,2,Part2,混响声质量,B
+Reverberation Quality,8,9,lose,董欣宜,1,Part6,混响声质量,b
+Reverberation Quality,10,11,lose,董欣宜,2,Part7,混响声质量,b
+Reverberation Quality,8,9,lose,薛相宜,1,Part6,混响声质量,B
+Reverberation Quality,10,11,tie,薛相宜,2,Part7,混响声质量,无差别
+Reverberation Quality,8,9,tie,赵洋逸,1,Part1,混响声质量,无差
+Reverberation Quality,10,11,tie,赵洋逸,2,Part2,混响声质量,无差
+Reverberation Quality,8,9,lose,郑卓凡,1,Part6,混响声质量,B
+Reverberation Quality,10,11,lose,郑卓凡,2,Part7,混响声质量,B
+Reverberation Quality,8,9,lose,陈羽瑶,1,Part6,混响声质量,B
+Reverberation Quality,10,11,lose,陈羽瑶,2,Part7,混响声质量,B
+Reverberation Quality,8,9,lose,陈苏琦,1,Part1,混响声质量,b
+Reverberation Quality,10,11,win,陈苏琦,2,Part2,混响声质量,a
+Spatial Depth,8,9,win,刘一,1,Part6,混响声能量,A
+Spatial Depth,10,11,lose,刘一,2,Part7,混响声能量,B
+Spatial Depth,8,9,lose,刘奕杉,1,Part1,混响声能量,B
+Spatial Depth,10,11,win,刘奕杉,2,Part2,混响声能量,A
+Spatial Depth,8,9,lose,刘家祎,1,Part6,混响声能量,B
+Spatial Depth,10,11,lose,刘家祎,2,Part7,混响声能量,B
+Spatial Depth,8,9,win,刘晔瞳,1,Part1,混响声能量,A
+Spatial Depth,10,11,lose,刘晔瞳,2,Part2,混响声能量,B
+Spatial Depth,8,9,win,叶思峤,1,Part6,混响声能量,A
+Spatial Depth,10,11,lose,叶思峤,2,Part7,混响声能量,B
+Spatial Depth,8,9,lose,姜笑,1,Part1,混响声能量,B
+Spatial Depth,10,11,lose,姜笑,2,Part2,混响声能量,B
+Spatial Depth,8,9,lose,孙楚皓,1,Part6,混响声能量,B
+Spatial Depth,10,11,lose,孙楚皓,2,Part7,混响声能量,B
+Spatial Depth,8,9,win,孙浩然,1,Part6,混响声能量,A
+Spatial Depth,10,11,tie,孙浩然,2,Part7,混响声能量,无差别
+Spatial Depth,8,9,tie,李奕葳,1,Part1,混响声能量,无差
+Spatial Depth,10,11,win,李奕葳,2,Part2,混响声能量,A
+Spatial Depth,8,9,lose,杨梓彤,1,Part1,混响声能量,B
+Spatial Depth,10,11,win,杨梓彤,2,Part2,混响声能量,A
+Spatial Depth,8,9,lose,杨艺丹,1,Part6,混响声能量,B
+Spatial Depth,10,11,win,杨艺丹,2,Part7,混响声能量,A
+Spatial Depth,8,9,lose,杨若晗,1,Part6,混响声能量,B
+Spatial Depth,10,11,lose,杨若晗,2,Part7,混响声能量,B
+Spatial Depth,8,9,lose,王金钰,1,Part1,混响声能量,B
+Spatial Depth,10,11,win,王金钰,2,Part2,混响声能量,A
+Spatial Depth,8,9,lose,王黄滋,1,Part6,混响声能量,B
+Spatial Depth,10,11,lose,王黄滋,2,Part7,混响声能量,B
+Spatial Depth,8,9,win,秦嘉惠,1,Part1,混响声能量,A
+Spatial Depth,10,11,win,秦嘉惠,2,Part2,混响声能量,A
+Spatial Depth,8,9,lose,胡源铭,1,Part1,混响声能量,B
+Spatial Depth,10,11,tie,胡源铭,2,Part2,混响声能量,无差
+Spatial Depth,8,9,lose,董欣宜,1,Part6,混响声能量,b
+Spatial Depth,10,11,lose,董欣宜,2,Part7,混响声能量,b
+Spatial Depth,8,9,lose,薛相宜,1,Part6,混响声能量,B
+Spatial Depth,10,11,lose,薛相宜,2,Part7,混响声能量,B
+Spatial Depth,8,9,tie,赵洋逸,1,Part1,混响声能量,无差
+Spatial Depth,10,11,win,赵洋逸,2,Part2,混响声能量,A
+Spatial Depth,8,9,lose,郑卓凡,1,Part6,混响声能量,B
+Spatial Depth,10,11,lose,郑卓凡,2,Part7,混响声能量,B
+Spatial Depth,8,9,lose,陈羽瑶,1,Part6,混响声能量,B
+Spatial Depth,10,11,lose,陈羽瑶,2,Part7,混响声能量,B
+Spatial Depth,8,9,lose,陈苏琦,1,Part1,混响声能量,b
+Spatial Depth,10,11,win,陈苏琦,2,Part2,混响声能量,a

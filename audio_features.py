@@ -41,16 +41,15 @@ class AudioFeatureExtractor:
         'cpu' 或 'cuda'，默认 'cpu'
     """
     
-    # 12 个主观感知维度
+    # 11 个主观感知维度 (删除了 Movement Continuity)
     PERCEPTUAL_DIMENSIONS = [
         "Brightness",                    # 1.1 明亮度
         "Fullness/Thickness",            # 1.2 厚重感
         "Clarity",                       # 1.3 清晰度
         "Spectral Balance",              # 1.4 频谱均衡
         "Localization Precision",        # 2.1 定位精准度
-        "Movement Continuity",           # 2.2 移动连续性
-        "Source Width",                  # 2.3 声源宽度
-        "Source Depth",                  # 2.4 声源深度
+        "Source Width",                  # 2.2 声源宽度
+        "Source Depth",                  # 2.3 声源深度
         "Envelopment/Immersion",         # 3.1 包围感
         "Externalization",               # 3.2 外化感
         "Reverberation Quality",         # 3.3 混响质量

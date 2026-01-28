@@ -1,7 +1,7 @@
 # 🎵 空间音频感知建模系统
 # Spatial Audio Perceptual Modeling System
 
-[![GitHub release](https://img.shields.io/badge/release-v3.0.0-blue.svg)](https://github.com/JerryL12345/binaural_vs_stereo/releases/tag/v3.0.0)
+[![GitHub release](https://img.shields.io/badge/release-v3.2.0-blue.svg)](https://github.com/JerryL12345/binaural_vs_stereo/releases/tag/v3.2.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8+-green.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-1.10+-orange.svg)](https://pytorch.org/)
@@ -9,7 +9,7 @@
 
 > **用于分析双耳渲染与立体声渲染的感知差异**
 >
-> 📦 **[下载最新版本 v3.0.0](https://github.com/JerryL12345/binaural_vs_stereo/releases/tag/v3.0.0)** | 📚 **[快速开始](QUICK_START_WEB_UI.md)** | 🔬 **[特征说明](FEATURES.md)** | 📝 **[发布说明](RELEASE_v3.0.0.md)**
+> 📦 **[下载最新版本 v3.2.0](https://github.com/JerryL12345/binaural_vs_stereo/releases/tag/v3.2.0)** | 📚 **[快速开始](QUICK_START_WEB_UI.md)** | 🔬 **[特征说明](FEATURES.md)** | 📝 **[发布说明](RELEASE_v3.0.0.md)**
 
 ## 📖 项目简介
 
@@ -20,13 +20,21 @@
 ### ✨ 核心特性
 
 - 🧠 **Davidson-BT 扩展模型** - 基于极大似然估计的配对比较分析，处理三元结果（胜/负/平）
-- 🔊 **60+ 维多层次特征** - 双耳线索、频带、频谱、心理声学特征的完整提取
-- 🤖 **Attention MLP 感知回归** - 带特征注意力机制的深层神经网络，自动学习特征重要性
-- 📊 **特征重要性分析** - 可视化注意力权重，理解模型决策过程
+- 🔊 **63 维多层次特征** - 双耳线索、频带、频谱、心理声学特征的完整提取
+- 🤖 **维度级 Attention MLP** - 每个主观维度独立学习63个特征的注意力权重（11×63权重矩阵）
+- 📊 **维度级特征重要性** - 可视化每个维度的独立注意力权重，深入理解维度特异性
 - ⚡ **异构计算支持** - PyTorch后端支持GPU加速（3-5倍性能提升）
 - ✅ **严格验证框架** - LOOCV交叉验证避免数据泄露，确保结果可靠性
 
-### 🆕 v3.0.0 新增特性
+### 🆕 v3.2.0 新增特性
+
+- 🎯 **维度级注意力机制** - 每个主观维度（11个）独立训练注意力权重，细粒度特征重要性分析
+- 📊 **维度级可视化** - 11×63维度-特征热力图，展示每个维度的特征偏好差异
+- 🔬 **维度独立性验证** - 相关性分析证实各维度注意力权重独立学习（相关系数 < 0.01）
+- 📈 **特征多样性分析** - TOP-10特征仅14%重叠，验证维度特异性
+- 🌐 **Web UI增强** - 前端支持维度级可视化展示和下载
+
+### 🆕 v3.0.0 特性
 
 - 🌐 **Web UI 界面** - 完整的Flask Web应用，提供直观的用户交互界面
 - 🔌 **RESTful API** - 5+ 个标准化API端点，支持远程调用和集成
@@ -41,7 +49,7 @@
 
 ```
 ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃    Spatial Audio Perceptual Modeling Framework   ┃
+┃    Spatial Audio Perceptual Modeling Framework     ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 
   ┌──────────────┐              ┌──────────────┐
@@ -62,14 +70,14 @@
 │        Core Computing Modules (3 Stages)           │
 ├────────────────────────────────────────────────────┤
 │                                                    │
-│  🔬 STAGE 1: Statistical Modeling                 │
-│  ├─ Method: Davidson-Bradley-Terry Extended       │
-│  ├─ Input: Pairwise comparison matrices           │
-│  ├─ Model: P(i≻j) with tie-handling parameter α   │
-│  ├─ Optimization: Max-likelihood via PyTorch      │
-│  └─ Output: β̂ ∈ [0,100], α̂ ∈ ℝ⁺                  │
+│  🔬 STAGE 1: Statistical Modeling                  │
+│  ├─ Method: Davidson-Bradley-Terry Extended        │
+│  ├─ Input: Pairwise comparison matrices            │
+│  ├─ Model: P(i≻j) with tie-handling parameter α    │
+│  ├─ Optimization: Max-likelihood via PyTorch       │
+│  └─ Output: β̂ ∈ [0,100], α̂ ∈ ℝ⁺                    │
 │                                                    │
-│  🎵 STAGE 2: Feature Representation Learning      │
+│  🎵 STAGE 2: Feature Representation Learning       │
 │  ├─ Input: Binaural/Stereo audio (44.1 kHz)       │
 │  ├─ Extraction: 60+ dimensional feature vectors   │
 │  │   • Binaural: IACC, ILD, MSC, ITD (time)       │

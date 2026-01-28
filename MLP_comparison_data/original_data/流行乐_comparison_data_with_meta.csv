@@ -1,0 +1,397 @@
+﻿dimension,sample_i,sample_j,result,genre,participant,part_order,part_label,tertiary_cn,raw_choice
+Brightness,20,21,win,流行乐,于佳露,1,Part3,明亮度,A
+Brightness,20,21,lose,流行乐,刘奕杉,1,Part8,明亮度,B
+Brightness,20,21,win,流行乐,刘晔瞳,1,Part8,明亮度,A
+Brightness,20,21,lose,流行乐,周怡贝,1,Part3,明亮度,B
+Brightness,20,21,win,流行乐,夏培峰,1,Part3,明亮度,A
+Brightness,20,21,win,流行乐,姜笑,1,Part8,明亮度,A
+Brightness,20,21,lose,流行乐,张一涵,1,Part3,明亮度,B
+Brightness,20,21,lose,流行乐,张懋,1,Part3,明亮度,B
+Brightness,20,21,lose,流行乐,曹竞文,1,Part3,明亮度,B
+Brightness,20,21,tie,流行乐,李奕葳,1,Part8,明亮度,无差
+Brightness,20,21,lose,流行乐,杨梓彤,1,Part8,明亮度,B
+Brightness,20,21,win,流行乐,杨霡齐,1,Part3,明亮度,A
+Brightness,20,21,win,流行乐,王金钰,1,Part8,明亮度,A
+Brightness,20,21,win,流行乐,秦嘉惠,1,Part8,明亮度,A
+Brightness,20,21,tie,流行乐,胡源铭,1,Part8,明亮度,无差
+Brightness,20,21,lose,流行乐,苏品睿,1,Part3,明亮度,B
+Brightness,20,21,win,流行乐,赵洋逸,1,Part8,明亮度,A
+Brightness,20,21,win,流行乐,陈苏琦,1,Part8,明亮度,a
+Brightness,22,23,tie,流行乐,于佳露,2,Part4,明亮度,无差别
+Brightness,22,23,win,流行乐,刘奕杉,2,Part9,明亮度,A
+Brightness,22,23,lose,流行乐,刘晔瞳,2,Part9,明亮度,B
+Brightness,22,23,win,流行乐,周怡贝,2,Part4,明亮度,A
+Brightness,22,23,lose,流行乐,夏培峰,2,Part4,明亮度,B
+Brightness,22,23,lose,流行乐,姜笑,2,Part9,明亮度,B
+Brightness,22,23,lose,流行乐,张一涵,2,Part4,明亮度,B
+Brightness,22,23,win,流行乐,张懋,2,Part4,明亮度,A
+Brightness,22,23,lose,流行乐,曹竞文,2,Part4,明亮度,B
+Brightness,22,23,win,流行乐,李奕葳,2,Part9,明亮度,A
+Brightness,22,23,lose,流行乐,杨梓彤,2,Part9,明亮度,B
+Brightness,22,23,win,流行乐,杨霡齐,2,Part4,明亮度,A
+Brightness,22,23,win,流行乐,王金钰,2,Part9,明亮度,A
+Brightness,22,23,lose,流行乐,秦嘉惠,2,Part9,明亮度,B
+Brightness,22,23,tie,流行乐,胡源铭,2,Part9,明亮度,无差
+Brightness,22,23,tie,流行乐,苏品睿,2,Part4,明亮度,无差
+Brightness,22,23,win,流行乐,赵洋逸,2,Part9,明亮度,A
+Brightness,22,23,lose,流行乐,陈苏琦,2,Part9,明亮度,b
+Fullness/Thickness,20,21,lose,流行乐,于佳露,1,Part3,厚重感,B
+Fullness/Thickness,20,21,lose,流行乐,刘奕杉,1,Part8,厚重感,B
+Fullness/Thickness,20,21,lose,流行乐,刘晔瞳,1,Part8,厚重感,B
+Fullness/Thickness,20,21,lose,流行乐,周怡贝,1,Part3,厚重感,B
+Fullness/Thickness,20,21,lose,流行乐,夏培峰,1,Part3,厚重感,B
+Fullness/Thickness,20,21,lose,流行乐,姜笑,1,Part8,厚重感,B
+Fullness/Thickness,20,21,win,流行乐,张一涵,1,Part3,厚重感,A
+Fullness/Thickness,20,21,win,流行乐,张懋,1,Part3,厚重感,A
+Fullness/Thickness,20,21,lose,流行乐,曹竞文,1,Part3,厚重感,B
+Fullness/Thickness,20,21,lose,流行乐,李奕葳,1,Part8,厚重感,B
+Fullness/Thickness,20,21,lose,流行乐,杨梓彤,1,Part8,厚重感,B
+Fullness/Thickness,20,21,lose,流行乐,杨霡齐,1,Part3,厚重感,B
+Fullness/Thickness,20,21,lose,流行乐,王金钰,1,Part8,厚重感,B
+Fullness/Thickness,20,21,lose,流行乐,秦嘉惠,1,Part8,厚重感,B
+Fullness/Thickness,20,21,lose,流行乐,胡源铭,1,Part8,厚重感,B
+Fullness/Thickness,20,21,win,流行乐,苏品睿,1,Part3,厚重感,A
+Fullness/Thickness,20,21,lose,流行乐,赵洋逸,1,Part8,厚重感,B
+Fullness/Thickness,20,21,lose,流行乐,陈苏琦,1,Part8,厚重感,b
+Fullness/Thickness,22,23,lose,流行乐,于佳露,2,Part4,厚重感,B
+Fullness/Thickness,22,23,lose,流行乐,刘奕杉,2,Part9,厚重感,B
+Fullness/Thickness,22,23,win,流行乐,刘晔瞳,2,Part9,厚重感,A
+Fullness/Thickness,22,23,lose,流行乐,周怡贝,2,Part4,厚重感,B
+Fullness/Thickness,22,23,lose,流行乐,夏培峰,2,Part4,厚重感,B
+Fullness/Thickness,22,23,lose,流行乐,姜笑,2,Part9,厚重感,B
+Fullness/Thickness,22,23,win,流行乐,张一涵,2,Part4,厚重感,A
+Fullness/Thickness,22,23,lose,流行乐,张懋,2,Part4,厚重感,B
+Fullness/Thickness,22,23,lose,流行乐,曹竞文,2,Part4,厚重感,B
+Fullness/Thickness,22,23,lose,流行乐,李奕葳,2,Part9,厚重感,B
+Fullness/Thickness,22,23,win,流行乐,杨梓彤,2,Part9,厚重感,A
+Fullness/Thickness,22,23,lose,流行乐,杨霡齐,2,Part4,厚重感,B
+Fullness/Thickness,22,23,lose,流行乐,王金钰,2,Part9,厚重感,B
+Fullness/Thickness,22,23,win,流行乐,秦嘉惠,2,Part9,厚重感,A
+Fullness/Thickness,22,23,tie,流行乐,胡源铭,2,Part9,厚重感,无差
+Fullness/Thickness,22,23,lose,流行乐,苏品睿,2,Part4,厚重感,B
+Fullness/Thickness,22,23,win,流行乐,赵洋逸,2,Part9,厚重感,A
+Fullness/Thickness,22,23,win,流行乐,陈苏琦,2,Part9,厚重感,a
+Clarity,20,21,win,流行乐,于佳露,1,Part3,清晰度,A
+Clarity,20,21,lose,流行乐,刘奕杉,1,Part8,清晰度,B
+Clarity,20,21,win,流行乐,刘晔瞳,1,Part8,清晰度,A
+Clarity,20,21,lose,流行乐,周怡贝,1,Part3,清晰度,B
+Clarity,20,21,win,流行乐,夏培峰,1,Part3,清晰度,A
+Clarity,20,21,win,流行乐,姜笑,1,Part8,清晰度,A
+Clarity,20,21,win,流行乐,张一涵,1,Part3,清晰度,A
+Clarity,20,21,lose,流行乐,张懋,1,Part3,清晰度,B
+Clarity,20,21,win,流行乐,曹竞文,1,Part3,清晰度,a
+Clarity,20,21,lose,流行乐,李奕葳,1,Part8,清晰度,B
+Clarity,20,21,lose,流行乐,杨梓彤,1,Part8,清晰度,B
+Clarity,20,21,win,流行乐,杨霡齐,1,Part3,清晰度,A
+Clarity,20,21,lose,流行乐,王金钰,1,Part8,清晰度,B
+Clarity,20,21,win,流行乐,秦嘉惠,1,Part8,清晰度,A
+Clarity,20,21,tie,流行乐,胡源铭,1,Part8,清晰度,无差
+Clarity,20,21,win,流行乐,苏品睿,1,Part3,清晰度,A
+Clarity,20,21,lose,流行乐,赵洋逸,1,Part8,清晰度,B
+Clarity,20,21,lose,流行乐,陈苏琦,1,Part8,清晰度,b
+Clarity,22,23,tie,流行乐,于佳露,2,Part4,清晰度,无差别
+Clarity,22,23,win,流行乐,刘奕杉,2,Part9,清晰度,A
+Clarity,22,23,lose,流行乐,刘晔瞳,2,Part9,清晰度,B
+Clarity,22,23,win,流行乐,周怡贝,2,Part4,清晰度,A
+Clarity,22,23,lose,流行乐,夏培峰,2,Part4,清晰度,B
+Clarity,22,23,lose,流行乐,姜笑,2,Part9,清晰度,B
+Clarity,22,23,win,流行乐,张一涵,2,Part4,清晰度,A
+Clarity,22,23,tie,流行乐,张懋,2,Part4,清晰度,无差
+Clarity,22,23,win,流行乐,曹竞文,2,Part4,清晰度,A
+Clarity,22,23,win,流行乐,李奕葳,2,Part9,清晰度,A
+Clarity,22,23,lose,流行乐,杨梓彤,2,Part9,清晰度,B
+Clarity,22,23,lose,流行乐,杨霡齐,2,Part4,清晰度,B
+Clarity,22,23,win,流行乐,王金钰,2,Part9,清晰度,A
+Clarity,22,23,lose,流行乐,秦嘉惠,2,Part9,清晰度,B
+Clarity,22,23,tie,流行乐,胡源铭,2,Part9,清晰度,无差
+Clarity,22,23,tie,流行乐,苏品睿,2,Part4,清晰度,无差
+Clarity,22,23,lose,流行乐,赵洋逸,2,Part9,清晰度,B
+Clarity,22,23,win,流行乐,陈苏琦,2,Part9,清晰度,a
+Spectral Balance,20,21,win,流行乐,于佳露,1,Part3,频谱均衡,A
+Spectral Balance,20,21,lose,流行乐,刘奕杉,1,Part8,频谱均衡,B
+Spectral Balance,20,21,win,流行乐,刘晔瞳,1,Part8,频谱均衡,A
+Spectral Balance,20,21,win,流行乐,周怡贝,1,Part3,频谱均衡,A
+Spectral Balance,20,21,lose,流行乐,夏培峰,1,Part3,频谱均衡,B
+Spectral Balance,20,21,win,流行乐,姜笑,1,Part8,频谱均衡,A
+Spectral Balance,20,21,tie,流行乐,张一涵,1,Part3,频谱均衡,无差别
+Spectral Balance,20,21,tie,流行乐,张懋,1,Part3,频谱均衡,无差
+Spectral Balance,20,21,win,流行乐,曹竞文,1,Part3,频谱均衡,a
+Spectral Balance,20,21,lose,流行乐,李奕葳,1,Part8,频谱均衡,B
+Spectral Balance,20,21,lose,流行乐,杨梓彤,1,Part8,频谱均衡,B
+Spectral Balance,20,21,win,流行乐,杨霡齐,1,Part3,频谱均衡,A
+Spectral Balance,20,21,win,流行乐,王金钰,1,Part8,频谱均衡,A
+Spectral Balance,20,21,tie,流行乐,秦嘉惠,1,Part8,频谱均衡,无差别
+Spectral Balance,20,21,tie,流行乐,胡源铭,1,Part8,频谱均衡,无差
+Spectral Balance,20,21,win,流行乐,苏品睿,1,Part3,频谱均衡,A
+Spectral Balance,20,21,win,流行乐,赵洋逸,1,Part8,频谱均衡,A
+Spectral Balance,20,21,lose,流行乐,陈苏琦,1,Part8,频谱均衡,b
+Spectral Balance,22,23,tie,流行乐,于佳露,2,Part4,频谱均衡,无差别
+Spectral Balance,22,23,win,流行乐,刘奕杉,2,Part9,频谱均衡,A
+Spectral Balance,22,23,lose,流行乐,刘晔瞳,2,Part9,频谱均衡,B
+Spectral Balance,22,23,lose,流行乐,周怡贝,2,Part4,频谱均衡,B
+Spectral Balance,22,23,win,流行乐,夏培峰,2,Part4,频谱均衡,A
+Spectral Balance,22,23,lose,流行乐,姜笑,2,Part9,频谱均衡,B
+Spectral Balance,22,23,tie,流行乐,张一涵,2,Part4,频谱均衡,无差别
+Spectral Balance,22,23,tie,流行乐,张懋,2,Part4,频谱均衡,无差
+Spectral Balance,22,23,tie,流行乐,曹竞文,2,Part4,频谱均衡,wu
+Spectral Balance,22,23,tie,流行乐,李奕葳,2,Part9,频谱均衡,无差
+Spectral Balance,22,23,win,流行乐,杨梓彤,2,Part9,频谱均衡,A
+Spectral Balance,22,23,lose,流行乐,杨霡齐,2,Part4,频谱均衡,B
+Spectral Balance,22,23,win,流行乐,王金钰,2,Part9,频谱均衡,A
+Spectral Balance,22,23,tie,流行乐,秦嘉惠,2,Part9,频谱均衡,无差别
+Spectral Balance,22,23,tie,流行乐,胡源铭,2,Part9,频谱均衡,无差
+Spectral Balance,22,23,tie,流行乐,苏品睿,2,Part4,频谱均衡,无差
+Spectral Balance,22,23,lose,流行乐,赵洋逸,2,Part9,频谱均衡,B
+Spectral Balance,22,23,lose,流行乐,陈苏琦,2,Part9,频谱均衡,b
+Localization Precision,20,21,win,流行乐,于佳露,1,Part3,定位精准度,A
+Localization Precision,20,21,lose,流行乐,刘奕杉,1,Part8,定位精准度,B
+Localization Precision,20,21,lose,流行乐,刘晔瞳,1,Part8,定位精准度,B
+Localization Precision,20,21,win,流行乐,周怡贝,1,Part3,定位精准度,A
+Localization Precision,20,21,win,流行乐,夏培峰,1,Part3,定位精准度,A
+Localization Precision,20,21,win,流行乐,姜笑,1,Part8,定位精准度,A
+Localization Precision,20,21,lose,流行乐,张一涵,1,Part3,定位精准度,B
+Localization Precision,20,21,lose,流行乐,张懋,1,Part3,定位精准度,B
+Localization Precision,20,21,lose,流行乐,曹竞文,1,Part3,定位精准度,B
+Localization Precision,20,21,lose,流行乐,李奕葳,1,Part8,定位精准度,B
+Localization Precision,20,21,lose,流行乐,杨梓彤,1,Part8,定位精准度,B
+Localization Precision,20,21,win,流行乐,杨霡齐,1,Part3,定位精准度,A
+Localization Precision,20,21,win,流行乐,王金钰,1,Part8,定位精准度,A
+Localization Precision,20,21,lose,流行乐,秦嘉惠,1,Part8,定位精准度,B
+Localization Precision,20,21,lose,流行乐,胡源铭,1,Part8,定位精准度,B
+Localization Precision,20,21,lose,流行乐,苏品睿,1,Part3,定位精准度,B
+Localization Precision,20,21,lose,流行乐,赵洋逸,1,Part8,定位精准度,B
+Localization Precision,20,21,win,流行乐,陈苏琦,1,Part8,定位精准度,a
+Localization Precision,22,23,lose,流行乐,于佳露,2,Part4,定位精准度,B
+Localization Precision,22,23,lose,流行乐,刘奕杉,2,Part9,定位精准度,B
+Localization Precision,22,23,lose,流行乐,刘晔瞳,2,Part9,定位精准度,B
+Localization Precision,22,23,lose,流行乐,周怡贝,2,Part4,定位精准度,B
+Localization Precision,22,23,lose,流行乐,夏培峰,2,Part4,定位精准度,B
+Localization Precision,22,23,lose,流行乐,姜笑,2,Part9,定位精准度,B
+Localization Precision,22,23,win,流行乐,张一涵,2,Part4,定位精准度,A
+Localization Precision,22,23,lose,流行乐,张懋,2,Part4,定位精准度,B
+Localization Precision,22,23,lose,流行乐,曹竞文,2,Part4,定位精准度,B
+Localization Precision,22,23,win,流行乐,李奕葳,2,Part9,定位精准度,A
+Localization Precision,22,23,lose,流行乐,杨梓彤,2,Part9,定位精准度,B
+Localization Precision,22,23,lose,流行乐,杨霡齐,2,Part4,定位精准度,B
+Localization Precision,22,23,win,流行乐,王金钰,2,Part9,定位精准度,A
+Localization Precision,22,23,lose,流行乐,秦嘉惠,2,Part9,定位精准度,B
+Localization Precision,22,23,tie,流行乐,胡源铭,2,Part9,定位精准度,无差
+Localization Precision,22,23,lose,流行乐,苏品睿,2,Part4,定位精准度,B
+Localization Precision,22,23,lose,流行乐,赵洋逸,2,Part9,定位精准度,B
+Localization Precision,22,23,lose,流行乐,陈苏琦,2,Part9,定位精准度,b
+Source Width,20,21,win,流行乐,于佳露,1,Part3,声源宽度,A
+Source Width,20,21,lose,流行乐,刘奕杉,1,Part8,声源宽度,B
+Source Width,20,21,lose,流行乐,刘晔瞳,1,Part8,声源宽度,B
+Source Width,20,21,tie,流行乐,周怡贝,1,Part3,声源宽度,无差别
+Source Width,20,21,win,流行乐,夏培峰,1,Part3,声源宽度,A
+Source Width,20,21,win,流行乐,姜笑,1,Part8,声源宽度,A
+Source Width,20,21,lose,流行乐,张一涵,1,Part3,声源宽度,B
+Source Width,20,21,win,流行乐,张懋,1,Part3,声源宽度,A
+Source Width,20,21,lose,流行乐,曹竞文,1,Part3,声源宽度,B
+Source Width,20,21,lose,流行乐,李奕葳,1,Part8,声源宽度,B
+Source Width,20,21,win,流行乐,杨梓彤,1,Part8,声源宽度,A
+Source Width,20,21,lose,流行乐,杨霡齐,1,Part3,声源宽度,B
+Source Width,20,21,lose,流行乐,王金钰,1,Part8,声源宽度,B
+Source Width,20,21,win,流行乐,秦嘉惠,1,Part8,声源宽度,A
+Source Width,20,21,lose,流行乐,胡源铭,1,Part8,声源宽度,B
+Source Width,20,21,tie,流行乐,苏品睿,1,Part3,声源宽度,无差
+Source Width,20,21,lose,流行乐,赵洋逸,1,Part8,声源宽度,B
+Source Width,20,21,win,流行乐,陈苏琦,1,Part8,声源宽度,a
+Source Width,22,23,lose,流行乐,于佳露,2,Part4,声源宽度,B
+Source Width,22,23,win,流行乐,刘奕杉,2,Part9,声源宽度,A
+Source Width,22,23,lose,流行乐,刘晔瞳,2,Part9,声源宽度,B
+Source Width,22,23,lose,流行乐,周怡贝,2,Part4,声源宽度,B
+Source Width,22,23,lose,流行乐,夏培峰,2,Part4,声源宽度,B
+Source Width,22,23,win,流行乐,姜笑,2,Part9,声源宽度,A
+Source Width,22,23,tie,流行乐,张一涵,2,Part4,声源宽度,无差别
+Source Width,22,23,lose,流行乐,张懋,2,Part4,声源宽度,B
+Source Width,22,23,win,流行乐,曹竞文,2,Part4,声源宽度,A
+Source Width,22,23,tie,流行乐,李奕葳,2,Part9,声源宽度,无差
+Source Width,22,23,lose,流行乐,杨梓彤,2,Part9,声源宽度,B
+Source Width,22,23,win,流行乐,杨霡齐,2,Part4,声源宽度,A
+Source Width,22,23,lose,流行乐,王金钰,2,Part9,声源宽度,B
+Source Width,22,23,lose,流行乐,秦嘉惠,2,Part9,声源宽度,B
+Source Width,22,23,lose,流行乐,胡源铭,2,Part9,声源宽度,B
+Source Width,22,23,lose,流行乐,苏品睿,2,Part4,声源宽度,B
+Source Width,22,23,lose,流行乐,赵洋逸,2,Part9,声源宽度,B
+Source Width,22,23,win,流行乐,陈苏琦,2,Part9,声源宽度,a
+Source Depth,20,21,lose,流行乐,于佳露,1,Part3,声源深度,B
+Source Depth,20,21,lose,流行乐,刘奕杉,1,Part8,声源深度,B
+Source Depth,20,21,lose,流行乐,刘晔瞳,1,Part8,声源深度,B
+Source Depth,20,21,lose,流行乐,周怡贝,1,Part3,声源深度,B
+Source Depth,20,21,win,流行乐,夏培峰,1,Part3,声源深度,A
+Source Depth,20,21,lose,流行乐,姜笑,1,Part8,声源深度,B
+Source Depth,20,21,lose,流行乐,张一涵,1,Part3,声源深度,B
+Source Depth,20,21,win,流行乐,张懋,1,Part3,声源深度,A
+Source Depth,20,21,lose,流行乐,曹竞文,1,Part3,声源深度,B
+Source Depth,20,21,tie,流行乐,李奕葳,1,Part8,声源深度,无差
+Source Depth,20,21,win,流行乐,杨梓彤,1,Part8,声源深度,A
+Source Depth,20,21,lose,流行乐,杨霡齐,1,Part3,声源深度,B
+Source Depth,20,21,lose,流行乐,王金钰,1,Part8,声源深度,B
+Source Depth,20,21,lose,流行乐,秦嘉惠,1,Part8,声源深度,B
+Source Depth,20,21,tie,流行乐,胡源铭,1,Part8,声源深度,无差
+Source Depth,20,21,lose,流行乐,苏品睿,1,Part3,声源深度,B
+Source Depth,20,21,win,流行乐,赵洋逸,1,Part8,声源深度,A
+Source Depth,20,21,lose,流行乐,陈苏琦,1,Part8,声源深度,b
+Source Depth,22,23,lose,流行乐,于佳露,2,Part4,声源深度,B
+Source Depth,22,23,lose,流行乐,刘奕杉,2,Part9,声源深度,B
+Source Depth,22,23,lose,流行乐,刘晔瞳,2,Part9,声源深度,B
+Source Depth,22,23,lose,流行乐,周怡贝,2,Part4,声源深度,B
+Source Depth,22,23,tie,流行乐,夏培峰,2,Part4,声源深度,无差别
+Source Depth,22,23,lose,流行乐,姜笑,2,Part9,声源深度,B
+Source Depth,22,23,win,流行乐,张一涵,2,Part4,声源深度,A
+Source Depth,22,23,lose,流行乐,张懋,2,Part4,声源深度,B
+Source Depth,22,23,win,流行乐,曹竞文,2,Part4,声源深度,A
+Source Depth,22,23,tie,流行乐,李奕葳,2,Part9,声源深度,无差
+Source Depth,22,23,lose,流行乐,杨梓彤,2,Part9,声源深度,B
+Source Depth,22,23,lose,流行乐,杨霡齐,2,Part4,声源深度,B
+Source Depth,22,23,lose,流行乐,王金钰,2,Part9,声源深度,B
+Source Depth,22,23,win,流行乐,秦嘉惠,2,Part9,声源深度,A
+Source Depth,22,23,tie,流行乐,胡源铭,2,Part9,声源深度,无差
+Source Depth,22,23,lose,流行乐,苏品睿,2,Part4,声源深度,B
+Source Depth,22,23,win,流行乐,赵洋逸,2,Part9,声源深度,A
+Source Depth,22,23,lose,流行乐,陈苏琦,2,Part9,声源深度,b
+Envelopment/Immersion,20,21,lose,流行乐,于佳露,1,Part3,沉浸感,B
+Envelopment/Immersion,20,21,lose,流行乐,刘奕杉,1,Part8,沉浸感,B
+Envelopment/Immersion,20,21,lose,流行乐,刘晔瞳,1,Part8,沉浸感,B
+Envelopment/Immersion,20,21,win,流行乐,周怡贝,1,Part3,沉浸感,A
+Envelopment/Immersion,20,21,lose,流行乐,夏培峰,1,Part3,沉浸感,B
+Envelopment/Immersion,20,21,lose,流行乐,姜笑,1,Part8,沉浸感,B
+Envelopment/Immersion,20,21,lose,流行乐,张一涵,1,Part3,沉浸感,B
+Envelopment/Immersion,20,21,lose,流行乐,张懋,1,Part3,沉浸感,B
+Envelopment/Immersion,20,21,lose,流行乐,曹竞文,1,Part3,沉浸感,B
+Envelopment/Immersion,20,21,lose,流行乐,李奕葳,1,Part8,沉浸感,B
+Envelopment/Immersion,20,21,lose,流行乐,杨梓彤,1,Part8,沉浸感,B
+Envelopment/Immersion,20,21,win,流行乐,杨霡齐,1,Part3,沉浸感,A
+Envelopment/Immersion,20,21,lose,流行乐,王金钰,1,Part8,沉浸感,B
+Envelopment/Immersion,20,21,lose,流行乐,秦嘉惠,1,Part8,沉浸感,B
+Envelopment/Immersion,20,21,lose,流行乐,胡源铭,1,Part8,沉浸感,B
+Envelopment/Immersion,20,21,win,流行乐,苏品睿,1,Part3,沉浸感,A
+Envelopment/Immersion,20,21,win,流行乐,赵洋逸,1,Part8,沉浸感,A
+Envelopment/Immersion,20,21,lose,流行乐,陈苏琦,1,Part8,沉浸感,b
+Envelopment/Immersion,22,23,win,流行乐,于佳露,2,Part4,沉浸感,A
+Envelopment/Immersion,22,23,lose,流行乐,刘奕杉,2,Part9,沉浸感,B
+Envelopment/Immersion,22,23,lose,流行乐,刘晔瞳,2,Part9,沉浸感,B
+Envelopment/Immersion,22,23,lose,流行乐,周怡贝,2,Part4,沉浸感,B
+Envelopment/Immersion,22,23,lose,流行乐,夏培峰,2,Part4,沉浸感,B
+Envelopment/Immersion,22,23,lose,流行乐,姜笑,2,Part9,沉浸感,B
+Envelopment/Immersion,22,23,win,流行乐,张一涵,2,Part4,沉浸感,A
+Envelopment/Immersion,22,23,lose,流行乐,张懋,2,Part4,沉浸感,B
+Envelopment/Immersion,22,23,win,流行乐,曹竞文,2,Part4,沉浸感,A
+Envelopment/Immersion,22,23,win,流行乐,李奕葳,2,Part9,沉浸感,A
+Envelopment/Immersion,22,23,win,流行乐,杨梓彤,2,Part9,沉浸感,A
+Envelopment/Immersion,22,23,lose,流行乐,杨霡齐,2,Part4,沉浸感,B
+Envelopment/Immersion,22,23,win,流行乐,王金钰,2,Part9,沉浸感,A
+Envelopment/Immersion,22,23,win,流行乐,秦嘉惠,2,Part9,沉浸感,A
+Envelopment/Immersion,22,23,win,流行乐,胡源铭,2,Part9,沉浸感,A
+Envelopment/Immersion,22,23,lose,流行乐,苏品睿,2,Part4,沉浸感,B
+Envelopment/Immersion,22,23,lose,流行乐,赵洋逸,2,Part9,沉浸感,B
+Envelopment/Immersion,22,23,lose,流行乐,陈苏琦,2,Part9,沉浸感,b
+Externalization,20,21,win,流行乐,于佳露,1,Part3,声音外化感,A
+Externalization,20,21,lose,流行乐,刘奕杉,1,Part8,声音外化感,B
+Externalization,20,21,lose,流行乐,刘晔瞳,1,Part8,声音外化感,B
+Externalization,20,21,lose,流行乐,周怡贝,1,Part3,声音外化感,B
+Externalization,20,21,win,流行乐,夏培峰,1,Part3,声音外化感,A
+Externalization,20,21,win,流行乐,姜笑,1,Part8,声音外化感,A
+Externalization,20,21,tie,流行乐,张一涵,1,Part3,声音外化感,无差别
+Externalization,20,21,lose,流行乐,张懋,1,Part3,声音外化感,B
+Externalization,20,21,lose,流行乐,曹竞文,1,Part3,声音外化感,B
+Externalization,20,21,lose,流行乐,李奕葳,1,Part8,声音外化感,B
+Externalization,20,21,lose,流行乐,杨梓彤,1,Part8,声音外化感,B
+Externalization,20,21,lose,流行乐,杨霡齐,1,Part3,声音外化感,B
+Externalization,20,21,win,流行乐,王金钰,1,Part8,声音外化感,A
+Externalization,20,21,win,流行乐,秦嘉惠,1,Part8,声音外化感,A
+Externalization,20,21,lose,流行乐,胡源铭,1,Part8,声音外化感,B
+Externalization,20,21,tie,流行乐,苏品睿,1,Part3,声音外化感,无差
+Externalization,20,21,lose,流行乐,赵洋逸,1,Part8,声音外化感,B
+Externalization,20,21,win,流行乐,陈苏琦,1,Part8,声音外化感,a
+Externalization,22,23,lose,流行乐,于佳露,2,Part4,声音外化感,B
+Externalization,22,23,lose,流行乐,刘奕杉,2,Part9,声音外化感,B
+Externalization,22,23,lose,流行乐,刘晔瞳,2,Part9,声音外化感,B
+Externalization,22,23,lose,流行乐,周怡贝,2,Part4,声音外化感,B
+Externalization,22,23,lose,流行乐,夏培峰,2,Part4,声音外化感,B
+Externalization,22,23,lose,流行乐,姜笑,2,Part9,声音外化感,B
+Externalization,22,23,win,流行乐,张一涵,2,Part4,声音外化感,A
+Externalization,22,23,tie,流行乐,张懋,2,Part4,声音外化感,无差
+Externalization,22,23,win,流行乐,曹竞文,2,Part4,声音外化感,A
+Externalization,22,23,win,流行乐,李奕葳,2,Part9,声音外化感,A
+Externalization,22,23,win,流行乐,杨梓彤,2,Part9,声音外化感,A
+Externalization,22,23,win,流行乐,杨霡齐,2,Part4,声音外化感,A
+Externalization,22,23,lose,流行乐,王金钰,2,Part9,声音外化感,B
+Externalization,22,23,win,流行乐,秦嘉惠,2,Part9,声音外化感,A
+Externalization,22,23,tie,流行乐,胡源铭,2,Part9,声音外化感,无差
+Externalization,22,23,lose,流行乐,苏品睿,2,Part4,声音外化感,B
+Externalization,22,23,lose,流行乐,赵洋逸,2,Part9,声音外化感,B
+Externalization,22,23,lose,流行乐,陈苏琦,2,Part9,声音外化感,b
+Reverberation Quality,20,21,win,流行乐,于佳露,1,Part3,混响声质量,A
+Reverberation Quality,20,21,win,流行乐,刘奕杉,1,Part8,混响声质量,A
+Reverberation Quality,20,21,lose,流行乐,刘晔瞳,1,Part8,混响声质量,B
+Reverberation Quality,20,21,win,流行乐,周怡贝,1,Part3,混响声质量,A
+Reverberation Quality,20,21,lose,流行乐,夏培峰,1,Part3,混响声质量,B
+Reverberation Quality,20,21,win,流行乐,姜笑,1,Part8,混响声质量,A
+Reverberation Quality,20,21,lose,流行乐,张一涵,1,Part3,混响声质量,B
+Reverberation Quality,20,21,lose,流行乐,张懋,1,Part3,混响声质量,B
+Reverberation Quality,20,21,lose,流行乐,曹竞文,1,Part3,混响声质量,b
+Reverberation Quality,20,21,lose,流行乐,李奕葳,1,Part8,混响声质量,B
+Reverberation Quality,20,21,lose,流行乐,杨梓彤,1,Part8,混响声质量,B
+Reverberation Quality,20,21,win,流行乐,杨霡齐,1,Part3,混响声质量,A
+Reverberation Quality,20,21,lose,流行乐,王金钰,1,Part8,混响声质量,B
+Reverberation Quality,20,21,win,流行乐,秦嘉惠,1,Part8,混响声质量,A
+Reverberation Quality,20,21,tie,流行乐,胡源铭,1,Part8,混响声质量,无差
+Reverberation Quality,20,21,win,流行乐,苏品睿,1,Part3,混响声质量,A
+Reverberation Quality,20,21,tie,流行乐,赵洋逸,1,Part8,混响声质量,无差
+Reverberation Quality,20,21,lose,流行乐,陈苏琦,1,Part8,混响声质量,b
+Reverberation Quality,22,23,lose,流行乐,于佳露,2,Part4,混响声质量,B
+Reverberation Quality,22,23,win,流行乐,刘奕杉,2,Part9,混响声质量,A
+Reverberation Quality,22,23,lose,流行乐,刘晔瞳,2,Part9,混响声质量,B
+Reverberation Quality,22,23,lose,流行乐,周怡贝,2,Part4,混响声质量,B
+Reverberation Quality,22,23,win,流行乐,夏培峰,2,Part4,混响声质量,A
+Reverberation Quality,22,23,lose,流行乐,姜笑,2,Part9,混响声质量,B
+Reverberation Quality,22,23,lose,流行乐,张一涵,2,Part4,混响声质量,B
+Reverberation Quality,22,23,lose,流行乐,张懋,2,Part4,混响声质量,B
+Reverberation Quality,22,23,win,流行乐,曹竞文,2,Part4,混响声质量,A
+Reverberation Quality,22,23,win,流行乐,李奕葳,2,Part9,混响声质量,A
+Reverberation Quality,22,23,win,流行乐,杨梓彤,2,Part9,混响声质量,A
+Reverberation Quality,22,23,lose,流行乐,杨霡齐,2,Part4,混响声质量,B
+Reverberation Quality,22,23,win,流行乐,王金钰,2,Part9,混响声质量,A
+Reverberation Quality,22,23,lose,流行乐,秦嘉惠,2,Part9,混响声质量,B
+Reverberation Quality,22,23,win,流行乐,胡源铭,2,Part9,混响声质量,A
+Reverberation Quality,22,23,tie,流行乐,苏品睿,2,Part4,混响声质量,无差
+Reverberation Quality,22,23,tie,流行乐,赵洋逸,2,Part9,混响声质量,无差
+Reverberation Quality,22,23,lose,流行乐,陈苏琦,2,Part9,混响声质量,b
+Spatial Depth,20,21,lose,流行乐,于佳露,1,Part3,混响声能量,B
+Spatial Depth,20,21,win,流行乐,刘奕杉,1,Part8,混响声能量,A
+Spatial Depth,20,21,lose,流行乐,刘晔瞳,1,Part8,混响声能量,B
+Spatial Depth,20,21,lose,流行乐,周怡贝,1,Part3,混响声能量,B
+Spatial Depth,20,21,win,流行乐,夏培峰,1,Part3,混响声能量,A
+Spatial Depth,20,21,win,流行乐,姜笑,1,Part8,混响声能量,A
+Spatial Depth,20,21,tie,流行乐,张一涵,1,Part3,混响声能量,无差别
+Spatial Depth,20,21,lose,流行乐,张懋,1,Part3,混响声能量,B
+Spatial Depth,20,21,lose,流行乐,曹竞文,1,Part3,混响声能量,b
+Spatial Depth,20,21,tie,流行乐,李奕葳,1,Part8,混响声能量,无差
+Spatial Depth,20,21,lose,流行乐,杨梓彤,1,Part8,混响声能量,B
+Spatial Depth,20,21,win,流行乐,杨霡齐,1,Part3,混响声能量,A
+Spatial Depth,20,21,lose,流行乐,王金钰,1,Part8,混响声能量,B
+Spatial Depth,20,21,win,流行乐,秦嘉惠,1,Part8,混响声能量,A
+Spatial Depth,20,21,win,流行乐,胡源铭,1,Part8,混响声能量,A
+Spatial Depth,20,21,win,流行乐,苏品睿,1,Part3,混响声能量,A
+Spatial Depth,20,21,lose,流行乐,赵洋逸,1,Part8,混响声能量,B
+Spatial Depth,20,21,lose,流行乐,陈苏琦,1,Part8,混响声能量,b
+Spatial Depth,22,23,lose,流行乐,于佳露,2,Part4,混响声能量,B
+Spatial Depth,22,23,lose,流行乐,刘奕杉,2,Part9,混响声能量,B
+Spatial Depth,22,23,lose,流行乐,刘晔瞳,2,Part9,混响声能量,B
+Spatial Depth,22,23,lose,流行乐,周怡贝,2,Part4,混响声能量,B
+Spatial Depth,22,23,win,流行乐,夏培峰,2,Part4,混响声能量,A
+Spatial Depth,22,23,lose,流行乐,姜笑,2,Part9,混响声能量,B
+Spatial Depth,22,23,win,流行乐,张一涵,2,Part4,混响声能量,A
+Spatial Depth,22,23,lose,流行乐,张懋,2,Part4,混响声能量,B
+Spatial Depth,22,23,win,流行乐,曹竞文,2,Part4,混响声能量,A
+Spatial Depth,22,23,tie,流行乐,李奕葳,2,Part9,混响声能量,无差
+Spatial Depth,22,23,win,流行乐,杨梓彤,2,Part9,混响声能量,A
+Spatial Depth,22,23,lose,流行乐,杨霡齐,2,Part4,混响声能量,B
+Spatial Depth,22,23,lose,流行乐,王金钰,2,Part9,混响声能量,B
+Spatial Depth,22,23,win,流行乐,秦嘉惠,2,Part9,混响声能量,A
+Spatial Depth,22,23,win,流行乐,胡源铭,2,Part9,混响声能量,A
+Spatial Depth,22,23,tie,流行乐,苏品睿,2,Part4,混响声能量,无差
+Spatial Depth,22,23,lose,流行乐,赵洋逸,2,Part9,混响声能量,B
+Spatial Depth,22,23,lose,流行乐,陈苏琦,2,Part9,混响声能量,b

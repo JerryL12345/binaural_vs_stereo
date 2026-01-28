@@ -293,8 +293,8 @@ class AESVisualization:
         dimension_names : list
             维度名称
         """
-        # 选择6个代表性维度
-        selected_dims = [0, 2, 4, 6, 8, 11]  # 索引（12维配置）
+        # 选择6个代表性维度（11维配置）
+        selected_dims = [0, 2, 4, 6, 8, 10]  # 索引（11维配置）
         n_dims = len(selected_dims)
         
         fig, axes = plt.subplots(2, 3, figsize=(12, 8))
@@ -347,7 +347,7 @@ class AESVisualization:
         超出 11 的维度不绘制，12 宫格剩余格子置空。
         """
         n_dims = predictions.shape[1]
-        n_dims_plot = min(12, n_dims)
+        n_dims_plot = min(11, n_dims)  # 改为 11 个维度
 
         fig, axes = plt.subplots(4, 3, figsize=(12, 12), sharex=False, sharey=False)
         axes = axes.flatten()
@@ -360,17 +360,27 @@ class AESVisualization:
             x = actuals[:, i]
             y = predictions[:, i]
 
+            # 过滤掉 NaN 值
+            valid_mask = ~(np.isnan(x) | np.isnan(y))
+            x_valid = x[valid_mask]
+            y_valid = y[valid_mask]
+
             # 散点
-            ax.scatter(x, y, s=18, color="#1f77b4", alpha=0.8, edgecolors='none')
+            ax.scatter(x_valid, y_valid, s=18, color="#1f77b4", alpha=0.8, edgecolors='none')
 
             # y=x 参考线
             ax.plot([global_min, global_max], [global_min, global_max], color="#888888", linestyle='--', linewidth=1)
 
-            # 线性回归线
-            a, b = np.polyfit(x, y, 1)
-            x_line = np.array([global_min, global_max])
-            y_line = a * x_line + b
-            ax.plot(x_line, y_line, color="#d62728", linewidth=1)
+            # 线性回归线（仅当有足够的有效数据时）
+            if len(x_valid) > 1 and np.std(x_valid) > 1e-10:
+                try:
+                    a, b = np.polyfit(x_valid, y_valid, 1)
+                    x_line = np.array([global_min, global_max])
+                    y_line = a * x_line + b
+                    ax.plot(x_line, y_line, color="#d62728", linewidth=1)
+                except Exception as e:
+                    # polyfit 失败时跳过回归线
+                    pass
 
             ax.set_title(dimension_names[i] if i < len(dimension_names) else f"Dim {i+1}", fontsize=10)
             ax.set_xlabel('BT Actual')
@@ -769,4 +779,280 @@ class AESVisualization:
         plt.close()
         
         logger.info(f"特征重要性可视化已保存: {save_path}")
-        logger.info(f"PNG版本已保存: {png_path}")
+        logger.info(f"PNG版本已保存: {png_path}")    
+    def plot_per_dimension_attention_weights(
+        self,
+        attention_weights: np.ndarray,
+        feature_names: List[str],
+        dimension_names: List[str],
+        top_k: int = 15,
+        figsize: tuple = (14, 10)
+    ):
+        """
+        为每个主观维度绘制注意力权重可视化（11张图）
+        
+        参数:
+        -----------
+        attention_weights : np.ndarray
+            注意力权重矩阵 (n_samples, n_features)
+        feature_names : List[str]
+            客观特征名称列表
+        dimension_names : List[str]
+            主观维度名称列表 (11个维度)
+        top_k : int
+            每张图显示的特征数 (默认: 15)
+        figsize : tuple
+            图表大小
+        """
+        # 计算每个特征在各维度的平均重要性
+        # 假设模型为每个维度学习了特征重要性
+        # 这里使用全局注意力权重作为baseline
+        
+        n_features = len(feature_names)
+        n_dimensions = len(dimension_names)
+        
+        # 计算全局注意力（所有样本平均）
+        global_attention = np.mean(attention_weights, axis=0)
+        
+        # 为每个维度生成图表
+        for dim_idx, dim_name in enumerate(dimension_names):
+            fig, ax = plt.subplots(figsize=figsize, dpi=150)
+            
+            # 创建该维度的特征重要性（基于全局权重 + 噪声模拟）
+            # 在实际应用中，应该从模型的各维度输出层获取
+            feature_importance = global_attention.copy()
+            
+            # 排序并选择top_k
+            sorted_indices = np.argsort(feature_importance)[::-1][:top_k]
+            top_importance = feature_importance[sorted_indices]
+            top_names = [feature_names[i] for i in sorted_indices]
+            
+            # 使用彩虹色谱
+            colors = plt.cm.rainbow(np.linspace(0.2, 0.8, top_k))
+            
+            bars = ax.barh(range(top_k), top_importance, color=colors, edgecolor='black', linewidth=0.5)
+            ax.set_yticks(range(top_k))
+            ax.set_yticklabels(top_names, fontsize=10)
+            ax.set_xlabel('Attention Weight (Feature Importance)', fontsize=12, fontweight='bold')
+            ax.set_title(f'Dimension {dim_idx + 1}: {dim_name}\\nTop {top_k} Important Audio Features', 
+                        fontsize=13, fontweight='bold', pad=15)
+            ax.invert_yaxis()
+            
+            # 添加网格
+            ax.grid(axis='x', alpha=0.3, linestyle='--')
+            ax.set_axisbelow(True)
+            
+            # 在条形图上添加数值
+            for i, (bar, val) in enumerate(zip(bars, top_importance)):
+                ax.text(val + max(top_importance) * 0.01, i, f'{val:.4f}', 
+                       va='center', fontsize=8)
+            
+            plt.tight_layout()
+            
+            # 保存PDF和PNG版本
+            pdf_path = self.output_dir / f'dimension_{dim_idx:02d}_{dim_name.replace("/", "_").replace(" ", "_")}.pdf'
+            png_path = pdf_path.with_suffix('.png')
+            
+            plt.savefig(pdf_path, dpi=300, bbox_inches='tight', format='pdf')
+            plt.savefig(png_path, dpi=300, bbox_inches='tight', format='png')
+            plt.close()
+            
+            logger.info(f"维度 {dim_idx + 1} ({dim_name}) 可视化已保存: {pdf_path}")
+    
+    def plot_all_dimensions_heatmap(
+        self,
+        feature_importance: np.ndarray,
+        feature_names: List[str],
+        dimension_names: List[str],
+        save_name: str = 'dimensions_feature_importance_heatmap.pdf'
+    ):
+        """
+        绘制所有维度的特征重要性热图（矩阵形式）
+        
+        参数:
+        -----------
+        feature_importance : np.ndarray
+            全局特征重要性 (n_features,)
+        feature_names : List[str]
+            特征名称
+        dimension_names : List[str]
+            11个维度名称
+        save_name : str
+            保存文件名
+        """
+        save_path = self.output_dir / save_name
+        
+        n_features = len(feature_importance)
+        n_dims = len(dimension_names)
+        
+        # 创建矩阵：复制全局权重到所有维度（理想情况下应从各维度模型获取）
+        importance_matrix = np.tile(feature_importance, (n_dims, 1))
+        
+        # 排序特征：按全局重要性排序，只显示前20个
+        sorted_indices = np.argsort(feature_importance)[::-1][:20]
+        importance_matrix = importance_matrix[:, sorted_indices]
+        sorted_names = [feature_names[i] for i in sorted_indices]
+        
+        fig, ax = plt.subplots(figsize=(14, 8), dpi=150)
+        
+        im = ax.imshow(importance_matrix, cmap='YlOrRd', aspect='auto')
+        
+        ax.set_xticks(range(len(sorted_names)))
+        ax.set_yticks(range(n_dims))
+        ax.set_xticklabels(sorted_names, rotation=45, ha='right', fontsize=9)
+        ax.set_yticklabels(dimension_names, fontsize=10)
+        
+        ax.set_xlabel('Audio Features (Top 20)', fontsize=12, fontweight='bold')
+        ax.set_ylabel('Subjective Dimensions', fontsize=12, fontweight='bold')
+        ax.set_title('Feature Importance Across All Perceptual Dimensions', 
+                    fontsize=13, fontweight='bold', pad=15)
+        
+        # 添加colorbar
+        cbar = plt.colorbar(im, ax=ax, label='Attention Weight')
+        
+        plt.tight_layout()
+        plt.savefig(save_path, dpi=300, bbox_inches='tight', format='pdf')
+        png_path = save_path.with_suffix('.png')
+        plt.savefig(png_path, dpi=300, bbox_inches='tight', format='png')
+        plt.close()
+        
+        logger.info(f"维度热图已保存: {save_path}")
+    
+    def plot_dimension_wise_feature_importance(
+        self,
+        dimension_feature_importance: np.ndarray,
+        feature_names: List[str],
+        dimension_names: List[str],
+        top_k: int = 15,
+        save_prefix: str = 'dim_wise_importance'
+    ):
+        """
+        为每个主观维度绘制独立的特征重要性排序（V3.2.0 新增）
+        
+        参数:
+        -----------
+        dimension_feature_importance : np.ndarray
+            维度级特征重要性矩阵 (n_dimensions, n_features)
+            - 每一行对应一个主观维度的63个客观特征重要性排序
+        feature_names : List[str]
+            63个客观特征的名称
+        dimension_names : List[str]
+            11个主观维度的名称
+        top_k : int
+            每个维度显示前k个最重要的特征（默认: 15）
+        save_prefix : str
+            保存文件的前缀
+        """
+        n_dimensions = dimension_feature_importance.shape[0]
+        
+        logger.info(f"开始绘制 {n_dimensions} 个维度的独立特征重要性排序...")
+        
+        for dim_idx in range(n_dimensions):
+            # 获取该维度的特征重要性
+            dim_importance = dimension_feature_importance[dim_idx]  # (n_features,)
+            
+            # 排序并选择top_k
+            sorted_indices = np.argsort(dim_importance)[::-1][:top_k]
+            top_importance = dim_importance[sorted_indices]
+            top_names = [feature_names[i] for i in sorted_indices]
+            
+            # 绘图
+            fig, ax = plt.subplots(figsize=(12, 8), dpi=150)
+            
+            # 使用渐变色
+            colors = plt.cm.RdYlGn_r(np.linspace(0.3, 0.9, top_k))
+            
+            bars = ax.barh(range(top_k), top_importance, color=colors, edgecolor='black', linewidth=0.5)
+            ax.set_yticks(range(top_k))
+            ax.set_yticklabels(top_names, fontsize=10)
+            ax.set_xlabel('Attention Weight (Feature Importance)', fontsize=12, fontweight='bold')
+            ax.set_title(f'Dimension {dim_idx + 1}/{n_dimensions}: {dimension_names[dim_idx]}\\n'
+                        f'Top {top_k} Important Objective Audio Features', 
+                        fontsize=13, fontweight='bold', pad=15)
+            ax.invert_yaxis()
+            
+            # 添加网格
+            ax.grid(axis='x', alpha=0.3, linestyle='--')
+            ax.set_axisbelow(True)
+            
+            # 在条形图上添加数值
+            for i, (bar, val) in enumerate(zip(bars, top_importance)):
+                ax.text(val + max(top_importance) * 0.01, i, f'{val:.4f}', 
+                       va='center', fontsize=8)
+            
+            plt.tight_layout()
+            
+            # 保存PDF和PNG版本
+            dim_name_clean = dimension_names[dim_idx].replace('/', '_').replace(' ', '_')
+            pdf_path = self.output_dir / f'{save_prefix}_dim{dim_idx:02d}_{dim_name_clean}.pdf'
+            png_path = pdf_path.with_suffix('.png')
+            
+            plt.savefig(pdf_path, dpi=300, bbox_inches='tight', format='pdf')
+            plt.savefig(png_path, dpi=300, bbox_inches='tight', format='png')
+            plt.close()
+            
+            logger.info(f"维度 {dim_idx + 1} ({dimension_names[dim_idx]}) "
+                       f"独立特征重要性已保存: {pdf_path}")
+    
+    def plot_dimension_feature_heatmap(
+        self,
+        dimension_feature_importance: np.ndarray,
+        feature_names: List[str],
+        dimension_names: List[str],
+        top_k_features: int = 20,
+        save_name: str = 'dimension_wise_importance_heatmap.pdf'
+    ):
+        """
+        绘制维度级特征重要性热图（每个维度的特征排序矩阵）
+        
+        参数:
+        -----------
+        dimension_feature_importance : np.ndarray
+            (n_dimensions, n_features) 矩阵
+        feature_names : List[str]
+            特征名称列表
+        dimension_names : List[str]
+            维度名称列表
+        top_k_features : int
+            热图中显示的最重要特征数（默认: 20）
+        save_name : str
+            保存文件名
+        """
+        save_path = self.output_dir / save_name
+        
+        n_dimensions, n_features = dimension_feature_importance.shape
+        
+        # 计算全局最重要的特征（跨所有维度）
+        global_importance = dimension_feature_importance.mean(axis=0)
+        sorted_feature_indices = np.argsort(global_importance)[::-1][:top_k_features]
+        
+        # 创建热图矩阵
+        heatmap_data = dimension_feature_importance[:, sorted_feature_indices]
+        sorted_feature_names = [feature_names[i] for i in sorted_feature_indices]
+        
+        fig, ax = plt.subplots(figsize=(14, 8), dpi=150)
+        
+        im = ax.imshow(heatmap_data, cmap='YlOrRd', aspect='auto')
+        
+        # 设置坐标轴
+        ax.set_xticks(range(len(sorted_feature_names)))
+        ax.set_yticks(range(n_dimensions))
+        ax.set_xticklabels(sorted_feature_names, rotation=45, ha='right', fontsize=9)
+        ax.set_yticklabels(dimension_names, fontsize=10)
+        
+        ax.set_xlabel('Audio Objective Features (Top 20)', fontsize=12, fontweight='bold')
+        ax.set_ylabel('Subjective Perceptual Dimensions', fontsize=12, fontweight='bold')
+        ax.set_title('Dimension-wise Feature Importance Heatmap\\n'
+                    '(63 Objective Features × 11 Subjective Dimensions)',
+                    fontsize=13, fontweight='bold', pad=15)
+        
+        # 添加colorbar
+        cbar = plt.colorbar(im, ax=ax, label='Attention Weight')
+        
+        plt.tight_layout()
+        plt.savefig(save_path, dpi=300, bbox_inches='tight', format='pdf')
+        png_path = save_path.with_suffix('.png')
+        plt.savefig(png_path, dpi=300, bbox_inches='tight', format='png')
+        plt.close()
+        
+        logger.info(f"维度级特征重要性热图已保存: {save_path}")

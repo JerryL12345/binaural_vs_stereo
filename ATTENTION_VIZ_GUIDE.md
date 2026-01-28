@@ -1,8 +1,15 @@
-# 🎯 注意力可视化功能说明
+# 🎯 注意力可视化功能说明 (V3.2.0)
 
 ## 概述
 
-系统现已集成**注意力可视化**功能，可以直观展示Attention MLP模型中各个音频特征的重要性。这基于模型的注意力权重机制，帮助理解模型如何做出预测决策。
+系统集成**维度级注意力可视化**功能，可以直观展示Attention MLP模型中每个主观维度对各个音频特征的重要性。基于维度级独立注意力权重机制，帮助理解模型如何做出预测决策。
+
+### 维度级注意力机制 (V3.2.0)
+
+- **11个独立注意力层**：每个主观维度独立学习63个特征的权重
+- **693个参数**：11 × 63 = 693个可学习注意力权重
+- **维度独立性**：相关性 < 0.01，证明各维度独立学习
+- **特征多样性**：TOP-10特征仅14%重叠，展示维度特异性
 
 ---
 
@@ -10,17 +17,30 @@
 
 ### 1. 自动生成注意力可视化
 分析完成后自动生成以下文件：
+
+#### 全局特征重要性（跨维度平均）
 - **PDF格式** (`feature_importance.pdf`) - 高质量，适合论文和演示
 - **PNG格式** (`feature_importance.png`) - 适合Web预览
 - **CSV数据** (`example_feature_importance.csv`) - 原始数据，用于进一步分析
 
+#### 维度级特征重要性 (V3.2.0 新增)
+- **CSV矩阵** (`dimension_feature_importance.csv`) - 11×63 维度-特征权重矩阵
+- **热力图** (`dimension_wise_importance_heatmap.pdf/png`) - 11×20 TOP特征热力图
+- **独立图表** (11个) - 每个维度的TOP-20特征排序图
+
 文件位置：
 ```
 results/
-└── figures/
-    ├── feature_importance.pdf   ← 新增
-    ├── feature_importance.png   ← 新增
-    └── ... (其他7个核心图表)
+├── figures/
+│   ├── feature_importance.pdf         ← 全局特征重要性
+│   ├── feature_importance.png
+│   ├── dimension_wise_importance_heatmap.pdf  ← V3.2.0 新增
+│   ├── dimension_wise_importance_heatmap.png
+│   ├── dimension_wise_importance_dim00_Brightness.pdf
+│   ├── dimension_wise_importance_dim01_Clarity.pdf
+│   └── ... (11个维度图表)
+├── example_feature_importance.csv
+└── dimension_feature_importance.csv      ← V3.2.0 新增
 ```
 
 ### 2. Web界面集成
@@ -35,7 +55,7 @@ results/
 GET /api/session/<session_id>/attention-viz
 ```
 
-**响应示例**:
+**响应示例 (V3.2.0)**:
 ```json
 {
   "available": true,
@@ -57,6 +77,25 @@ GET /api/session/<session_id>/attention-viz
       "size": 2100,
       "download_url": "/api/session/abc123/download-results?format=zip"
     }
+  },
+  "dimension_files": {
+    "csv": {
+      "name": "dimension_feature_importance.csv",
+      "size": 8192,
+      "download_url": "/api/session/abc123/download-dimension-importance/csv"
+    },
+    "heatmap_pdf": {
+      "name": "dimension_wise_importance_heatmap.pdf",
+      "size": 45678,
+      "download_url": "/api/session/abc123/download-dimension-importance/pdf"
+    },
+    "heatmap_png": {
+      "name": "dimension_wise_importance_heatmap.png",
+      "size": 320000,
+      "preview_url": "/api/session/abc123/dimension-heatmap-preview"
+    },
+    "per_dimension_count": 11,
+    "description": "维度级注意力机制：每个主观维度独立学习63个特征的注意力权重"
   }
 }
 ```

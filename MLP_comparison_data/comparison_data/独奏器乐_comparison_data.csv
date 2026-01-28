@@ -1,0 +1,485 @@
+﻿dimension,sample_i,sample_j,result
+Brightness,0,1,lose
+Brightness,0,1,lose
+Brightness,0,1,lose
+Brightness,0,1,lose
+Brightness,0,1,lose
+Brightness,0,1,lose
+Brightness,0,1,lose
+Brightness,0,1,lose
+Brightness,0,1,lose
+Brightness,0,1,lose
+Brightness,0,1,tie
+Brightness,0,1,win
+Brightness,0,1,win
+Brightness,0,1,win
+Brightness,0,1,win
+Brightness,0,1,win
+Brightness,0,1,win
+Brightness,0,1,win
+Brightness,0,1,win
+Brightness,0,1,win
+Brightness,0,1,win
+Brightness,0,1,win
+Brightness,2,3,lose
+Brightness,2,3,lose
+Brightness,2,3,lose
+Brightness,2,3,lose
+Brightness,2,3,lose
+Brightness,2,3,lose
+Brightness,2,3,lose
+Brightness,2,3,lose
+Brightness,2,3,tie
+Brightness,2,3,tie
+Brightness,2,3,tie
+Brightness,2,3,win
+Brightness,2,3,win
+Brightness,2,3,win
+Brightness,2,3,win
+Brightness,2,3,win
+Brightness,2,3,win
+Brightness,2,3,win
+Brightness,2,3,win
+Brightness,2,3,win
+Brightness,2,3,win
+Brightness,2,3,win
+Fullness/Thickness,0,1,lose
+Fullness/Thickness,0,1,lose
+Fullness/Thickness,0,1,lose
+Fullness/Thickness,0,1,lose
+Fullness/Thickness,0,1,lose
+Fullness/Thickness,0,1,lose
+Fullness/Thickness,0,1,lose
+Fullness/Thickness,0,1,lose
+Fullness/Thickness,0,1,lose
+Fullness/Thickness,0,1,lose
+Fullness/Thickness,0,1,lose
+Fullness/Thickness,0,1,lose
+Fullness/Thickness,0,1,lose
+Fullness/Thickness,0,1,tie
+Fullness/Thickness,0,1,tie
+Fullness/Thickness,0,1,win
+Fullness/Thickness,0,1,win
+Fullness/Thickness,0,1,win
+Fullness/Thickness,0,1,win
+Fullness/Thickness,0,1,win
+Fullness/Thickness,0,1,win
+Fullness/Thickness,0,1,win
+Fullness/Thickness,2,3,lose
+Fullness/Thickness,2,3,lose
+Fullness/Thickness,2,3,lose
+Fullness/Thickness,2,3,lose
+Fullness/Thickness,2,3,lose
+Fullness/Thickness,2,3,lose
+Fullness/Thickness,2,3,lose
+Fullness/Thickness,2,3,lose
+Fullness/Thickness,2,3,lose
+Fullness/Thickness,2,3,tie
+Fullness/Thickness,2,3,tie
+Fullness/Thickness,2,3,tie
+Fullness/Thickness,2,3,win
+Fullness/Thickness,2,3,win
+Fullness/Thickness,2,3,win
+Fullness/Thickness,2,3,win
+Fullness/Thickness,2,3,win
+Fullness/Thickness,2,3,win
+Fullness/Thickness,2,3,win
+Fullness/Thickness,2,3,win
+Fullness/Thickness,2,3,win
+Fullness/Thickness,2,3,win
+Clarity,0,1,lose
+Clarity,0,1,lose
+Clarity,0,1,lose
+Clarity,0,1,lose
+Clarity,0,1,lose
+Clarity,0,1,lose
+Clarity,0,1,lose
+Clarity,0,1,lose
+Clarity,0,1,lose
+Clarity,0,1,lose
+Clarity,0,1,lose
+Clarity,0,1,lose
+Clarity,0,1,lose
+Clarity,0,1,lose
+Clarity,0,1,lose
+Clarity,0,1,tie
+Clarity,0,1,win
+Clarity,0,1,win
+Clarity,0,1,win
+Clarity,0,1,win
+Clarity,0,1,win
+Clarity,0,1,win
+Clarity,2,3,lose
+Clarity,2,3,lose
+Clarity,2,3,lose
+Clarity,2,3,lose
+Clarity,2,3,lose
+Clarity,2,3,lose
+Clarity,2,3,lose
+Clarity,2,3,lose
+Clarity,2,3,lose
+Clarity,2,3,lose
+Clarity,2,3,tie
+Clarity,2,3,tie
+Clarity,2,3,tie
+Clarity,2,3,tie
+Clarity,2,3,tie
+Clarity,2,3,win
+Clarity,2,3,win
+Clarity,2,3,win
+Clarity,2,3,win
+Clarity,2,3,win
+Clarity,2,3,win
+Clarity,2,3,win
+Spectral Balance,0,1,lose
+Spectral Balance,0,1,lose
+Spectral Balance,0,1,lose
+Spectral Balance,0,1,lose
+Spectral Balance,0,1,lose
+Spectral Balance,0,1,lose
+Spectral Balance,0,1,lose
+Spectral Balance,0,1,lose
+Spectral Balance,0,1,lose
+Spectral Balance,0,1,lose
+Spectral Balance,0,1,lose
+Spectral Balance,0,1,lose
+Spectral Balance,0,1,lose
+Spectral Balance,0,1,lose
+Spectral Balance,0,1,lose
+Spectral Balance,0,1,tie
+Spectral Balance,0,1,tie
+Spectral Balance,0,1,tie
+Spectral Balance,0,1,win
+Spectral Balance,0,1,win
+Spectral Balance,0,1,win
+Spectral Balance,0,1,win
+Spectral Balance,2,3,lose
+Spectral Balance,2,3,lose
+Spectral Balance,2,3,lose
+Spectral Balance,2,3,lose
+Spectral Balance,2,3,lose
+Spectral Balance,2,3,lose
+Spectral Balance,2,3,lose
+Spectral Balance,2,3,lose
+Spectral Balance,2,3,lose
+Spectral Balance,2,3,lose
+Spectral Balance,2,3,tie
+Spectral Balance,2,3,tie
+Spectral Balance,2,3,tie
+Spectral Balance,2,3,tie
+Spectral Balance,2,3,tie
+Spectral Balance,2,3,win
+Spectral Balance,2,3,win
+Spectral Balance,2,3,win
+Spectral Balance,2,3,win
+Spectral Balance,2,3,win
+Spectral Balance,2,3,win
+Spectral Balance,2,3,win
+Localization Precision,0,1,lose
+Localization Precision,0,1,lose
+Localization Precision,0,1,lose
+Localization Precision,0,1,lose
+Localization Precision,0,1,lose
+Localization Precision,0,1,lose
+Localization Precision,0,1,lose
+Localization Precision,0,1,lose
+Localization Precision,0,1,lose
+Localization Precision,0,1,lose
+Localization Precision,0,1,lose
+Localization Precision,0,1,lose
+Localization Precision,0,1,tie
+Localization Precision,0,1,tie
+Localization Precision,0,1,tie
+Localization Precision,0,1,tie
+Localization Precision,0,1,tie
+Localization Precision,0,1,tie
+Localization Precision,0,1,win
+Localization Precision,0,1,win
+Localization Precision,0,1,win
+Localization Precision,0,1,win
+Localization Precision,2,3,lose
+Localization Precision,2,3,lose
+Localization Precision,2,3,lose
+Localization Precision,2,3,lose
+Localization Precision,2,3,lose
+Localization Precision,2,3,lose
+Localization Precision,2,3,tie
+Localization Precision,2,3,tie
+Localization Precision,2,3,tie
+Localization Precision,2,3,tie
+Localization Precision,2,3,tie
+Localization Precision,2,3,tie
+Localization Precision,2,3,tie
+Localization Precision,2,3,tie
+Localization Precision,2,3,win
+Localization Precision,2,3,win
+Localization Precision,2,3,win
+Localization Precision,2,3,win
+Localization Precision,2,3,win
+Localization Precision,2,3,win
+Localization Precision,2,3,win
+Localization Precision,2,3,win
+Source Width,0,1,lose
+Source Width,0,1,lose
+Source Width,0,1,lose
+Source Width,0,1,lose
+Source Width,0,1,lose
+Source Width,0,1,lose
+Source Width,0,1,lose
+Source Width,0,1,lose
+Source Width,0,1,lose
+Source Width,0,1,tie
+Source Width,0,1,tie
+Source Width,0,1,win
+Source Width,0,1,win
+Source Width,0,1,win
+Source Width,0,1,win
+Source Width,0,1,win
+Source Width,0,1,win
+Source Width,0,1,win
+Source Width,0,1,win
+Source Width,0,1,win
+Source Width,0,1,win
+Source Width,0,1,win
+Source Width,2,3,lose
+Source Width,2,3,lose
+Source Width,2,3,lose
+Source Width,2,3,lose
+Source Width,2,3,lose
+Source Width,2,3,lose
+Source Width,2,3,lose
+Source Width,2,3,lose
+Source Width,2,3,lose
+Source Width,2,3,lose
+Source Width,2,3,tie
+Source Width,2,3,tie
+Source Width,2,3,tie
+Source Width,2,3,win
+Source Width,2,3,win
+Source Width,2,3,win
+Source Width,2,3,win
+Source Width,2,3,win
+Source Width,2,3,win
+Source Width,2,3,win
+Source Width,2,3,win
+Source Width,2,3,win
+Source Depth,0,1,lose
+Source Depth,0,1,lose
+Source Depth,0,1,lose
+Source Depth,0,1,lose
+Source Depth,0,1,lose
+Source Depth,0,1,lose
+Source Depth,0,1,lose
+Source Depth,0,1,lose
+Source Depth,0,1,lose
+Source Depth,0,1,lose
+Source Depth,0,1,lose
+Source Depth,0,1,lose
+Source Depth,0,1,lose
+Source Depth,0,1,lose
+Source Depth,0,1,tie
+Source Depth,0,1,tie
+Source Depth,0,1,win
+Source Depth,0,1,win
+Source Depth,0,1,win
+Source Depth,0,1,win
+Source Depth,0,1,win
+Source Depth,0,1,win
+Source Depth,2,3,lose
+Source Depth,2,3,lose
+Source Depth,2,3,lose
+Source Depth,2,3,lose
+Source Depth,2,3,lose
+Source Depth,2,3,lose
+Source Depth,2,3,lose
+Source Depth,2,3,lose
+Source Depth,2,3,lose
+Source Depth,2,3,lose
+Source Depth,2,3,lose
+Source Depth,2,3,tie
+Source Depth,2,3,tie
+Source Depth,2,3,tie
+Source Depth,2,3,win
+Source Depth,2,3,win
+Source Depth,2,3,win
+Source Depth,2,3,win
+Source Depth,2,3,win
+Source Depth,2,3,win
+Source Depth,2,3,win
+Source Depth,2,3,win
+Envelopment/Immersion,0,1,lose
+Envelopment/Immersion,0,1,lose
+Envelopment/Immersion,0,1,lose
+Envelopment/Immersion,0,1,lose
+Envelopment/Immersion,0,1,lose
+Envelopment/Immersion,0,1,lose
+Envelopment/Immersion,0,1,lose
+Envelopment/Immersion,0,1,lose
+Envelopment/Immersion,0,1,lose
+Envelopment/Immersion,0,1,lose
+Envelopment/Immersion,0,1,lose
+Envelopment/Immersion,0,1,lose
+Envelopment/Immersion,0,1,lose
+Envelopment/Immersion,0,1,lose
+Envelopment/Immersion,0,1,lose
+Envelopment/Immersion,0,1,tie
+Envelopment/Immersion,0,1,win
+Envelopment/Immersion,0,1,win
+Envelopment/Immersion,0,1,win
+Envelopment/Immersion,0,1,win
+Envelopment/Immersion,0,1,win
+Envelopment/Immersion,0,1,win
+Envelopment/Immersion,2,3,lose
+Envelopment/Immersion,2,3,lose
+Envelopment/Immersion,2,3,lose
+Envelopment/Immersion,2,3,lose
+Envelopment/Immersion,2,3,lose
+Envelopment/Immersion,2,3,tie
+Envelopment/Immersion,2,3,tie
+Envelopment/Immersion,2,3,tie
+Envelopment/Immersion,2,3,tie
+Envelopment/Immersion,2,3,tie
+Envelopment/Immersion,2,3,tie
+Envelopment/Immersion,2,3,win
+Envelopment/Immersion,2,3,win
+Envelopment/Immersion,2,3,win
+Envelopment/Immersion,2,3,win
+Envelopment/Immersion,2,3,win
+Envelopment/Immersion,2,3,win
+Envelopment/Immersion,2,3,win
+Envelopment/Immersion,2,3,win
+Envelopment/Immersion,2,3,win
+Envelopment/Immersion,2,3,win
+Envelopment/Immersion,2,3,win
+Externalization,0,1,lose
+Externalization,0,1,lose
+Externalization,0,1,lose
+Externalization,0,1,lose
+Externalization,0,1,lose
+Externalization,0,1,lose
+Externalization,0,1,lose
+Externalization,0,1,lose
+Externalization,0,1,lose
+Externalization,0,1,lose
+Externalization,0,1,lose
+Externalization,0,1,lose
+Externalization,0,1,lose
+Externalization,0,1,lose
+Externalization,0,1,lose
+Externalization,0,1,tie
+Externalization,0,1,win
+Externalization,0,1,win
+Externalization,0,1,win
+Externalization,0,1,win
+Externalization,0,1,win
+Externalization,0,1,win
+Externalization,2,3,lose
+Externalization,2,3,lose
+Externalization,2,3,lose
+Externalization,2,3,lose
+Externalization,2,3,lose
+Externalization,2,3,lose
+Externalization,2,3,lose
+Externalization,2,3,lose
+Externalization,2,3,tie
+Externalization,2,3,tie
+Externalization,2,3,tie
+Externalization,2,3,tie
+Externalization,2,3,win
+Externalization,2,3,win
+Externalization,2,3,win
+Externalization,2,3,win
+Externalization,2,3,win
+Externalization,2,3,win
+Externalization,2,3,win
+Externalization,2,3,win
+Externalization,2,3,win
+Externalization,2,3,win
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,lose
+Reverberation Quality,0,1,tie
+Reverberation Quality,0,1,tie
+Reverberation Quality,0,1,win
+Reverberation Quality,0,1,win
+Reverberation Quality,0,1,win
+Reverberation Quality,0,1,win
+Reverberation Quality,2,3,lose
+Reverberation Quality,2,3,lose
+Reverberation Quality,2,3,lose
+Reverberation Quality,2,3,lose
+Reverberation Quality,2,3,lose
+Reverberation Quality,2,3,lose
+Reverberation Quality,2,3,lose
+Reverberation Quality,2,3,lose
+Reverberation Quality,2,3,tie
+Reverberation Quality,2,3,tie
+Reverberation Quality,2,3,tie
+Reverberation Quality,2,3,tie
+Reverberation Quality,2,3,tie
+Reverberation Quality,2,3,win
+Reverberation Quality,2,3,win
+Reverberation Quality,2,3,win
+Reverberation Quality,2,3,win
+Reverberation Quality,2,3,win
+Reverberation Quality,2,3,win
+Reverberation Quality,2,3,win
+Reverberation Quality,2,3,win
+Reverberation Quality,2,3,win
+Spatial Depth,0,1,lose
+Spatial Depth,0,1,lose
+Spatial Depth,0,1,lose
+Spatial Depth,0,1,lose
+Spatial Depth,0,1,lose
+Spatial Depth,0,1,lose
+Spatial Depth,0,1,lose
+Spatial Depth,0,1,lose
+Spatial Depth,0,1,lose
+Spatial Depth,0,1,lose
+Spatial Depth,0,1,tie
+Spatial Depth,0,1,win
+Spatial Depth,0,1,win
+Spatial Depth,0,1,win
+Spatial Depth,0,1,win
+Spatial Depth,0,1,win
+Spatial Depth,0,1,win
+Spatial Depth,0,1,win
+Spatial Depth,0,1,win
+Spatial Depth,0,1,win
+Spatial Depth,0,1,win
+Spatial Depth,0,1,win
+Spatial Depth,2,3,lose
+Spatial Depth,2,3,lose
+Spatial Depth,2,3,lose
+Spatial Depth,2,3,lose
+Spatial Depth,2,3,lose
+Spatial Depth,2,3,tie
+Spatial Depth,2,3,tie
+Spatial Depth,2,3,tie
+Spatial Depth,2,3,tie
+Spatial Depth,2,3,win
+Spatial Depth,2,3,win
+Spatial Depth,2,3,win
+Spatial Depth,2,3,win
+Spatial Depth,2,3,win
+Spatial Depth,2,3,win
+Spatial Depth,2,3,win
+Spatial Depth,2,3,win
+Spatial Depth,2,3,win
+Spatial Depth,2,3,win
+Spatial Depth,2,3,win
+Spatial Depth,2,3,win
+Spatial Depth,2,3,win

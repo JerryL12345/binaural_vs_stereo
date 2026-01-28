@@ -1,22 +1,29 @@
-# 安装与快速开始
+# 安装与快速开始 (V3.2.0)
 
 ## 📥 下载
 
-从 [GitHub Releases](https://github.com/JerryL12345/binaural_vs_stereo/releases) 下载最新版本 **v3.0.0**：
+从 [GitHub Releases](https://github.com/JerryL12345/binaural_vs_stereo/releases) 下载最新版本 **v3.2.0**：
 
-- **Linux/macOS**: `binaural_vs_stereo-v3.0.0.tar.gz`
-- **Windows**: `binaural_vs_stereo-v3.0.0.zip`
+- **Linux/macOS**: `binaural_vs_stereo-v3.2.0.tar.gz`
+- **Windows**: `binaural_vs_stereo-v3.2.0.zip`
+
+## 🆕 V3.2.0 更新说明
+
+**维度级独立注意力机制**：
+- 每个主观维度（11个）独立训练注意力权重
+- 693个独立可学习参数 (11×63)
+- 生成维度级特征重要性分析和可视化
 
 ## 📦 解压
 
 ### Linux/macOS
 ```bash
-tar -xzf binaural_vs_stereo-v3.0.0.tar.gz
-cd binaural_vs_stereo-v3.0.0
+tar -xzf binaural_vs_stereo-v3.2.0.tar.gz
+cd binaural_vs_stereo-v3.2.0
 ```
 
 ### Windows
-右键点击 `binaural_vs_stereo-v3.0.0.zip` → 解压到当前文件夹
+右键点击 `binaural_vs_stereo-v3.2.0.zip` → 解压到当前文件夹
 
 ## 🔧 环境配置
 

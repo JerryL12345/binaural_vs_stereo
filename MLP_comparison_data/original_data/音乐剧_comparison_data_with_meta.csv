@@ -1,0 +1,395 @@
+﻿genre,rater,part_order,part_label,dimension_cn,dimension,sample_i,sample_j,raw_choice,result
+音乐剧,于佳露,1,Part1,明亮度,Brightness,16,17,B,lose
+音乐剧,刘奕杉,1,Part6,明亮度,Brightness,16,17,B,lose
+音乐剧,刘晔瞳,1,Part6,明亮度,Brightness,16,17,A,win
+音乐剧,周怡贝,1,Part1,明亮度,Brightness,16,17,A,win
+音乐剧,夏培峰,1,Part1,明亮度,Brightness,16,17,B,lose
+音乐剧,姜笑,1,Part6,明亮度,Brightness,16,17,B,lose
+音乐剧,张一涵,1,Part1,明亮度,Brightness,16,17,B,lose
+音乐剧,张懋,1,Part1,明亮度,Brightness,16,17,A,win
+音乐剧,曹竞文,1,Part1,明亮度,Brightness,16,17,A,win
+音乐剧,李奕葳,1,Part6,明亮度,Brightness,16,17,A,win
+音乐剧,杨梓彤,1,Part6,明亮度,Brightness,16,17,A,win
+音乐剧,杨霡齐,1,Part1,明亮度,Brightness,16,17,B,lose
+音乐剧,王金钰,1,Part6,明亮度,Brightness,16,17,A,win
+音乐剧,秦嘉惠,1,Part6,明亮度,Brightness,16,17,A,win
+音乐剧,胡源铭,1,Part6,明亮度,Brightness,16,17,A,win
+音乐剧,苏品睿,1,Part1,明亮度,Brightness,16,17,a,win
+音乐剧,赵洋逸,1,Part6,明亮度,Brightness,16,17,A,win
+音乐剧,陈苏琦,1,Part6,明亮度,Brightness,16,17,a,win
+音乐剧,于佳露,2,Part2,明亮度,Brightness,18,19,B,lose
+音乐剧,刘奕杉,2,Part7,明亮度,Brightness,18,19,B,lose
+音乐剧,刘晔瞳,2,Part7,明亮度,Brightness,18,19,A,win
+音乐剧,周怡贝,2,Part2,明亮度,Brightness,18,19,无差别,tie
+音乐剧,夏培峰,2,Part2,明亮度,Brightness,18,19,A,win
+音乐剧,姜笑,2,Part7,明亮度,Brightness,18,19,B,lose
+音乐剧,张一涵,2,Part2,明亮度,Brightness,18,19,A,win
+音乐剧,张懋,2,Part2,明亮度,Brightness,18,19,B,lose
+音乐剧,曹竞文,2,Part2,明亮度,Brightness,18,19,A,win
+音乐剧,李奕葳,2,Part7,明亮度,Brightness,18,19,无差,tie
+音乐剧,杨梓彤,2,Part7,明亮度,Brightness,18,19,B,lose
+音乐剧,杨霡齐,2,Part2,明亮度,Brightness,18,19,A,win
+音乐剧,王金钰,2,Part7,明亮度,Brightness,18,19,B,lose
+音乐剧,秦嘉惠,2,Part7,明亮度,Brightness,18,19,A,win
+音乐剧,胡源铭,2,Part7,明亮度,Brightness,18,19,A,win
+音乐剧,苏品睿,2,Part2,明亮度,Brightness,18,19,无差,tie
+音乐剧,赵洋逸,2,Part7,明亮度,Brightness,18,19,B,lose
+音乐剧,陈苏琦,2,Part7,明亮度,Brightness,18,19,b,lose
+音乐剧,于佳露,1,Part1,厚重感,Fullness/Thickness,16,17,A,win
+音乐剧,刘奕杉,1,Part6,厚重感,Fullness/Thickness,16,17,B,lose
+音乐剧,刘晔瞳,1,Part6,厚重感,Fullness/Thickness,16,17,B,lose
+音乐剧,周怡贝,1,Part1,厚重感,Fullness/Thickness,16,17,B,lose
+音乐剧,夏培峰,1,Part1,厚重感,Fullness/Thickness,16,17,A,win
+音乐剧,姜笑,1,Part6,厚重感,Fullness/Thickness,16,17,A,win
+音乐剧,张一涵,1,Part1,厚重感,Fullness/Thickness,16,17,A,win
+音乐剧,张懋,1,Part1,厚重感,Fullness/Thickness,16,17,B,lose
+音乐剧,曹竞文,1,Part1,厚重感,Fullness/Thickness,16,17,A,win
+音乐剧,李奕葳,1,Part6,厚重感,Fullness/Thickness,16,17,B,lose
+音乐剧,杨梓彤,1,Part6,厚重感,Fullness/Thickness,16,17,B,lose
+音乐剧,杨霡齐,1,Part1,厚重感,Fullness/Thickness,16,17,B,lose
+音乐剧,王金钰,1,Part6,厚重感,Fullness/Thickness,16,17,B,lose
+音乐剧,秦嘉惠,1,Part6,厚重感,Fullness/Thickness,16,17,A,win
+音乐剧,胡源铭,1,Part6,厚重感,Fullness/Thickness,16,17,无差,tie
+音乐剧,苏品睿,1,Part1,厚重感,Fullness/Thickness,16,17,B,lose
+音乐剧,赵洋逸,1,Part6,厚重感,Fullness/Thickness,16,17,A,win
+音乐剧,陈苏琦,1,Part6,厚重感,Fullness/Thickness,16,17,b,lose
+音乐剧,于佳露,2,Part2,厚重感,Fullness/Thickness,18,19,A,win
+音乐剧,刘奕杉,2,Part7,厚重感,Fullness/Thickness,18,19,A,win
+音乐剧,刘晔瞳,2,Part7,厚重感,Fullness/Thickness,18,19,B,lose
+音乐剧,周怡贝,2,Part2,厚重感,Fullness/Thickness,18,19,A,win
+音乐剧,夏培峰,2,Part2,厚重感,Fullness/Thickness,18,19,A,win
+音乐剧,姜笑,2,Part7,厚重感,Fullness/Thickness,18,19,A,win
+音乐剧,张一涵,2,Part2,厚重感,Fullness/Thickness,18,19,无差别,tie
+音乐剧,张懋,2,Part2,厚重感,Fullness/Thickness,18,19,A,win
+音乐剧,曹竞文,2,Part2,厚重感,Fullness/Thickness,18,19,B,lose
+音乐剧,李奕葳,2,Part7,厚重感,Fullness/Thickness,18,19,无差,tie
+音乐剧,杨梓彤,2,Part7,厚重感,Fullness/Thickness,18,19,无差,tie
+音乐剧,杨霡齐,2,Part2,厚重感,Fullness/Thickness,18,19,B,lose
+音乐剧,王金钰,2,Part7,厚重感,Fullness/Thickness,18,19,A,win
+音乐剧,秦嘉惠,2,Part7,厚重感,Fullness/Thickness,18,19,B,lose
+音乐剧,胡源铭,2,Part7,厚重感,Fullness/Thickness,18,19,B,lose
+音乐剧,苏品睿,2,Part2,厚重感,Fullness/Thickness,18,19,B,lose
+音乐剧,赵洋逸,2,Part7,厚重感,Fullness/Thickness,18,19,B,lose
+音乐剧,陈苏琦,2,Part7,厚重感,Fullness/Thickness,18,19,a,win
+音乐剧,于佳露,1,Part1,清晰度,Clarity,16,17,A,win
+音乐剧,刘奕杉,1,Part6,清晰度,Clarity,16,17,A,win
+音乐剧,刘晔瞳,1,Part6,清晰度,Clarity,16,17,B,lose
+音乐剧,周怡贝,1,Part1,清晰度,Clarity,16,17,A,win
+音乐剧,夏培峰,1,Part1,清晰度,Clarity,16,17,A,win
+音乐剧,姜笑,1,Part6,清晰度,Clarity,16,17,B,lose
+音乐剧,张一涵,1,Part1,清晰度,Clarity,16,17,B,lose
+音乐剧,张懋,1,Part1,清晰度,Clarity,16,17,A,win
+音乐剧,曹竞文,1,Part1,清晰度,Clarity,16,17,A,win
+音乐剧,李奕葳,1,Part6,清晰度,Clarity,16,17,A,win
+音乐剧,杨梓彤,1,Part6,清晰度,Clarity,16,17,A,win
+音乐剧,杨霡齐,1,Part1,清晰度,Clarity,16,17,B,lose
+音乐剧,王金钰,1,Part6,清晰度,Clarity,16,17,A,win
+音乐剧,秦嘉惠,1,Part6,清晰度,Clarity,16,17,A,win
+音乐剧,胡源铭,1,Part6,清晰度,Clarity,16,17,A,win
+音乐剧,苏品睿,1,Part1,清晰度,Clarity,16,17,a,win
+音乐剧,赵洋逸,1,Part6,清晰度,Clarity,16,17,B,lose
+音乐剧,陈苏琦,1,Part6,清晰度,Clarity,16,17,a,win
+音乐剧,于佳露,2,Part2,清晰度,Clarity,18,19,无差别,tie
+音乐剧,刘奕杉,2,Part7,清晰度,Clarity,18,19,B,lose
+音乐剧,刘晔瞳,2,Part7,清晰度,Clarity,18,19,A,win
+音乐剧,周怡贝,2,Part2,清晰度,Clarity,18,19,B,lose
+音乐剧,夏培峰,2,Part2,清晰度,Clarity,18,19,A,win
+音乐剧,姜笑,2,Part7,清晰度,Clarity,18,19,A,win
+音乐剧,张一涵,2,Part2,清晰度,Clarity,18,19,A,win
+音乐剧,张懋,2,Part2,清晰度,Clarity,18,19,B,lose
+音乐剧,曹竞文,2,Part2,清晰度,Clarity,18,19,B,lose
+音乐剧,李奕葳,2,Part7,清晰度,Clarity,18,19,无差,tie
+音乐剧,杨梓彤,2,Part7,清晰度,Clarity,18,19,B,lose
+音乐剧,杨霡齐,2,Part2,清晰度,Clarity,18,19,B,lose
+音乐剧,王金钰,2,Part7,清晰度,Clarity,18,19,B,lose
+音乐剧,秦嘉惠,2,Part7,清晰度,Clarity,18,19,无差别,tie
+音乐剧,胡源铭,2,Part7,清晰度,Clarity,18,19,无差,tie
+音乐剧,苏品睿,2,Part2,清晰度,Clarity,18,19,无差,tie
+音乐剧,赵洋逸,2,Part7,清晰度,Clarity,18,19,A,win
+音乐剧,陈苏琦,2,Part7,清晰度,Clarity,18,19,a,win
+音乐剧,于佳露,1,Part1,频谱均衡,Spectral Balance,16,17,无差别,tie
+音乐剧,刘奕杉,1,Part6,频谱均衡,Spectral Balance,16,17,A,win
+音乐剧,刘晔瞳,1,Part6,频谱均衡,Spectral Balance,16,17,B,lose
+音乐剧,周怡贝,1,Part1,频谱均衡,Spectral Balance,16,17,B,lose
+音乐剧,夏培峰,1,Part1,频谱均衡,Spectral Balance,16,17,B,lose
+音乐剧,姜笑,1,Part6,频谱均衡,Spectral Balance,16,17,B,lose
+音乐剧,张一涵,1,Part1,频谱均衡,Spectral Balance,16,17,A,win
+音乐剧,张懋,1,Part1,频谱均衡,Spectral Balance,16,17,B,lose
+音乐剧,曹竞文,1,Part1,频谱均衡,Spectral Balance,16,17,B,lose
+音乐剧,李奕葳,1,Part6,频谱均衡,Spectral Balance,16,17,B,lose
+音乐剧,杨梓彤,1,Part6,频谱均衡,Spectral Balance,16,17,A,win
+音乐剧,杨霡齐,1,Part1,频谱均衡,Spectral Balance,16,17,B,lose
+音乐剧,王金钰,1,Part6,频谱均衡,Spectral Balance,16,17,B,lose
+音乐剧,秦嘉惠,1,Part6,频谱均衡,Spectral Balance,16,17,A,win
+音乐剧,胡源铭,1,Part6,频谱均衡,Spectral Balance,16,17,无差,tie
+音乐剧,苏品睿,1,Part1,频谱均衡,Spectral Balance,16,17,B,lose
+音乐剧,赵洋逸,1,Part6,频谱均衡,Spectral Balance,16,17,A,win
+音乐剧,陈苏琦,1,Part6,频谱均衡,Spectral Balance,16,17,b,lose
+音乐剧,于佳露,2,Part2,频谱均衡,Spectral Balance,18,19,A,win
+音乐剧,刘奕杉,2,Part7,频谱均衡,Spectral Balance,18,19,B,lose
+音乐剧,刘晔瞳,2,Part7,频谱均衡,Spectral Balance,18,19,A,win
+音乐剧,周怡贝,2,Part2,频谱均衡,Spectral Balance,18,19,A,win
+音乐剧,夏培峰,2,Part2,频谱均衡,Spectral Balance,18,19,B,lose
+音乐剧,姜笑,2,Part7,频谱均衡,Spectral Balance,18,19,A,win
+音乐剧,张一涵,2,Part2,频谱均衡,Spectral Balance,18,19,B,lose
+音乐剧,张懋,2,Part2,频谱均衡,Spectral Balance,18,19,B,lose
+音乐剧,李奕葳,2,Part7,频谱均衡,Spectral Balance,18,19,无差,tie
+音乐剧,杨梓彤,2,Part7,频谱均衡,Spectral Balance,18,19,A,win
+音乐剧,杨霡齐,2,Part2,频谱均衡,Spectral Balance,18,19,B,lose
+音乐剧,王金钰,2,Part7,频谱均衡,Spectral Balance,18,19,A,win
+音乐剧,秦嘉惠,2,Part7,频谱均衡,Spectral Balance,18,19,无差别,tie
+音乐剧,胡源铭,2,Part7,频谱均衡,Spectral Balance,18,19,无差,tie
+音乐剧,苏品睿,2,Part2,频谱均衡,Spectral Balance,18,19,无差,tie
+音乐剧,赵洋逸,2,Part7,频谱均衡,Spectral Balance,18,19,B,lose
+音乐剧,陈苏琦,2,Part7,频谱均衡,Spectral Balance,18,19,a,win
+音乐剧,于佳露,1,Part1,定位精准度,Localization Precision,16,17,A,win
+音乐剧,刘奕杉,1,Part6,定位精准度,Localization Precision,16,17,A,win
+音乐剧,刘晔瞳,1,Part6,定位精准度,Localization Precision,16,17,B,lose
+音乐剧,周怡贝,1,Part1,定位精准度,Localization Precision,16,17,A,win
+音乐剧,夏培峰,1,Part1,定位精准度,Localization Precision,16,17,A,win
+音乐剧,姜笑,1,Part6,定位精准度,Localization Precision,16,17,B,lose
+音乐剧,张一涵,1,Part1,定位精准度,Localization Precision,16,17,B,lose
+音乐剧,张懋,1,Part1,定位精准度,Localization Precision,16,17,B,lose
+音乐剧,曹竞文,1,Part1,定位精准度,Localization Precision,16,17,A,win
+音乐剧,李奕葳,1,Part6,定位精准度,Localization Precision,16,17,无差,tie
+音乐剧,杨梓彤,1,Part6,定位精准度,Localization Precision,16,17,A,win
+音乐剧,杨霡齐,1,Part1,定位精准度,Localization Precision,16,17,B,lose
+音乐剧,王金钰,1,Part6,定位精准度,Localization Precision,16,17,A,win
+音乐剧,秦嘉惠,1,Part6,定位精准度,Localization Precision,16,17,A,win
+音乐剧,胡源铭,1,Part6,定位精准度,Localization Precision,16,17,A,win
+音乐剧,苏品睿,1,Part1,定位精准度,Localization Precision,16,17,B,lose
+音乐剧,赵洋逸,1,Part6,定位精准度,Localization Precision,16,17,A,win
+音乐剧,陈苏琦,1,Part6,定位精准度,Localization Precision,16,17,a,win
+音乐剧,于佳露,2,Part2,定位精准度,Localization Precision,18,19,无差别,tie
+音乐剧,刘奕杉,2,Part7,定位精准度,Localization Precision,18,19,B,lose
+音乐剧,刘晔瞳,2,Part7,定位精准度,Localization Precision,18,19,A,win
+音乐剧,周怡贝,2,Part2,定位精准度,Localization Precision,18,19,B,lose
+音乐剧,夏培峰,2,Part2,定位精准度,Localization Precision,18,19,A,win
+音乐剧,姜笑,2,Part7,定位精准度,Localization Precision,18,19,A,win
+音乐剧,张一涵,2,Part2,定位精准度,Localization Precision,18,19,无差别,tie
+音乐剧,张懋,2,Part2,定位精准度,Localization Precision,18,19,B,lose
+音乐剧,李奕葳,2,Part7,定位精准度,Localization Precision,18,19,无差,tie
+音乐剧,杨梓彤,2,Part7,定位精准度,Localization Precision,18,19,A,win
+音乐剧,杨霡齐,2,Part2,定位精准度,Localization Precision,18,19,B,lose
+音乐剧,王金钰,2,Part7,定位精准度,Localization Precision,18,19,A,win
+音乐剧,秦嘉惠,2,Part7,定位精准度,Localization Precision,18,19,B,lose
+音乐剧,胡源铭,2,Part7,定位精准度,Localization Precision,18,19,B,lose
+音乐剧,苏品睿,2,Part2,定位精准度,Localization Precision,18,19,B,lose
+音乐剧,赵洋逸,2,Part7,定位精准度,Localization Precision,18,19,无差,tie
+音乐剧,陈苏琦,2,Part7,定位精准度,Localization Precision,18,19,b,lose
+音乐剧,于佳露,1,Part1,声源宽度,Source Width,16,17,B,lose
+音乐剧,刘奕杉,1,Part6,声源宽度,Source Width,16,17,B,lose
+音乐剧,刘晔瞳,1,Part6,声源宽度,Source Width,16,17,B,lose
+音乐剧,周怡贝,1,Part1,声源宽度,Source Width,16,17,B,lose
+音乐剧,夏培峰,1,Part1,声源宽度,Source Width,16,17,A,win
+音乐剧,姜笑,1,Part6,声源宽度,Source Width,16,17,B,lose
+音乐剧,张一涵,1,Part1,声源宽度,Source Width,16,17,无差别,tie
+音乐剧,张懋,1,Part1,声源宽度,Source Width,16,17,B,lose
+音乐剧,曹竞文,1,Part1,声源宽度,Source Width,16,17,B,lose
+音乐剧,李奕葳,1,Part6,声源宽度,Source Width,16,17,A,win
+音乐剧,杨梓彤,1,Part6,声源宽度,Source Width,16,17,A,win
+音乐剧,杨霡齐,1,Part1,声源宽度,Source Width,16,17,A,win
+音乐剧,王金钰,1,Part6,声源宽度,Source Width,16,17,B,lose
+音乐剧,秦嘉惠,1,Part6,声源宽度,Source Width,16,17,无差别,tie
+音乐剧,胡源铭,1,Part6,声源宽度,Source Width,16,17,无差,tie
+音乐剧,苏品睿,1,Part1,声源宽度,Source Width,16,17,A,win
+音乐剧,赵洋逸,1,Part6,声源宽度,Source Width,16,17,B,lose
+音乐剧,陈苏琦,1,Part6,声源宽度,Source Width,16,17,a,win
+音乐剧,于佳露,2,Part2,声源宽度,Source Width,18,19,无差别,tie
+音乐剧,刘奕杉,2,Part7,声源宽度,Source Width,18,19,B,lose
+音乐剧,刘晔瞳,2,Part7,声源宽度,Source Width,18,19,A,win
+音乐剧,周怡贝,2,Part2,声源宽度,Source Width,18,19,B,lose
+音乐剧,夏培峰,2,Part2,声源宽度,Source Width,18,19,A,win
+音乐剧,姜笑,2,Part7,声源宽度,Source Width,18,19,B,lose
+音乐剧,张一涵,2,Part2,声源宽度,Source Width,18,19,B,lose
+音乐剧,张懋,2,Part2,声源宽度,Source Width,18,19,A,win
+音乐剧,曹竞文,2,Part2,声源宽度,Source Width,18,19,a,win
+音乐剧,李奕葳,2,Part7,声源宽度,Source Width,18,19,无差,tie
+音乐剧,杨梓彤,2,Part7,声源宽度,Source Width,18,19,A,win
+音乐剧,杨霡齐,2,Part2,声源宽度,Source Width,18,19,A,win
+音乐剧,王金钰,2,Part7,声源宽度,Source Width,18,19,B,lose
+音乐剧,秦嘉惠,2,Part7,声源宽度,Source Width,18,19,无差别,tie
+音乐剧,胡源铭,2,Part7,声源宽度,Source Width,18,19,B,lose
+音乐剧,苏品睿,2,Part2,声源宽度,Source Width,18,19,B,lose
+音乐剧,赵洋逸,2,Part7,声源宽度,Source Width,18,19,B,lose
+音乐剧,陈苏琦,2,Part7,声源宽度,Source Width,18,19,a,win
+音乐剧,于佳露,1,Part1,声源深度,Source Depth,16,17,A,win
+音乐剧,刘奕杉,1,Part6,声源深度,Source Depth,16,17,A,win
+音乐剧,刘晔瞳,1,Part6,声源深度,Source Depth,16,17,A,win
+音乐剧,周怡贝,1,Part1,声源深度,Source Depth,16,17,B,lose
+音乐剧,夏培峰,1,Part1,声源深度,Source Depth,16,17,A,win
+音乐剧,姜笑,1,Part6,声源深度,Source Depth,16,17,A,win
+音乐剧,张一涵,1,Part1,声源深度,Source Depth,16,17,A,win
+音乐剧,张懋,1,Part1,声源深度,Source Depth,16,17,B,lose
+音乐剧,曹竞文,1,Part1,声源深度,Source Depth,16,17,A,win
+音乐剧,李奕葳,1,Part6,声源深度,Source Depth,16,17,A,win
+音乐剧,杨梓彤,1,Part6,声源深度,Source Depth,16,17,A,win
+音乐剧,杨霡齐,1,Part1,声源深度,Source Depth,16,17,A,win
+音乐剧,王金钰,1,Part6,声源深度,Source Depth,16,17,B,lose
+音乐剧,秦嘉惠,1,Part6,声源深度,Source Depth,16,17,B,lose
+音乐剧,胡源铭,1,Part6,声源深度,Source Depth,16,17,A,win
+音乐剧,苏品睿,1,Part1,声源深度,Source Depth,16,17,a,win
+音乐剧,赵洋逸,1,Part6,声源深度,Source Depth,16,17,B,lose
+音乐剧,陈苏琦,1,Part6,声源深度,Source Depth,16,17,b,lose
+音乐剧,于佳露,2,Part2,声源深度,Source Depth,18,19,无差别,tie
+音乐剧,刘奕杉,2,Part7,声源深度,Source Depth,18,19,B,lose
+音乐剧,刘晔瞳,2,Part7,声源深度,Source Depth,18,19,B,lose
+音乐剧,周怡贝,2,Part2,声源深度,Source Depth,18,19,A,win
+音乐剧,夏培峰,2,Part2,声源深度,Source Depth,18,19,无差别,tie
+音乐剧,姜笑,2,Part7,声源深度,Source Depth,18,19,A,win
+音乐剧,张一涵,2,Part2,声源深度,Source Depth,18,19,B,lose
+音乐剧,张懋,2,Part2,声源深度,Source Depth,18,19,B,lose
+音乐剧,曹竞文,2,Part2,声源深度,Source Depth,18,19,B,lose
+音乐剧,李奕葳,2,Part7,声源深度,Source Depth,18,19,无差,tie
+音乐剧,杨梓彤,2,Part7,声源深度,Source Depth,18,19,A,win
+音乐剧,杨霡齐,2,Part2,声源深度,Source Depth,18,19,A,win
+音乐剧,王金钰,2,Part7,声源深度,Source Depth,18,19,B,lose
+音乐剧,秦嘉惠,2,Part7,声源深度,Source Depth,18,19,B,lose
+音乐剧,胡源铭,2,Part7,声源深度,Source Depth,18,19,B,lose
+音乐剧,苏品睿,2,Part2,声源深度,Source Depth,18,19,B,lose
+音乐剧,赵洋逸,2,Part7,声源深度,Source Depth,18,19,A,win
+音乐剧,陈苏琦,2,Part7,声源深度,Source Depth,18,19,b,lose
+音乐剧,于佳露,1,Part1,沉浸感,Envelopment/Immersion,16,17,A,win
+音乐剧,刘奕杉,1,Part6,沉浸感,Envelopment/Immersion,16,17,A,win
+音乐剧,刘晔瞳,1,Part6,沉浸感,Envelopment/Immersion,16,17,B,lose
+音乐剧,周怡贝,1,Part1,沉浸感,Envelopment/Immersion,16,17,B,lose
+音乐剧,夏培峰,1,Part1,沉浸感,Envelopment/Immersion,16,17,A,win
+音乐剧,姜笑,1,Part6,沉浸感,Envelopment/Immersion,16,17,B,lose
+音乐剧,张一涵,1,Part1,沉浸感,Envelopment/Immersion,16,17,A,win
+音乐剧,张懋,1,Part1,沉浸感,Envelopment/Immersion,16,17,A,win
+音乐剧,曹竞文,1,Part1,沉浸感,Envelopment/Immersion,16,17,B,lose
+音乐剧,李奕葳,1,Part6,沉浸感,Envelopment/Immersion,16,17,A,win
+音乐剧,杨梓彤,1,Part6,沉浸感,Envelopment/Immersion,16,17,B,lose
+音乐剧,杨霡齐,1,Part1,沉浸感,Envelopment/Immersion,16,17,B,lose
+音乐剧,王金钰,1,Part6,沉浸感,Envelopment/Immersion,16,17,B,lose
+音乐剧,秦嘉惠,1,Part6,沉浸感,Envelopment/Immersion,16,17,B,lose
+音乐剧,胡源铭,1,Part6,沉浸感,Envelopment/Immersion,16,17,A,win
+音乐剧,苏品睿,1,Part1,沉浸感,Envelopment/Immersion,16,17,A,win
+音乐剧,赵洋逸,1,Part6,沉浸感,Envelopment/Immersion,16,17,A,win
+音乐剧,陈苏琦,1,Part6,沉浸感,Envelopment/Immersion,16,17,b,lose
+音乐剧,于佳露,2,Part2,沉浸感,Envelopment/Immersion,18,19,A,win
+音乐剧,刘奕杉,2,Part7,沉浸感,Envelopment/Immersion,18,19,B,lose
+音乐剧,刘晔瞳,2,Part7,沉浸感,Envelopment/Immersion,18,19,B,lose
+音乐剧,周怡贝,2,Part2,沉浸感,Envelopment/Immersion,18,19,A,win
+音乐剧,夏培峰,2,Part2,沉浸感,Envelopment/Immersion,18,19,A,win
+音乐剧,姜笑,2,Part7,沉浸感,Envelopment/Immersion,18,19,A,win
+音乐剧,张一涵,2,Part2,沉浸感,Envelopment/Immersion,18,19,A,win
+音乐剧,张懋,2,Part2,沉浸感,Envelopment/Immersion,18,19,B,lose
+音乐剧,曹竞文,2,Part2,沉浸感,Envelopment/Immersion,18,19,A,win
+音乐剧,李奕葳,2,Part7,沉浸感,Envelopment/Immersion,18,19,无差,tie
+音乐剧,杨梓彤,2,Part7,沉浸感,Envelopment/Immersion,18,19,B,lose
+音乐剧,杨霡齐,2,Part2,沉浸感,Envelopment/Immersion,18,19,A,win
+音乐剧,王金钰,2,Part7,沉浸感,Envelopment/Immersion,18,19,A,win
+音乐剧,秦嘉惠,2,Part7,沉浸感,Envelopment/Immersion,18,19,B,lose
+音乐剧,胡源铭,2,Part7,沉浸感,Envelopment/Immersion,18,19,B,lose
+音乐剧,苏品睿,2,Part2,沉浸感,Envelopment/Immersion,18,19,B,lose
+音乐剧,赵洋逸,2,Part7,沉浸感,Envelopment/Immersion,18,19,B,lose
+音乐剧,陈苏琦,2,Part7,沉浸感,Envelopment/Immersion,18,19,a,win
+音乐剧,于佳露,1,Part1,声音外化感,Externalization,16,17,A,win
+音乐剧,刘奕杉,1,Part6,声音外化感,Externalization,16,17,B,lose
+音乐剧,刘晔瞳,1,Part6,声音外化感,Externalization,16,17,B,lose
+音乐剧,周怡贝,1,Part1,声音外化感,Externalization,16,17,B,lose
+音乐剧,夏培峰,1,Part1,声音外化感,Externalization,16,17,A,win
+音乐剧,姜笑,1,Part6,声音外化感,Externalization,16,17,B,lose
+音乐剧,张一涵,1,Part1,声音外化感,Externalization,16,17,A,win
+音乐剧,张懋,1,Part1,声音外化感,Externalization,16,17,A,win
+音乐剧,曹竞文,1,Part1,声音外化感,Externalization,16,17,A,win
+音乐剧,李奕葳,1,Part6,声音外化感,Externalization,16,17,无差,tie
+音乐剧,杨梓彤,1,Part6,声音外化感,Externalization,16,17,B,lose
+音乐剧,杨霡齐,1,Part1,声音外化感,Externalization,16,17,A,win
+音乐剧,王金钰,1,Part6,声音外化感,Externalization,16,17,A,win
+音乐剧,秦嘉惠,1,Part6,声音外化感,Externalization,16,17,B,lose
+音乐剧,胡源铭,1,Part6,声音外化感,Externalization,16,17,无差,tie
+音乐剧,苏品睿,1,Part1,声音外化感,Externalization,16,17,A,win
+音乐剧,赵洋逸,1,Part6,声音外化感,Externalization,16,17,A,win
+音乐剧,陈苏琦,1,Part6,声音外化感,Externalization,16,17,b,lose
+音乐剧,于佳露,2,Part2,声音外化感,Externalization,18,19,B,lose
+音乐剧,刘奕杉,2,Part7,声音外化感,Externalization,18,19,B,lose
+音乐剧,刘晔瞳,2,Part7,声音外化感,Externalization,18,19,B,lose
+音乐剧,周怡贝,2,Part2,声音外化感,Externalization,18,19,A,win
+音乐剧,夏培峰,2,Part2,声音外化感,Externalization,18,19,A,win
+音乐剧,姜笑,2,Part7,声音外化感,Externalization,18,19,A,win
+音乐剧,张一涵,2,Part2,声音外化感,Externalization,18,19,A,win
+音乐剧,张懋,2,Part2,声音外化感,Externalization,18,19,B,lose
+音乐剧,曹竞文,2,Part2,声音外化感,Externalization,18,19,A,win
+音乐剧,李奕葳,2,Part7,声音外化感,Externalization,18,19,无差,tie
+音乐剧,杨梓彤,2,Part7,声音外化感,Externalization,18,19,B,lose
+音乐剧,杨霡齐,2,Part2,声音外化感,Externalization,18,19,A,win
+音乐剧,王金钰,2,Part7,声音外化感,Externalization,18,19,B,lose
+音乐剧,秦嘉惠,2,Part7,声音外化感,Externalization,18,19,无差别,tie
+音乐剧,胡源铭,2,Part7,声音外化感,Externalization,18,19,B,lose
+音乐剧,苏品睿,2,Part2,声音外化感,Externalization,18,19,B,lose
+音乐剧,赵洋逸,2,Part7,声音外化感,Externalization,18,19,B,lose
+音乐剧,陈苏琦,2,Part7,声音外化感,Externalization,18,19,a,win
+音乐剧,于佳露,1,Part1,混响声质量,Reverberation Quality,16,17,A,win
+音乐剧,刘奕杉,1,Part6,混响声质量,Reverberation Quality,16,17,A,win
+音乐剧,刘晔瞳,1,Part6,混响声质量,Reverberation Quality,16,17,B,lose
+音乐剧,周怡贝,1,Part1,混响声质量,Reverberation Quality,16,17,B,lose
+音乐剧,夏培峰,1,Part1,混响声质量,Reverberation Quality,16,17,B,lose
+音乐剧,姜笑,1,Part6,混响声质量,Reverberation Quality,16,17,B,lose
+音乐剧,张一涵,1,Part1,混响声质量,Reverberation Quality,16,17,A,win
+音乐剧,张懋,1,Part1,混响声质量,Reverberation Quality,16,17,B,lose
+音乐剧,曹竞文,1,Part1,混响声质量,Reverberation Quality,16,17,B,lose
+音乐剧,李奕葳,1,Part6,混响声质量,Reverberation Quality,16,17,无差,tie
+音乐剧,杨梓彤,1,Part6,混响声质量,Reverberation Quality,16,17,B,lose
+音乐剧,杨霡齐,1,Part1,混响声质量,Reverberation Quality,16,17,B,lose
+音乐剧,王金钰,1,Part6,混响声质量,Reverberation Quality,16,17,B,lose
+音乐剧,秦嘉惠,1,Part6,混响声质量,Reverberation Quality,16,17,无差别,tie
+音乐剧,胡源铭,1,Part6,混响声质量,Reverberation Quality,16,17,无差,tie
+音乐剧,苏品睿,1,Part1,混响声质量,Reverberation Quality,16,17,无差,tie
+音乐剧,赵洋逸,1,Part6,混响声质量,Reverberation Quality,16,17,无差,tie
+音乐剧,陈苏琦,1,Part6,混响声质量,Reverberation Quality,16,17,b,lose
+音乐剧,于佳露,2,Part2,混响声质量,Reverberation Quality,18,19,A,win
+音乐剧,刘奕杉,2,Part7,混响声质量,Reverberation Quality,18,19,A,win
+音乐剧,刘晔瞳,2,Part7,混响声质量,Reverberation Quality,18,19,B,lose
+音乐剧,周怡贝,2,Part2,混响声质量,Reverberation Quality,18,19,A,win
+音乐剧,夏培峰,2,Part2,混响声质量,Reverberation Quality,18,19,B,lose
+音乐剧,姜笑,2,Part7,混响声质量,Reverberation Quality,18,19,B,lose
+音乐剧,张一涵,2,Part2,混响声质量,Reverberation Quality,18,19,B,lose
+音乐剧,张懋,2,Part2,混响声质量,Reverberation Quality,18,19,无差,tie
+音乐剧,曹竞文,2,Part2,混响声质量,Reverberation Quality,18,19,A,win
+音乐剧,李奕葳,2,Part7,混响声质量,Reverberation Quality,18,19,无差,tie
+音乐剧,杨梓彤,2,Part7,混响声质量,Reverberation Quality,18,19,B,lose
+音乐剧,杨霡齐,2,Part2,混响声质量,Reverberation Quality,18,19,A,win
+音乐剧,王金钰,2,Part7,混响声质量,Reverberation Quality,18,19,B,lose
+音乐剧,秦嘉惠,2,Part7,混响声质量,Reverberation Quality,18,19,B,lose
+音乐剧,胡源铭,2,Part7,混响声质量,Reverberation Quality,18,19,无差,tie
+音乐剧,苏品睿,2,Part2,混响声质量,Reverberation Quality,18,19,无差,tie
+音乐剧,赵洋逸,2,Part7,混响声质量,Reverberation Quality,18,19,B,lose
+音乐剧,陈苏琦,2,Part7,混响声质量,Reverberation Quality,18,19,a,win
+音乐剧,于佳露,1,Part1,混响声能量,Spatial Depth,16,17,无差别,tie
+音乐剧,刘奕杉,1,Part6,混响声能量,Spatial Depth,16,17,A,win
+音乐剧,刘晔瞳,1,Part6,混响声能量,Spatial Depth,16,17,B,lose
+音乐剧,周怡贝,1,Part1,混响声能量,Spatial Depth,16,17,B,lose
+音乐剧,夏培峰,1,Part1,混响声能量,Spatial Depth,16,17,B,lose
+音乐剧,姜笑,1,Part6,混响声能量,Spatial Depth,16,17,B,lose
+音乐剧,张一涵,1,Part1,混响声能量,Spatial Depth,16,17,A,win
+音乐剧,张懋,1,Part1,混响声能量,Spatial Depth,16,17,B,lose
+音乐剧,曹竞文,1,Part1,混响声能量,Spatial Depth,16,17,A,win
+音乐剧,李奕葳,1,Part6,混响声能量,Spatial Depth,16,17,A,win
+音乐剧,杨梓彤,1,Part6,混响声能量,Spatial Depth,16,17,B,lose
+音乐剧,杨霡齐,1,Part1,混响声能量,Spatial Depth,16,17,A,win
+音乐剧,王金钰,1,Part6,混响声能量,Spatial Depth,16,17,B,lose
+音乐剧,秦嘉惠,1,Part6,混响声能量,Spatial Depth,16,17,B,lose
+音乐剧,胡源铭,1,Part6,混响声能量,Spatial Depth,16,17,A,win
+音乐剧,苏品睿,1,Part1,混响声能量,Spatial Depth,16,17,无差,tie
+音乐剧,赵洋逸,1,Part6,混响声能量,Spatial Depth,16,17,B,lose
+音乐剧,陈苏琦,1,Part6,混响声能量,Spatial Depth,16,17,b,lose
+音乐剧,于佳露,2,Part2,混响声能量,Spatial Depth,18,19,A,win
+音乐剧,刘奕杉,2,Part7,混响声能量,Spatial Depth,18,19,A,win
+音乐剧,刘晔瞳,2,Part7,混响声能量,Spatial Depth,18,19,A,win
+音乐剧,周怡贝,2,Part2,混响声能量,Spatial Depth,18,19,A,win
+音乐剧,夏培峰,2,Part2,混响声能量,Spatial Depth,18,19,B,lose
+音乐剧,姜笑,2,Part7,混响声能量,Spatial Depth,18,19,B,lose
+音乐剧,张一涵,2,Part2,混响声能量,Spatial Depth,18,19,B,lose
+音乐剧,张懋,2,Part2,混响声能量,Spatial Depth,18,19,无差,tie
+音乐剧,曹竞文,2,Part2,混响声能量,Spatial Depth,18,19,A,win
+音乐剧,李奕葳,2,Part7,混响声能量,Spatial Depth,18,19,无差,tie
+音乐剧,杨梓彤,2,Part7,混响声能量,Spatial Depth,18,19,B,lose
+音乐剧,杨霡齐,2,Part2,混响声能量,Spatial Depth,18,19,A,win
+音乐剧,王金钰,2,Part7,混响声能量,Spatial Depth,18,19,B,lose
+音乐剧,秦嘉惠,2,Part7,混响声能量,Spatial Depth,18,19,B,lose
+音乐剧,胡源铭,2,Part7,混响声能量,Spatial Depth,18,19,无差,tie
+音乐剧,苏品睿,2,Part2,混响声能量,Spatial Depth,18,19,无差,tie
+音乐剧,赵洋逸,2,Part7,混响声能量,Spatial Depth,18,19,B,lose
+音乐剧,陈苏琦,2,Part7,混响声能量,Spatial Depth,18,19,a,win

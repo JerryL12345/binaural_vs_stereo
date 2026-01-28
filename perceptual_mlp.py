@@ -1,22 +1,24 @@
 """
-留一法交叉验证感知 MLP 回归
+留一法交叉验证感知 MLP 回归（维度级别独立注意力机制）
 将客观音频特征映射到主观感知维度的神经网络。
 
-12 个主观感知维度:
+11 个主观感知维度（带独立注意力）:
 - 1.1 明亮度：中、高音是否充分、饱满而且不刺耳
 - 1.2 厚重感：低频是否充足、强劲，听感有力度，但又不会轰头、模糊
 - 1.3 清晰度：所有声音元素细节是否清晰
 - 1.4 频谱均衡：高中低频比例是否合适，有无过分突出某个频段
 
 - 2.1 定位精准：水平/垂直方向定位是否清晰，能否听清各声音元素的位置
-- 2.2 移动声源定位连续性：声源运动过程位置是否清晰可辨，听感上是否不自然
-- 2.3 声源宽度：声音元素在左右方向上的展开情况
-- 2.4 声源深度：声源在前后方向上是否有延展性，而不是单一平面
+- 2.2 声源宽度：声音元素在左右方向上的展开情况
+- 2.3 声源深度：声源在前后方向上是否有延展性，而不是单一平面
 
 - 3.1 沉浸感：是否感觉被声音包围或环绕，感知处于声场之中
 - 3.2 声音外化感：声音定位不局限于头内，而是处于头外
 - 3.3 混响声质量：混响是否自然，无噪声/失真/梳状滤波/强度不均等问题
 - 3.4 混响声能量：混响能量多少，充足但不过分为最佳
+
+【V3.2.0 更新】维度级别的独立注意力机制：
+每个主观维度都有自己独立的注意力权重，用于学习该维度最重要的63个客观特征。
 """
 
 import numpy as np
@@ -27,7 +29,6 @@ from torch.utils.data import TensorDataset, DataLoader
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import mean_squared_error
 from scipy.stats import pearsonr
-from sklearn.cluster import KMeans
 import logging
 from typing import Tuple, Dict, List, Optional
 from tqdm import tqdm
@@ -37,38 +38,39 @@ logger = logging.getLogger(__name__)
 
 class PerceptualMLP(nn.Module):
     """
-    基于特征注意力机制的感知 MLP 神经网络。
+    基于维度级别特征注意力机制的感知 MLP 神经网络（V3.2.0）。
     
-    架构（Attention MLP）:
-    - 输入层: n_objective_features (+ 可选分类特征)
-    - 特征注意力模块: 自动学习特征重要性权重
-    - 编码器: 128 → 64 → 32 (逐步降维 + BatchNorm + Dropout)
-    - 输出层: 12 个主观维度 (每个感知维度一个)
+    架构（Dimension-wise Attention MLP）:
+    - 输入层: 63个客观特征维度
+    - 维度级注意力模块: 每个主观维度都有自己独立的注意力权重
+      * 为每个主观维度学习它对63个客观特征的权重分布
+      * 共计11×63=693个独立学习的注意力权重
+    - 共享编码器: 128 → 64 → 32（所有维度共享）
+    - 输出层: 11 个主观维度（每个维度独立输出）
     
     优势:
-    - 避免信息瓶颈：60+ 维逐步压缩，保留关键信息
-    - 特征选择：注意力机制自动学习哪些特征对预测重要
-    - 防过拟合：BatchNorm + 渐进式 Dropout (0.3 → 0.2 → 0.1)
-    - 可解释性：可提取注意力权重分析特征重要性
+    - 维度特异性：每个主观维度的注意力机制独立训练，捕捉维度特有的特征依赖
+    - 可解释性：可直接提取每个维度的特征重要性排序（63维排序×11个维度）
+    - 特征选择：自动学习哪些客观特征对哪个主观维度最重要
+    - 参数高效：注意力权重共693个，远小于完全独立模型
     """
     
-    # Subjective perceptual dimensions (12 dims)
+    # Subjective perceptual dimensions (11 dims - removed Movement Continuity)
     PERCEPTUAL_DIMS = {
         # Timbral Quality (音质) - 4 dims
         'brightness': 0,  # 1.1 明亮度
         'fullness_thickness': 1,  # 1.2 厚重感
         'clarity': 2,  # 1.3 清晰度
         'spectral_balance': 3,  # 1.4 频谱均衡
-        # Localization (定位) - 4 dims
+        # Localization (定位) - 3 dims
         'localization_precision': 4,  # 2.1 定位精准度
-        'movement_continuity': 5,  # 2.2 移动连续性
-        'source_width': 6,  # 2.3 声源宽度/ASW
-        'source_depth': 7,  # 2.4 声源深度
+        'source_width': 5,  # 2.2 声源宽度/ASW
+        'source_depth': 6,  # 2.3 声源深度
         # Spatial Impression (空间感) - 4 dims
-        'envelopment_immersion': 8,  # 3.1 包围感/沉浸感
-        'externalization': 9,  # 3.2 声音外化感
-        'reverberation_quality': 10,  # 3.3 混响质量
-        'reverberation_energy': 11  # 3.4 混响能量
+        'envelopment_immersion': 7,  # 3.1 包围感/沉浸感
+        'externalization': 8,  # 3.2 声音外化感
+        'reverberation_quality': 9,  # 3.3 混响质量
+        'reverberation_energy': 10  # 3.4 混响能量
     }
     
     PERCEPTUAL_DIM_NAMES = [
@@ -77,7 +79,6 @@ class PerceptualMLP(nn.Module):
         "Clarity",
         "Spectral Balance",
         "Localization Precision",
-        "Movement Continuity",
         "Source Width",
         "Source Depth",
         "Envelopment/Immersion",
@@ -89,23 +90,23 @@ class PerceptualMLP(nn.Module):
     def __init__(
         self,
         input_dim: int,
-        hidden_dim: int = 64,  # 默认改为 64（注意力后的主干维度）
+        hidden_dim: int = 64,  # 共享编码器的隐藏维度
         dropout_rate: float = 0.1,
-        output_dim: int = 12
+        output_dim: int = 11  # 11个主观维度
     ):
         """
-        初始化 Attention MLP。
+        初始化 Dimension-wise Attention MLP。
         
         参数:
         -----------
         input_dim : int
-            输入特征数量（60+ 维 + 可选类别特征）
+            输入特征数量（63维客观特征）
         hidden_dim : int
-            主干网络隐藏维度（默认: 64，注意力模块会保持 input_dim）
+            共享编码器的隐藏维度（默认: 64）
         dropout_rate : float
-            基础丢弃率（默认: 0.1，编码器会使用递减策略）
+            基础丢弃率（默认: 0.1）
         output_dim : int
-            输出维度数量（默认: 12 个感知维度）
+            输出维度数量（默认: 11 个感知维度）
         """
         super(PerceptualMLP, self).__init__()
         
@@ -113,18 +114,25 @@ class PerceptualMLP(nn.Module):
         self.hidden_dim = hidden_dim
         self.output_dim = output_dim
         
-        # ========== 特征注意力模块 ==========
-        # 学习每个特征的重要性权重
-        self.feature_attention = nn.Sequential(
-            nn.Linear(input_dim, input_dim),
-            nn.LayerNorm(input_dim),  # 稳定训练
-            nn.Sigmoid()  # 输出 [0,1] 权重
-        )
+        # ========== 维度级别的独立特征注意力模块 ==========
+        # 为每个主观维度创建独立的注意力机制
+        # 每个维度学习一个长度为 input_dim 的权重向量
+        self.dimension_attention = nn.ModuleList([
+            nn.Sequential(
+                nn.Linear(input_dim, input_dim),
+                nn.LayerNorm(input_dim),
+                nn.Sigmoid()  # 输出 [0,1] 权重
+            )
+            for _ in range(output_dim)
+        ])
+        
+        # 存储所有维度的注意力权重（用于可视化和分析）
+        self.last_attention_weights = None  # (output_dim, input_dim)
         
         # ========== 输入归一化 ==========
         self.input_bn = nn.BatchNorm1d(input_dim)
         
-        # ========== 编码器：逐步降维 ==========
+        # ========== 共享编码器：逐步降维 ==========
         # 128 维：初步提取高层特征
         self.encoder_layer1 = nn.Sequential(
             nn.Linear(input_dim, 128),
@@ -152,17 +160,14 @@ class PerceptualMLP(nn.Module):
         # ========== 输出层 ==========
         self.output_layer = nn.Linear(32, output_dim)
         
-        # 用于存储最后一次前向传播的注意力权重（可用于可视化）
-        self.last_attention_weights = None
-        
-    def forward(self, x: torch.Tensor, return_attention: bool = False) -> torch.Tensor:
+    def forward(self, x: torch.Tensor, return_attention: bool = False):
         """
-        前向传播。
+        前向传播（维度级注意力机制）。
         
         参数:
         -----------
         x : torch.Tensor (batch_size, input_dim)
-            输入特征
+            输入特征（63维客观特征）
         return_attention : bool
             是否返回注意力权重（用于可视化分析）
             
@@ -170,37 +175,83 @@ class PerceptualMLP(nn.Module):
         --------
         out : torch.Tensor (batch_size, output_dim)
             预测的感知分值
-        或 (out, attention_weights) 如果 return_attention=True
+        或 (out, attention_weights_dict) 如果 return_attention=True
+          attention_weights_dict: {
+              'weights': np.ndarray (output_dim, input_dim),  # 每个维度的注意力权重
+              'tensor': torch.Tensor (batch_size*output_dim, input_dim)  # 计算过程中的权重
+          }
         """
+        batch_size = x.size(0)
+        
         # 输入归一化（处理单样本情况）
-        if x.size(0) > 1:
+        if batch_size > 1:
             x_norm = self.input_bn(x)
         else:
             # 单样本时跳过 BatchNorm
             x_norm = x
         
-        # 计算特征注意力权重
-        attention_weights = self.feature_attention(x_norm)
-        self.last_attention_weights = attention_weights.detach()  # 存储用于分析
+        # ========== 维度级别的注意力加权 ==========
+        # 为每个维度应用不同的注意力权重
+        x_weighted_list = []
+        attention_weights_list = []
         
-        # 应用注意力加权
-        x_weighted = x_norm * attention_weights
+        for dim_idx in range(self.output_dim):
+            # 计算第 dim_idx 个维度的注意力权重
+            attention_w = self.dimension_attention[dim_idx](x_norm)  # (batch_size, input_dim)
+            
+            # 应用注意力加权
+            x_weighted = x_norm * attention_w  # (batch_size, input_dim)
+            x_weighted_list.append(x_weighted)
+            attention_weights_list.append(attention_w.detach())
         
-        # 逐层编码（单样本时 BatchNorm 自动切换到 eval 模式）
-        h1 = self.encoder_layer1(x_weighted)
+        # 堆叠所有加权后的特征
+        # x_weighted_all: (batch_size*output_dim, input_dim)
+        x_weighted_all = torch.cat(x_weighted_list, dim=0)
+        
+        # 存储注意力权重供后续分析
+        attention_weights_tensor = torch.cat(attention_weights_list, dim=0)  # (batch_size*output_dim, input_dim)
+        self.last_attention_weights = attention_weights_tensor.detach()
+        
+        # ========== 共享编码器 ==========
+        h1 = self.encoder_layer1(x_weighted_all)
         h2 = self.encoder_layer2(h1)
         h3 = self.encoder_layer3(h2)
         
-        # 输出预测
-        out = self.output_layer(h3)
+        # ========== 输出层 ==========
+        out_all = self.output_layer(h3)  # (batch_size*output_dim, output_dim)
+        
+        # 重新整形输出为 (batch_size, output_dim)
+        # out_all 的形状是 (batch_size*output_dim, output_dim)
+        # 我们需要将其变为 (batch_size, output_dim)
+        # 方法：对角线元素提取或按维度顺序重排
+        out_list = []
+        for dim_idx in range(self.output_dim):
+            # 取第 dim_idx 个维度对应的批次的第 dim_idx 个输出
+            start_idx = dim_idx * batch_size
+            end_idx = (dim_idx + 1) * batch_size
+            out_list.append(out_all[start_idx:end_idx, dim_idx])  # (batch_size,)
+        
+        out = torch.stack(out_list, dim=1)  # (batch_size, output_dim)
         
         if return_attention:
-            return out, attention_weights
+            # 提取每个维度的平均注意力权重
+            attention_weights_np = attention_weights_tensor.mean(dim=0).cpu().numpy()  # (input_dim,)
+            
+            # 或者返回完整的维度级权重
+            attention_weights_by_dim = []
+            for dim_idx in range(self.output_dim):
+                start_idx = dim_idx * batch_size
+                end_idx = (dim_idx + 1) * batch_size
+                dim_weights = attention_weights_tensor[start_idx:end_idx].mean(dim=0).cpu().numpy()
+                attention_weights_by_dim.append(dim_weights)
+            attention_weights_by_dim = np.array(attention_weights_by_dim)  # (output_dim, input_dim)
+            
+            return out, attention_weights_by_dim
         return out
     
-    def get_feature_importance(self, X: torch.Tensor) -> np.ndarray:
+    def get_feature_importance_by_dimension(self, X: torch.Tensor) -> Dict[str, np.ndarray]:
         """
-        获取特征重要性（平均注意力权重）。
+        获取每个主观维度的特征重要性排序。
         
         参数:
         -----------
@@ -209,14 +260,30 @@ class PerceptualMLP(nn.Module):
             
         返回:
         --------
-        importance : np.ndarray (input_dim,)
-            每个特征的平均重要性分数
+        importance_dict : dict
+            {
+                'dim_0_Brightness': np.ndarray (input_dim,),  # 第0维的特征重要性
+                'dim_1_FullnessThickness': np.ndarray (input_dim,),
+                ...
+                'dim_10_ReverbEnergy': np.ndarray (input_dim,),
+                'avg_importance': np.ndarray (input_dim,)  # 平均重要性
+            }
         """
         self.eval()
         with torch.no_grad():
-            _, attention_weights = self.forward(X, return_attention=True)
-            importance = attention_weights.mean(dim=0).cpu().numpy()
-        return importance
+            _, attention_weights_by_dim = self.forward(X, return_attention=True)
+            # attention_weights_by_dim: (output_dim, input_dim)
+            
+            importance_dict = {}
+            for dim_idx in range(self.output_dim):
+                dim_name = self.PERCEPTUAL_DIM_NAMES[dim_idx].replace('/', '')
+                key = f"dim_{dim_idx}_{dim_name}"
+                importance_dict[key] = attention_weights_by_dim[dim_idx]
+            
+            # 添加平均重要性
+            importance_dict['avg_importance'] = attention_weights_by_dim.mean(axis=0)
+            
+        return importance_dict
 
 
 class PerceptualMLPTrainer:
@@ -314,58 +381,9 @@ class PerceptualMLPTrainer:
     
     def _infer_categories_if_missing(self, X: np.ndarray, categories: Optional[np.ndarray] = None) -> Tuple[np.ndarray, bool]:
         """
-        如果没有提供类别标签，使用 KMeans 自动生成。
-        
-        参数
-        -----
-        X : np.ndarray
-            特征矩阵 (n_samples, n_features)
-        categories : Optional[np.ndarray]
-            类别标签 (n_samples,)，如果为 None 则自动生成
-        
-        返回
-        -----
-        categories : np.ndarray
-            类别标签
-        was_inferred : bool
-            是否是推断的（True）还是提供的（False）
         """
-        if categories is not None:
-            return categories, False
-        
-        # 使用 KMeans 自动聚类
-        logger.info("未提供类别标签，使用 KMeans (n_clusters=3) 进行自动聚类...")
-        kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
-        categories = kmeans.fit_predict(X)
-        logger.info(f"自动聚类完成：{np.bincount(categories)} (簇数: 3)")
-        
-        return categories, True
+        return categories
     
-    def _append_category_features(self, X: np.ndarray, categories: np.ndarray) -> np.ndarray:
-        """
-        将类别标签作为 One-hot 编码特征拼接到特征矩阵。
-        
-        参数
-        -----
-        X : np.ndarray
-            原始特征矩阵 (n_samples, n_features)
-        categories : np.ndarray
-            类别标签 (n_samples,)
-        
-        返回
-        -----
-        X_with_cat : np.ndarray
-            拼接类别特征后的矩阵 (n_samples, n_features + n_classes)
-        """
-        n_classes = len(np.unique(categories))
-        one_hot = np.zeros((len(categories), n_classes))
-        one_hot[np.arange(len(categories)), categories] = 1
-        
-        X_with_cat = np.concatenate([X, one_hot], axis=1)
-        
-        logger.info(f"类别特征已拼接：{X.shape} + {one_hot.shape} = {X_with_cat.shape}")
-        
-        return X_with_cat
     
     def train_loocv(
         self,
@@ -392,20 +410,8 @@ class PerceptualMLPTrainer:
         返回
         -------
         results : dict
-            LOOCV 结果包括预测、相关性、RMSE、类别信息
+            LOOCV 结果包括预测、相关性、RMSE
         """
-        # 处理类别标签
-        categories_used, categories_inferred = self._infer_categories_if_missing(X, categories)
-        
-        # 如果使用了类别，拼接 One-hot 编码特征
-        if categories_used is not None:
-            X_original = X.copy()
-            X = self._append_category_features(X, categories_used)
-            input_dim = X.shape[1]
-            
-            # 更新 trainer 的 input_dim
-            self.input_dim = input_dim
-        
         n_samples = X.shape[0]
         n_dims = Y.shape[1]
         
@@ -488,13 +494,12 @@ class PerceptualMLPTrainer:
             with torch.no_grad():
                 model.eval()
                 X_test_dev = X_test_t.to(self.device)
-                pred_scaled, attention_weights = model(X_test_dev, return_attention=True)
+                pred_scaled, attention_weights_by_dim = model(X_test_dev, return_attention=True)
                 pred_scaled = pred_scaled.cpu().numpy()
                 pred = self.scaler_Y.inverse_transform(pred_scaled)
                 
-                # 收集注意力权重
-                attention_weights_np = attention_weights.cpu().numpy()[0]  # (input_dim,)
-                all_attention_weights.append(attention_weights_np)
+                # 收集维度级的注意力权重 (output_dim, input_dim)
+                all_attention_weights.append(attention_weights_by_dim)
             
             all_predictions[test_idx] = pred[0]
         
@@ -510,9 +515,16 @@ class PerceptualMLPTrainer:
                 logger.info(f"维度 {dim_idx+1} ({dimension_names[dim_idx]}): "
                            f"r={corr:.4f}, RMSE={rmse:.4f}")
         
-        # 计算平均注意力权重（特征重要性）
-        attention_weights_matrix = np.array(all_attention_weights)  # (n_samples, input_dim)
-        feature_importance = attention_weights_matrix.mean(axis=0)  # (input_dim,)
+        # ========== 维度级别的特征重要性计算 ==========
+        # all_attention_weights: list of (output_dim, input_dim) arrays
+        # 堆叠为 (n_samples, output_dim, input_dim)
+        attention_weights_tensor = np.array(all_attention_weights)  # (n_samples, output_dim, input_dim)
+        
+        # 计算每个维度的平均特征重要性
+        dimension_feature_importance = attention_weights_tensor.mean(axis=0)  # (output_dim, input_dim)
+        
+        # 计算全局平均重要性（所有维度的平均）
+        global_feature_importance = dimension_feature_importance.mean(axis=0)  # (input_dim,)
         
         results = {
             'predictions': all_predictions,
@@ -522,21 +534,17 @@ class PerceptualMLPTrainer:
             'mean_correlation': np.mean(all_correlations),
             'mean_rmse': np.mean(all_rmse),
             'dimension_names': dimension_names,
-            'categories_used': categories_used,
-            'categories_inferred': categories_inferred,
-            'attention_weights': attention_weights_matrix,  # (n_samples, input_dim)
-            'feature_importance': feature_importance,  # (input_dim,) 平均重要性
+            'attention_weights': attention_weights_tensor,  # (n_samples, output_dim, input_dim) 【维度级】
+            'dimension_feature_importance': dimension_feature_importance,  # (output_dim, input_dim)【新增】
+            'feature_importance': global_feature_importance,  # (input_dim,) 全局平均重要性
         }
         
         if self.verbose:
-            logger.info(f"\nLOOCV 完成 (Attention MLP):")
+            logger.info(f"\nLOOCV 完成 (Dimension-wise Attention MLP V3.2.0):")
             logger.info(f"  平均相关系数: {results['mean_correlation']:.4f}")
             logger.info(f"  平均 RMSE: {results['mean_rmse']:.4f}")
-            logger.info(f"  特征重要性: 已计算（{len(feature_importance)} 个特征）")
-            if categories_inferred:
-                logger.info(f"  类别标签：自动推断 (KMeans)")
-            else:
-                logger.info(f"  类别标签：用户提供")
+            logger.info(f"  维度级特征重要性: ({n_dims} 维度 × {X.shape[1]} 特征)")
+            logger.info(f"  全局特征重要性: {len(global_feature_importance)} 个特征")
         
         return results
     

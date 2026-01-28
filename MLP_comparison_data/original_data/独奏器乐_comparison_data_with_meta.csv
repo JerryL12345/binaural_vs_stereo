@@ -1,0 +1,485 @@
+﻿genre,subject,part_order,dimension,dimension_zh,sample_i,sample_j,result,choice_raw
+独奏器乐,刘一,1,Brightness,明亮度,0,1,win,A
+独奏器乐,刘一,2,Brightness,明亮度,2,3,win,A
+独奏器乐,刘万骞,1,Brightness,明亮度,0,1,lose,B
+独奏器乐,刘万骞,2,Brightness,明亮度,2,3,win,A
+独奏器乐,刘亚琛,1,Brightness,明亮度,0,1,lose,B
+独奏器乐,刘亚琛,2,Brightness,明亮度,2,3,tie,无差别
+独奏器乐,刘家祎,1,Brightness,明亮度,0,1,lose,B
+独奏器乐,刘家祎,2,Brightness,明亮度,2,3,win,A
+独奏器乐,叶思峤,1,Brightness,明亮度,0,1,win,A
+独奏器乐,叶思峤,2,Brightness,明亮度,2,3,lose,B
+独奏器乐,孙楚皓,1,Brightness,明亮度,0,1,win,A
+独奏器乐,孙楚皓,2,Brightness,明亮度,2,3,win,A
+独奏器乐,孙浩然,1,Brightness,明亮度,0,1,lose,B
+独奏器乐,孙浩然,2,Brightness,明亮度,2,3,win,A
+独奏器乐,朱昊轩,1,Brightness,明亮度,0,1,win,A
+独奏器乐,朱昊轩,2,Brightness,明亮度,2,3,win,A
+独奏器乐,李焕赫,1,Brightness,明亮度,0,1,win,A
+独奏器乐,李焕赫,2,Brightness,明亮度,2,3,lose,B
+独奏器乐,李英卓,1,Brightness,明亮度,0,1,win,A
+独奏器乐,李英卓,2,Brightness,明亮度,2,3,tie,无差
+独奏器乐,杨艺丹,1,Brightness,明亮度,0,1,win,A
+独奏器乐,杨艺丹,2,Brightness,明亮度,2,3,lose,B
+独奏器乐,杨若晗,1,Brightness,明亮度,0,1,lose,B
+独奏器乐,杨若晗,2,Brightness,明亮度,2,3,lose,B
+独奏器乐,王黄滋,1,Brightness,明亮度,0,1,win,A
+独奏器乐,王黄滋,2,Brightness,明亮度,2,3,win,A
+独奏器乐,胡源铭,1,Brightness,明亮度,0,1,tie,无差
+独奏器乐,胡源铭,2,Brightness,明亮度,2,3,tie,无差
+独奏器乐,董欣宜,1,Brightness,明亮度,0,1,win,a
+独奏器乐,董欣宜,2,Brightness,明亮度,2,3,lose,b
+独奏器乐,薛相宜,1,Brightness,明亮度,0,1,win,A
+独奏器乐,薛相宜,2,Brightness,明亮度,2,3,win,A
+独奏器乐,谢予瀚,1,Brightness,明亮度,0,1,win,A
+独奏器乐,谢予瀚,2,Brightness,明亮度,2,3,win,A
+独奏器乐,赵天乐尔,1,Brightness,明亮度,0,1,lose,B
+独奏器乐,赵天乐尔,2,Brightness,明亮度,2,3,lose,B
+独奏器乐,赵晨翔,1,Brightness,明亮度,0,1,lose,B
+独奏器乐,赵晨翔,2,Brightness,明亮度,2,3,win,A
+独奏器乐,郑卓凡,1,Brightness,明亮度,0,1,lose,B
+独奏器乐,郑卓凡,2,Brightness,明亮度,2,3,win,A
+独奏器乐,陈羽瑶,1,Brightness,明亮度,0,1,lose,B
+独奏器乐,陈羽瑶,2,Brightness,明亮度,2,3,lose,B
+独奏器乐,隗一鸣,1,Brightness,明亮度,0,1,lose,B
+独奏器乐,隗一鸣,2,Brightness,明亮度,2,3,lose,B
+独奏器乐,刘一,1,Fullness/Thickness,厚重感,0,1,lose,B
+独奏器乐,刘一,2,Fullness/Thickness,厚重感,2,3,win,A
+独奏器乐,刘万骞,1,Fullness/Thickness,厚重感,0,1,lose,B
+独奏器乐,刘万骞,2,Fullness/Thickness,厚重感,2,3,lose,B
+独奏器乐,刘亚琛,1,Fullness/Thickness,厚重感,0,1,lose,B
+独奏器乐,刘亚琛,2,Fullness/Thickness,厚重感,2,3,tie,无差别
+独奏器乐,刘家祎,1,Fullness/Thickness,厚重感,0,1,win,A
+独奏器乐,刘家祎,2,Fullness/Thickness,厚重感,2,3,lose,B
+独奏器乐,叶思峤,1,Fullness/Thickness,厚重感,0,1,lose,B
+独奏器乐,叶思峤,2,Fullness/Thickness,厚重感,2,3,win,A
+独奏器乐,孙楚皓,1,Fullness/Thickness,厚重感,0,1,lose,B
+独奏器乐,孙楚皓,2,Fullness/Thickness,厚重感,2,3,tie,无差别
+独奏器乐,孙浩然,1,Fullness/Thickness,厚重感,0,1,win,A
+独奏器乐,孙浩然,2,Fullness/Thickness,厚重感,2,3,win,A
+独奏器乐,朱昊轩,1,Fullness/Thickness,厚重感,0,1,lose,B
+独奏器乐,朱昊轩,2,Fullness/Thickness,厚重感,2,3,lose,B
+独奏器乐,李焕赫,1,Fullness/Thickness,厚重感,0,1,tie,WU
+独奏器乐,李焕赫,2,Fullness/Thickness,厚重感,2,3,win,A
+独奏器乐,李英卓,1,Fullness/Thickness,厚重感,0,1,win,A
+独奏器乐,李英卓,2,Fullness/Thickness,厚重感,2,3,lose,B
+独奏器乐,杨艺丹,1,Fullness/Thickness,厚重感,0,1,lose,B
+独奏器乐,杨艺丹,2,Fullness/Thickness,厚重感,2,3,win,A
+独奏器乐,杨若晗,1,Fullness/Thickness,厚重感,0,1,win,A
+独奏器乐,杨若晗,2,Fullness/Thickness,厚重感,2,3,win,A
+独奏器乐,王黄滋,1,Fullness/Thickness,厚重感,0,1,lose,B
+独奏器乐,王黄滋,2,Fullness/Thickness,厚重感,2,3,win,A
+独奏器乐,胡源铭,1,Fullness/Thickness,厚重感,0,1,tie,无差
+独奏器乐,胡源铭,2,Fullness/Thickness,厚重感,2,3,tie,无差
+独奏器乐,董欣宜,1,Fullness/Thickness,厚重感,0,1,lose,b
+独奏器乐,董欣宜,2,Fullness/Thickness,厚重感,2,3,lose,b
+独奏器乐,薛相宜,1,Fullness/Thickness,厚重感,0,1,lose,B
+独奏器乐,薛相宜,2,Fullness/Thickness,厚重感,2,3,lose,B
+独奏器乐,谢予瀚,1,Fullness/Thickness,厚重感,0,1,lose,B
+独奏器乐,谢予瀚,2,Fullness/Thickness,厚重感,2,3,lose,B
+独奏器乐,赵天乐尔,1,Fullness/Thickness,厚重感,0,1,win,A
+独奏器乐,赵天乐尔,2,Fullness/Thickness,厚重感,2,3,win,A
+独奏器乐,赵晨翔,1,Fullness/Thickness,厚重感,0,1,lose,B
+独奏器乐,赵晨翔,2,Fullness/Thickness,厚重感,2,3,lose,B
+独奏器乐,郑卓凡,1,Fullness/Thickness,厚重感,0,1,lose,B
+独奏器乐,郑卓凡,2,Fullness/Thickness,厚重感,2,3,lose,B
+独奏器乐,陈羽瑶,1,Fullness/Thickness,厚重感,0,1,win,A
+独奏器乐,陈羽瑶,2,Fullness/Thickness,厚重感,2,3,win,A
+独奏器乐,隗一鸣,1,Fullness/Thickness,厚重感,0,1,win,A
+独奏器乐,隗一鸣,2,Fullness/Thickness,厚重感,2,3,win,A
+独奏器乐,刘一,1,Clarity,清晰度,0,1,lose,B
+独奏器乐,刘一,2,Clarity,清晰度,2,3,lose,B
+独奏器乐,刘万骞,1,Clarity,清晰度,0,1,lose,B
+独奏器乐,刘万骞,2,Clarity,清晰度,2,3,win,A
+独奏器乐,刘亚琛,1,Clarity,清晰度,0,1,lose,B
+独奏器乐,刘亚琛,2,Clarity,清晰度,2,3,tie,无差别
+独奏器乐,刘家祎,1,Clarity,清晰度,0,1,lose,B
+独奏器乐,刘家祎,2,Clarity,清晰度,2,3,win,A
+独奏器乐,叶思峤,1,Clarity,清晰度,0,1,lose,B
+独奏器乐,叶思峤,2,Clarity,清晰度,2,3,lose,B
+独奏器乐,孙楚皓,1,Clarity,清晰度,0,1,lose,B
+独奏器乐,孙楚皓,2,Clarity,清晰度,2,3,lose,B
+独奏器乐,孙浩然,1,Clarity,清晰度,0,1,lose,B
+独奏器乐,孙浩然,2,Clarity,清晰度,2,3,win,A
+独奏器乐,朱昊轩,1,Clarity,清晰度,0,1,win,A
+独奏器乐,朱昊轩,2,Clarity,清晰度,2,3,tie,无差别
+独奏器乐,李焕赫,1,Clarity,清晰度,0,1,lose,B
+独奏器乐,李焕赫,2,Clarity,清晰度,2,3,lose,B
+独奏器乐,李英卓,1,Clarity,清晰度,0,1,win,A
+独奏器乐,李英卓,2,Clarity,清晰度,2,3,tie,无差
+独奏器乐,杨艺丹,1,Clarity,清晰度,0,1,win,A
+独奏器乐,杨艺丹,2,Clarity,清晰度,2,3,lose,B
+独奏器乐,杨若晗,1,Clarity,清晰度,0,1,lose,B
+独奏器乐,杨若晗,2,Clarity,清晰度,2,3,lose,B
+独奏器乐,王黄滋,1,Clarity,清晰度,0,1,win,A
+独奏器乐,王黄滋,2,Clarity,清晰度,2,3,win,A
+独奏器乐,胡源铭,1,Clarity,清晰度,0,1,tie,无差
+独奏器乐,胡源铭,2,Clarity,清晰度,2,3,tie,无差
+独奏器乐,董欣宜,1,Clarity,清晰度,0,1,win,a
+独奏器乐,董欣宜,2,Clarity,清晰度,2,3,lose,b
+独奏器乐,薛相宜,1,Clarity,清晰度,0,1,win,A
+独奏器乐,薛相宜,2,Clarity,清晰度,2,3,lose,B
+独奏器乐,谢予瀚,1,Clarity,清晰度,0,1,lose,B
+独奏器乐,谢予瀚,2,Clarity,清晰度,2,3,win,A
+独奏器乐,赵天乐尔,1,Clarity,清晰度,0,1,lose,B
+独奏器乐,赵天乐尔,2,Clarity,清晰度,2,3,tie,无差别
+独奏器乐,赵晨翔,1,Clarity,清晰度,0,1,lose,B
+独奏器乐,赵晨翔,2,Clarity,清晰度,2,3,win,A
+独奏器乐,郑卓凡,1,Clarity,清晰度,0,1,lose,B
+独奏器乐,郑卓凡,2,Clarity,清晰度,2,3,win,A
+独奏器乐,陈羽瑶,1,Clarity,清晰度,0,1,lose,B
+独奏器乐,陈羽瑶,2,Clarity,清晰度,2,3,lose,B
+独奏器乐,隗一鸣,1,Clarity,清晰度,0,1,lose,B
+独奏器乐,隗一鸣,2,Clarity,清晰度,2,3,lose,B
+独奏器乐,刘一,1,Spectral Balance,频谱均衡,0,1,lose,B
+独奏器乐,刘一,2,Spectral Balance,频谱均衡,2,3,lose,B
+独奏器乐,刘万骞,1,Spectral Balance,频谱均衡,0,1,lose,B
+独奏器乐,刘万骞,2,Spectral Balance,频谱均衡,2,3,lose,B
+独奏器乐,刘亚琛,1,Spectral Balance,频谱均衡,0,1,lose,B
+独奏器乐,刘亚琛,2,Spectral Balance,频谱均衡,2,3,tie,无差别
+独奏器乐,刘家祎,1,Spectral Balance,频谱均衡,0,1,lose,B
+独奏器乐,刘家祎,2,Spectral Balance,频谱均衡,2,3,win,A
+独奏器乐,叶思峤,1,Spectral Balance,频谱均衡,0,1,win,A
+独奏器乐,叶思峤,2,Spectral Balance,频谱均衡,2,3,lose,B
+独奏器乐,孙楚皓,1,Spectral Balance,频谱均衡,0,1,lose,B
+独奏器乐,孙楚皓,2,Spectral Balance,频谱均衡,2,3,lose,B
+独奏器乐,孙浩然,1,Spectral Balance,频谱均衡,0,1,lose,B
+独奏器乐,孙浩然,2,Spectral Balance,频谱均衡,2,3,lose,B
+独奏器乐,朱昊轩,1,Spectral Balance,频谱均衡,0,1,tie,无差别
+独奏器乐,朱昊轩,2,Spectral Balance,频谱均衡,2,3,lose,B
+独奏器乐,李焕赫,1,Spectral Balance,频谱均衡,0,1,lose,B
+独奏器乐,李焕赫,2,Spectral Balance,频谱均衡,2,3,lose,B
+独奏器乐,李英卓,1,Spectral Balance,频谱均衡,0,1,win,A
+独奏器乐,李英卓,2,Spectral Balance,频谱均衡,2,3,tie,无差
+独奏器乐,杨艺丹,1,Spectral Balance,频谱均衡,0,1,win,A
+独奏器乐,杨艺丹,2,Spectral Balance,频谱均衡,2,3,lose,B
+独奏器乐,杨若晗,1,Spectral Balance,频谱均衡,0,1,lose,B
+独奏器乐,杨若晗,2,Spectral Balance,频谱均衡,2,3,lose,B
+独奏器乐,王黄滋,1,Spectral Balance,频谱均衡,0,1,lose,B
+独奏器乐,王黄滋,2,Spectral Balance,频谱均衡,2,3,win,A
+独奏器乐,胡源铭,1,Spectral Balance,频谱均衡,0,1,tie,无差
+独奏器乐,胡源铭,2,Spectral Balance,频谱均衡,2,3,tie,无差
+独奏器乐,董欣宜,1,Spectral Balance,频谱均衡,0,1,lose,b
+独奏器乐,董欣宜,2,Spectral Balance,频谱均衡,2,3,lose,b
+独奏器乐,薛相宜,1,Spectral Balance,频谱均衡,0,1,win,A
+独奏器乐,薛相宜,2,Spectral Balance,频谱均衡,2,3,win,A
+独奏器乐,谢予瀚,1,Spectral Balance,频谱均衡,0,1,lose,B
+独奏器乐,谢予瀚,2,Spectral Balance,频谱均衡,2,3,win,A
+独奏器乐,赵天乐尔,1,Spectral Balance,频谱均衡,0,1,lose,B
+独奏器乐,赵天乐尔,2,Spectral Balance,频谱均衡,2,3,win,A
+独奏器乐,赵晨翔,1,Spectral Balance,频谱均衡,0,1,lose,B
+独奏器乐,赵晨翔,2,Spectral Balance,频谱均衡,2,3,win,A
+独奏器乐,郑卓凡,1,Spectral Balance,频谱均衡,0,1,lose,B
+独奏器乐,郑卓凡,2,Spectral Balance,频谱均衡,2,3,win,A
+独奏器乐,陈羽瑶,1,Spectral Balance,频谱均衡,0,1,lose,B
+独奏器乐,陈羽瑶,2,Spectral Balance,频谱均衡,2,3,tie,无差别
+独奏器乐,隗一鸣,1,Spectral Balance,频谱均衡,0,1,tie,无差
+独奏器乐,隗一鸣,2,Spectral Balance,频谱均衡,2,3,tie,无差
+独奏器乐,刘一,1,Localization Precision,定位精准度,0,1,win,A
+独奏器乐,刘一,2,Localization Precision,定位精准度,2,3,lose,B
+独奏器乐,刘万骞,1,Localization Precision,定位精准度,0,1,tie,无差别
+独奏器乐,刘万骞,2,Localization Precision,定位精准度,2,3,lose,B
+独奏器乐,刘亚琛,1,Localization Precision,定位精准度,0,1,lose,B
+独奏器乐,刘亚琛,2,Localization Precision,定位精准度,2,3,tie,无差别
+独奏器乐,刘家祎,1,Localization Precision,定位精准度,0,1,lose,B
+独奏器乐,刘家祎,2,Localization Precision,定位精准度,2,3,lose,B
+独奏器乐,叶思峤,1,Localization Precision,定位精准度,0,1,win,A
+独奏器乐,叶思峤,2,Localization Precision,定位精准度,2,3,win,A
+独奏器乐,孙楚皓,1,Localization Precision,定位精准度,0,1,lose,B
+独奏器乐,孙楚皓,2,Localization Precision,定位精准度,2,3,tie,无差别
+独奏器乐,孙浩然,1,Localization Precision,定位精准度,0,1,lose,B
+独奏器乐,孙浩然,2,Localization Precision,定位精准度,2,3,win,A
+独奏器乐,朱昊轩,1,Localization Precision,定位精准度,0,1,tie,无差别
+独奏器乐,朱昊轩,2,Localization Precision,定位精准度,2,3,tie,无差别
+独奏器乐,李焕赫,1,Localization Precision,定位精准度,0,1,tie,WU
+独奏器乐,李焕赫,2,Localization Precision,定位精准度,2,3,win,A
+独奏器乐,李英卓,1,Localization Precision,定位精准度,0,1,tie,无差
+独奏器乐,李英卓,2,Localization Precision,定位精准度,2,3,tie,无差
+独奏器乐,杨艺丹,1,Localization Precision,定位精准度,0,1,lose,B
+独奏器乐,杨艺丹,2,Localization Precision,定位精准度,2,3,lose,B
+独奏器乐,杨若晗,1,Localization Precision,定位精准度,0,1,lose,B
+独奏器乐,杨若晗,2,Localization Precision,定位精准度,2,3,win,A
+独奏器乐,王黄滋,1,Localization Precision,定位精准度,0,1,lose,B
+独奏器乐,王黄滋,2,Localization Precision,定位精准度,2,3,win,A
+独奏器乐,胡源铭,1,Localization Precision,定位精准度,0,1,tie,无差
+独奏器乐,胡源铭,2,Localization Precision,定位精准度,2,3,tie,无差
+独奏器乐,董欣宜,1,Localization Precision,定位精准度,0,1,win,a
+独奏器乐,董欣宜,2,Localization Precision,定位精准度,2,3,tie,无差别
+独奏器乐,薛相宜,1,Localization Precision,定位精准度,0,1,win,A
+独奏器乐,薛相宜,2,Localization Precision,定位精准度,2,3,lose,B
+独奏器乐,谢予瀚,1,Localization Precision,定位精准度,0,1,lose,B
+独奏器乐,谢予瀚,2,Localization Precision,定位精准度,2,3,win,A
+独奏器乐,赵天乐尔,1,Localization Precision,定位精准度,0,1,lose,B
+独奏器乐,赵天乐尔,2,Localization Precision,定位精准度,2,3,tie,无差别
+独奏器乐,赵晨翔,1,Localization Precision,定位精准度,0,1,lose,B
+独奏器乐,赵晨翔,2,Localization Precision,定位精准度,2,3,lose,B
+独奏器乐,郑卓凡,1,Localization Precision,定位精准度,0,1,lose,B
+独奏器乐,郑卓凡,2,Localization Precision,定位精准度,2,3,win,A
+独奏器乐,陈羽瑶,1,Localization Precision,定位精准度,0,1,tie,无差别
+独奏器乐,陈羽瑶,2,Localization Precision,定位精准度,2,3,tie,无差别
+独奏器乐,隗一鸣,1,Localization Precision,定位精准度,0,1,lose,B
+独奏器乐,隗一鸣,2,Localization Precision,定位精准度,2,3,win,A
+独奏器乐,刘一,1,Source Width,声源宽度,0,1,win,A
+独奏器乐,刘一,2,Source Width,声源宽度,2,3,tie,无差别
+独奏器乐,刘万骞,1,Source Width,声源宽度,0,1,lose,B
+独奏器乐,刘万骞,2,Source Width,声源宽度,2,3,lose,B
+独奏器乐,刘亚琛,1,Source Width,声源宽度,0,1,lose,B
+独奏器乐,刘亚琛,2,Source Width,声源宽度,2,3,tie,无差别
+独奏器乐,刘家祎,1,Source Width,声源宽度,0,1,win,A
+独奏器乐,刘家祎,2,Source Width,声源宽度,2,3,lose,B
+独奏器乐,叶思峤,1,Source Width,声源宽度,0,1,win,A
+独奏器乐,叶思峤,2,Source Width,声源宽度,2,3,win,A
+独奏器乐,孙楚皓,1,Source Width,声源宽度,0,1,win,A
+独奏器乐,孙楚皓,2,Source Width,声源宽度,2,3,lose,B
+独奏器乐,孙浩然,1,Source Width,声源宽度,0,1,tie,无差别
+独奏器乐,孙浩然,2,Source Width,声源宽度,2,3,lose,B
+独奏器乐,朱昊轩,1,Source Width,声源宽度,0,1,lose,B
+独奏器乐,朱昊轩,2,Source Width,声源宽度,2,3,lose,B
+独奏器乐,李焕赫,1,Source Width,声源宽度,0,1,win,A
+独奏器乐,李焕赫,2,Source Width,声源宽度,2,3,win,A
+独奏器乐,李英卓,1,Source Width,声源宽度,0,1,tie,无差
+独奏器乐,李英卓,2,Source Width,声源宽度,2,3,tie,无差
+独奏器乐,杨艺丹,1,Source Width,声源宽度,0,1,lose,B
+独奏器乐,杨艺丹,2,Source Width,声源宽度,2,3,win,A
+独奏器乐,杨若晗,1,Source Width,声源宽度,0,1,win,A
+独奏器乐,杨若晗,2,Source Width,声源宽度,2,3,lose,B
+独奏器乐,王黄滋,1,Source Width,声源宽度,0,1,win,A
+独奏器乐,王黄滋,2,Source Width,声源宽度,2,3,win,A
+独奏器乐,胡源铭,1,Source Width,声源宽度,0,1,lose,B
+独奏器乐,胡源铭,2,Source Width,声源宽度,2,3,lose,B
+独奏器乐,董欣宜,1,Source Width,声源宽度,0,1,win,a
+独奏器乐,董欣宜,2,Source Width,声源宽度,2,3,lose,b
+独奏器乐,薛相宜,1,Source Width,声源宽度,0,1,win,A
+独奏器乐,薛相宜,2,Source Width,声源宽度,2,3,lose,B
+独奏器乐,谢予瀚,1,Source Width,声源宽度,0,1,lose,B
+独奏器乐,谢予瀚,2,Source Width,声源宽度,2,3,lose,B
+独奏器乐,赵天乐尔,1,Source Width,声源宽度,0,1,win,A
+独奏器乐,赵天乐尔,2,Source Width,声源宽度,2,3,win,A
+独奏器乐,赵晨翔,1,Source Width,声源宽度,0,1,lose,B
+独奏器乐,赵晨翔,2,Source Width,声源宽度,2,3,win,A
+独奏器乐,郑卓凡,1,Source Width,声源宽度,0,1,lose,B
+独奏器乐,郑卓凡,2,Source Width,声源宽度,2,3,win,A
+独奏器乐,陈羽瑶,1,Source Width,声源宽度,0,1,lose,B
+独奏器乐,陈羽瑶,2,Source Width,声源宽度,2,3,win,A
+独奏器乐,隗一鸣,1,Source Width,声源宽度,0,1,win,A
+独奏器乐,隗一鸣,2,Source Width,声源宽度,2,3,win,A
+独奏器乐,刘一,1,Source Depth,声源深度,0,1,lose,B
+独奏器乐,刘一,2,Source Depth,声源深度,2,3,win,A
+独奏器乐,刘万骞,1,Source Depth,声源深度,0,1,lose,B
+独奏器乐,刘万骞,2,Source Depth,声源深度,2,3,lose,B
+独奏器乐,刘亚琛,1,Source Depth,声源深度,0,1,lose,B
+独奏器乐,刘亚琛,2,Source Depth,声源深度,2,3,tie,无差别
+独奏器乐,刘家祎,1,Source Depth,声源深度,0,1,lose,B
+独奏器乐,刘家祎,2,Source Depth,声源深度,2,3,win,A
+独奏器乐,叶思峤,1,Source Depth,声源深度,0,1,win,A
+独奏器乐,叶思峤,2,Source Depth,声源深度,2,3,lose,B
+独奏器乐,孙楚皓,1,Source Depth,声源深度,0,1,lose,B
+独奏器乐,孙楚皓,2,Source Depth,声源深度,2,3,win,A
+独奏器乐,孙浩然,1,Source Depth,声源深度,0,1,win,A
+独奏器乐,孙浩然,2,Source Depth,声源深度,2,3,win,A
+独奏器乐,朱昊轩,1,Source Depth,声源深度,0,1,lose,B
+独奏器乐,朱昊轩,2,Source Depth,声源深度,2,3,lose,B
+独奏器乐,李焕赫,1,Source Depth,声源深度,0,1,win,A
+独奏器乐,李焕赫,2,Source Depth,声源深度,2,3,win,A
+独奏器乐,李英卓,1,Source Depth,声源深度,0,1,tie,无差
+独奏器乐,李英卓,2,Source Depth,声源深度,2,3,lose,B
+独奏器乐,杨艺丹,1,Source Depth,声源深度,0,1,lose,B
+独奏器乐,杨艺丹,2,Source Depth,声源深度,2,3,lose,B
+独奏器乐,杨若晗,1,Source Depth,声源深度,0,1,lose,B
+独奏器乐,杨若晗,2,Source Depth,声源深度,2,3,win,A
+独奏器乐,王黄滋,1,Source Depth,声源深度,0,1,lose,B
+独奏器乐,王黄滋,2,Source Depth,声源深度,2,3,lose,B
+独奏器乐,胡源铭,1,Source Depth,声源深度,0,1,tie,无差
+独奏器乐,胡源铭,2,Source Depth,声源深度,2,3,tie,无差
+独奏器乐,董欣宜,1,Source Depth,声源深度,0,1,lose,b
+独奏器乐,董欣宜,2,Source Depth,声源深度,2,3,lose,b
+独奏器乐,薛相宜,1,Source Depth,声源深度,0,1,lose,B
+独奏器乐,薛相宜,2,Source Depth,声源深度,2,3,tie,无差别
+独奏器乐,谢予瀚,1,Source Depth,声源深度,0,1,win,A
+独奏器乐,谢予瀚,2,Source Depth,声源深度,2,3,lose,B
+独奏器乐,赵天乐尔,1,Source Depth,声源深度,0,1,win,A
+独奏器乐,赵天乐尔,2,Source Depth,声源深度,2,3,lose,B
+独奏器乐,赵晨翔,1,Source Depth,声源深度,0,1,lose,B
+独奏器乐,赵晨翔,2,Source Depth,声源深度,2,3,lose,B
+独奏器乐,郑卓凡,1,Source Depth,声源深度,0,1,lose,B
+独奏器乐,郑卓凡,2,Source Depth,声源深度,2,3,win,A
+独奏器乐,陈羽瑶,1,Source Depth,声源深度,0,1,win,A
+独奏器乐,陈羽瑶,2,Source Depth,声源深度,2,3,lose,B
+独奏器乐,隗一鸣,1,Source Depth,声源深度,0,1,lose,B
+独奏器乐,隗一鸣,2,Source Depth,声源深度,2,3,win,A
+独奏器乐,刘一,1,Envelopment/Immersion,沉浸感,0,1,lose,B
+独奏器乐,刘一,2,Envelopment/Immersion,沉浸感,2,3,win,A
+独奏器乐,刘万骞,1,Envelopment/Immersion,沉浸感,0,1,win,A
+独奏器乐,刘万骞,2,Envelopment/Immersion,沉浸感,2,3,lose,B
+独奏器乐,刘亚琛,1,Envelopment/Immersion,沉浸感,0,1,lose,B
+独奏器乐,刘亚琛,2,Envelopment/Immersion,沉浸感,2,3,tie,无差别
+独奏器乐,刘家祎,1,Envelopment/Immersion,沉浸感,0,1,win,A
+独奏器乐,刘家祎,2,Envelopment/Immersion,沉浸感,2,3,win,A
+独奏器乐,叶思峤,1,Envelopment/Immersion,沉浸感,0,1,lose,B
+独奏器乐,叶思峤,2,Envelopment/Immersion,沉浸感,2,3,win,A
+独奏器乐,孙楚皓,1,Envelopment/Immersion,沉浸感,0,1,lose,B
+独奏器乐,孙楚皓,2,Envelopment/Immersion,沉浸感,2,3,lose,B
+独奏器乐,孙浩然,1,Envelopment/Immersion,沉浸感,0,1,win,A
+独奏器乐,孙浩然,2,Envelopment/Immersion,沉浸感,2,3,win,A
+独奏器乐,朱昊轩,1,Envelopment/Immersion,沉浸感,0,1,lose,B
+独奏器乐,朱昊轩,2,Envelopment/Immersion,沉浸感,2,3,tie,无差别
+独奏器乐,李焕赫,1,Envelopment/Immersion,沉浸感,0,1,lose,B
+独奏器乐,李焕赫,2,Envelopment/Immersion,沉浸感,2,3,win,A
+独奏器乐,李英卓,1,Envelopment/Immersion,沉浸感,0,1,win,A
+独奏器乐,李英卓,2,Envelopment/Immersion,沉浸感,2,3,win,A
+独奏器乐,杨艺丹,1,Envelopment/Immersion,沉浸感,0,1,lose,B
+独奏器乐,杨艺丹,2,Envelopment/Immersion,沉浸感,2,3,win,A
+独奏器乐,杨若晗,1,Envelopment/Immersion,沉浸感,0,1,lose,B
+独奏器乐,杨若晗,2,Envelopment/Immersion,沉浸感,2,3,lose,B
+独奏器乐,王黄滋,1,Envelopment/Immersion,沉浸感,0,1,lose,B
+独奏器乐,王黄滋,2,Envelopment/Immersion,沉浸感,2,3,win,A
+独奏器乐,胡源铭,1,Envelopment/Immersion,沉浸感,0,1,tie,无差
+独奏器乐,胡源铭,2,Envelopment/Immersion,沉浸感,2,3,tie,无差
+独奏器乐,董欣宜,1,Envelopment/Immersion,沉浸感,0,1,lose,b
+独奏器乐,董欣宜,2,Envelopment/Immersion,沉浸感,2,3,tie,无差别
+独奏器乐,薛相宜,1,Envelopment/Immersion,沉浸感,0,1,lose,B
+独奏器乐,薛相宜,2,Envelopment/Immersion,沉浸感,2,3,lose,B
+独奏器乐,谢予瀚,1,Envelopment/Immersion,沉浸感,0,1,win,A
+独奏器乐,谢予瀚,2,Envelopment/Immersion,沉浸感,2,3,win,A
+独奏器乐,赵天乐尔,1,Envelopment/Immersion,沉浸感,0,1,lose,B
+独奏器乐,赵天乐尔,2,Envelopment/Immersion,沉浸感,2,3,tie,无差别
+独奏器乐,赵晨翔,1,Envelopment/Immersion,沉浸感,0,1,lose,B
+独奏器乐,赵晨翔,2,Envelopment/Immersion,沉浸感,2,3,lose,B
+独奏器乐,郑卓凡,1,Envelopment/Immersion,沉浸感,0,1,lose,B
+独奏器乐,郑卓凡,2,Envelopment/Immersion,沉浸感,2,3,win,A
+独奏器乐,陈羽瑶,1,Envelopment/Immersion,沉浸感,0,1,lose,B
+独奏器乐,陈羽瑶,2,Envelopment/Immersion,沉浸感,2,3,win,A
+独奏器乐,隗一鸣,1,Envelopment/Immersion,沉浸感,0,1,win,A
+独奏器乐,隗一鸣,2,Envelopment/Immersion,沉浸感,2,3,tie,无差
+独奏器乐,刘一,1,Externalization,声音外化感,0,1,lose,B
+独奏器乐,刘一,2,Externalization,声音外化感,2,3,win,A
+独奏器乐,刘万骞,1,Externalization,声音外化感,0,1,lose,B
+独奏器乐,刘万骞,2,Externalization,声音外化感,2,3,lose,B
+独奏器乐,刘亚琛,1,Externalization,声音外化感,0,1,lose,B
+独奏器乐,刘亚琛,2,Externalization,声音外化感,2,3,tie,无差别
+独奏器乐,刘家祎,1,Externalization,声音外化感,0,1,win,A
+独奏器乐,刘家祎,2,Externalization,声音外化感,2,3,win,A
+独奏器乐,叶思峤,1,Externalization,声音外化感,0,1,lose,B
+独奏器乐,叶思峤,2,Externalization,声音外化感,2,3,lose,B
+独奏器乐,孙楚皓,1,Externalization,声音外化感,0,1,lose,B
+独奏器乐,孙楚皓,2,Externalization,声音外化感,2,3,lose,B
+独奏器乐,孙浩然,1,Externalization,声音外化感,0,1,win,A
+独奏器乐,孙浩然,2,Externalization,声音外化感,2,3,win,A
+独奏器乐,朱昊轩,1,Externalization,声音外化感,0,1,lose,B
+独奏器乐,朱昊轩,2,Externalization,声音外化感,2,3,tie,无差别
+独奏器乐,李焕赫,1,Externalization,声音外化感,0,1,win,A
+独奏器乐,李焕赫,2,Externalization,声音外化感,2,3,win,A
+独奏器乐,李英卓,1,Externalization,声音外化感,0,1,lose,B
+独奏器乐,李英卓,2,Externalization,声音外化感,2,3,win,A
+独奏器乐,杨艺丹,1,Externalization,声音外化感,0,1,win,A
+独奏器乐,杨艺丹,2,Externalization,声音外化感,2,3,lose,B
+独奏器乐,杨若晗,1,Externalization,声音外化感,0,1,lose,B
+独奏器乐,杨若晗,2,Externalization,声音外化感,2,3,win,A
+独奏器乐,王黄滋,1,Externalization,声音外化感,0,1,lose,B
+独奏器乐,王黄滋,2,Externalization,声音外化感,2,3,win,A
+独奏器乐,胡源铭,1,Externalization,声音外化感,0,1,tie,无差
+独奏器乐,胡源铭,2,Externalization,声音外化感,2,3,tie,无差
+独奏器乐,董欣宜,1,Externalization,声音外化感,0,1,win,a
+独奏器乐,董欣宜,2,Externalization,声音外化感,2,3,win,a
+独奏器乐,薛相宜,1,Externalization,声音外化感,0,1,lose,B
+独奏器乐,薛相宜,2,Externalization,声音外化感,2,3,tie,无差别
+独奏器乐,谢予瀚,1,Externalization,声音外化感,0,1,lose,B
+独奏器乐,谢予瀚,2,Externalization,声音外化感,2,3,lose,B
+独奏器乐,赵天乐尔,1,Externalization,声音外化感,0,1,lose,B
+独奏器乐,赵天乐尔,2,Externalization,声音外化感,2,3,lose,B
+独奏器乐,赵晨翔,1,Externalization,声音外化感,0,1,lose,B
+独奏器乐,赵晨翔,2,Externalization,声音外化感,2,3,win,A
+独奏器乐,郑卓凡,1,Externalization,声音外化感,0,1,lose,B
+独奏器乐,郑卓凡,2,Externalization,声音外化感,2,3,win,A
+独奏器乐,陈羽瑶,1,Externalization,声音外化感,0,1,win,A
+独奏器乐,陈羽瑶,2,Externalization,声音外化感,2,3,lose,B
+独奏器乐,隗一鸣,1,Externalization,声音外化感,0,1,lose,B
+独奏器乐,隗一鸣,2,Externalization,声音外化感,2,3,lose,B
+独奏器乐,刘一,1,Reverberation Quality,混响声质量,0,1,lose,B
+独奏器乐,刘一,2,Reverberation Quality,混响声质量,2,3,lose,B
+独奏器乐,刘万骞,1,Reverberation Quality,混响声质量,0,1,lose,B
+独奏器乐,刘万骞,2,Reverberation Quality,混响声质量,2,3,lose,B
+独奏器乐,刘亚琛,1,Reverberation Quality,混响声质量,0,1,lose,B
+独奏器乐,刘亚琛,2,Reverberation Quality,混响声质量,2,3,tie,无差别
+独奏器乐,刘家祎,1,Reverberation Quality,混响声质量,0,1,lose,B
+独奏器乐,刘家祎,2,Reverberation Quality,混响声质量,2,3,win,A
+独奏器乐,叶思峤,1,Reverberation Quality,混响声质量,0,1,win,A
+独奏器乐,叶思峤,2,Reverberation Quality,混响声质量,2,3,lose,B
+独奏器乐,孙楚皓,1,Reverberation Quality,混响声质量,0,1,lose,B
+独奏器乐,孙楚皓,2,Reverberation Quality,混响声质量,2,3,win,A
+独奏器乐,孙浩然,1,Reverberation Quality,混响声质量,0,1,lose,B
+独奏器乐,孙浩然,2,Reverberation Quality,混响声质量,2,3,win,A
+独奏器乐,朱昊轩,1,Reverberation Quality,混响声质量,0,1,lose,B
+独奏器乐,朱昊轩,2,Reverberation Quality,混响声质量,2,3,lose,B
+独奏器乐,李焕赫,1,Reverberation Quality,混响声质量,0,1,lose,B
+独奏器乐,李焕赫,2,Reverberation Quality,混响声质量,2,3,lose,B
+独奏器乐,李英卓,1,Reverberation Quality,混响声质量,0,1,win,A
+独奏器乐,李英卓,2,Reverberation Quality,混响声质量,2,3,tie,无差
+独奏器乐,杨艺丹,1,Reverberation Quality,混响声质量,0,1,lose,B
+独奏器乐,杨艺丹,2,Reverberation Quality,混响声质量,2,3,lose,B
+独奏器乐,杨若晗,1,Reverberation Quality,混响声质量,0,1,lose,B
+独奏器乐,杨若晗,2,Reverberation Quality,混响声质量,2,3,lose,B
+独奏器乐,王黄滋,1,Reverberation Quality,混响声质量,0,1,lose,B
+独奏器乐,王黄滋,2,Reverberation Quality,混响声质量,2,3,win,A
+独奏器乐,胡源铭,1,Reverberation Quality,混响声质量,0,1,tie,无差
+独奏器乐,胡源铭,2,Reverberation Quality,混响声质量,2,3,tie,无差
+独奏器乐,董欣宜,1,Reverberation Quality,混响声质量,0,1,lose,b
+独奏器乐,董欣宜,2,Reverberation Quality,混响声质量,2,3,lose,b
+独奏器乐,薛相宜,1,Reverberation Quality,混响声质量,0,1,tie,无差别
+独奏器乐,薛相宜,2,Reverberation Quality,混响声质量,2,3,tie,无差别
+独奏器乐,谢予瀚,1,Reverberation Quality,混响声质量,0,1,lose,B
+独奏器乐,谢予瀚,2,Reverberation Quality,混响声质量,2,3,win,A
+独奏器乐,赵天乐尔,1,Reverberation Quality,混响声质量,0,1,win,A
+独奏器乐,赵天乐尔,2,Reverberation Quality,混响声质量,2,3,tie,无差别
+独奏器乐,赵晨翔,1,Reverberation Quality,混响声质量,0,1,lose,B
+独奏器乐,赵晨翔,2,Reverberation Quality,混响声质量,2,3,win,A
+独奏器乐,郑卓凡,1,Reverberation Quality,混响声质量,0,1,lose,B
+独奏器乐,郑卓凡,2,Reverberation Quality,混响声质量,2,3,win,A
+独奏器乐,陈羽瑶,1,Reverberation Quality,混响声质量,0,1,lose,B
+独奏器乐,陈羽瑶,2,Reverberation Quality,混响声质量,2,3,win,A
+独奏器乐,隗一鸣,1,Reverberation Quality,混响声质量,0,1,win,A
+独奏器乐,隗一鸣,2,Reverberation Quality,混响声质量,2,3,win,A
+独奏器乐,刘一,1,Spatial Depth,混响声能量,0,1,win,A
+独奏器乐,刘一,2,Spatial Depth,混响声能量,2,3,win,A
+独奏器乐,刘万骞,1,Spatial Depth,混响声能量,0,1,win,A
+独奏器乐,刘万骞,2,Spatial Depth,混响声能量,2,3,win,A
+独奏器乐,刘亚琛,1,Spatial Depth,混响声能量,0,1,lose,B
+独奏器乐,刘亚琛,2,Spatial Depth,混响声能量,2,3,tie,无差别
+独奏器乐,刘家祎,1,Spatial Depth,混响声能量,0,1,win,A
+独奏器乐,刘家祎,2,Spatial Depth,混响声能量,2,3,win,A
+独奏器乐,叶思峤,1,Spatial Depth,混响声能量,0,1,win,A
+独奏器乐,叶思峤,2,Spatial Depth,混响声能量,2,3,win,A
+独奏器乐,孙楚皓,1,Spatial Depth,混响声能量,0,1,win,A
+独奏器乐,孙楚皓,2,Spatial Depth,混响声能量,2,3,win,A
+独奏器乐,孙浩然,1,Spatial Depth,混响声能量,0,1,win,A
+独奏器乐,孙浩然,2,Spatial Depth,混响声能量,2,3,tie,无差别
+独奏器乐,朱昊轩,1,Spatial Depth,混响声能量,0,1,tie,无差别
+独奏器乐,朱昊轩,2,Spatial Depth,混响声能量,2,3,lose,B
+独奏器乐,李焕赫,1,Spatial Depth,混响声能量,0,1,win,A
+独奏器乐,李焕赫,2,Spatial Depth,混响声能量,2,3,lose,B
+独奏器乐,李英卓,1,Spatial Depth,混响声能量,0,1,win,A
+独奏器乐,李英卓,2,Spatial Depth,混响声能量,2,3,tie,无差
+独奏器乐,杨艺丹,1,Spatial Depth,混响声能量,0,1,win,A
+独奏器乐,杨艺丹,2,Spatial Depth,混响声能量,2,3,win,A
+独奏器乐,杨若晗,1,Spatial Depth,混响声能量,0,1,lose,B
+独奏器乐,杨若晗,2,Spatial Depth,混响声能量,2,3,win,A
+独奏器乐,王黄滋,1,Spatial Depth,混响声能量,0,1,lose,B
+独奏器乐,王黄滋,2,Spatial Depth,混响声能量,2,3,lose,B
+独奏器乐,胡源铭,1,Spatial Depth,混响声能量,0,1,win,A
+独奏器乐,胡源铭,2,Spatial Depth,混响声能量,2,3,tie,无差
+独奏器乐,董欣宜,1,Spatial Depth,混响声能量,0,1,lose,b
+独奏器乐,董欣宜,2,Spatial Depth,混响声能量,2,3,win,a
+独奏器乐,薛相宜,1,Spatial Depth,混响声能量,0,1,lose,B
+独奏器乐,薛相宜,2,Spatial Depth,混响声能量,2,3,win,A
+独奏器乐,谢予瀚,1,Spatial Depth,混响声能量,0,1,lose,B
+独奏器乐,谢予瀚,2,Spatial Depth,混响声能量,2,3,win,A
+独奏器乐,赵天乐尔,1,Spatial Depth,混响声能量,0,1,lose,B
+独奏器乐,赵天乐尔,2,Spatial Depth,混响声能量,2,3,lose,B
+独奏器乐,赵晨翔,1,Spatial Depth,混响声能量,0,1,lose,B
+独奏器乐,赵晨翔,2,Spatial Depth,混响声能量,2,3,lose,B
+独奏器乐,郑卓凡,1,Spatial Depth,混响声能量,0,1,lose,B
+独奏器乐,郑卓凡,2,Spatial Depth,混响声能量,2,3,win,A
+独奏器乐,陈羽瑶,1,Spatial Depth,混响声能量,0,1,lose,B
+独奏器乐,陈羽瑶,2,Spatial Depth,混响声能量,2,3,win,A
+独奏器乐,隗一鸣,1,Spatial Depth,混响声能量,0,1,win,A
+独奏器乐,隗一鸣,2,Spatial Depth,混响声能量,2,3,win,A

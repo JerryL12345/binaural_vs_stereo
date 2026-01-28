@@ -314,19 +314,12 @@ class SpatialAudioPerceptualSystem:
             
             # 保存注意力权重（特征重要性）
             if 'feature_importance' in joint_results:
-                n_importance = len(joint_results['feature_importance'])
-                n_names = len(self.features['feature_names'])
-                
-                # 如果特征重要性维度多于原始特征名（因为KMeans增加了聚类特征）
                 feature_names = list(self.features['feature_names'])
-                if n_importance > n_names:
-                    # 添加聚类特征名称
-                    for i in range(n_importance - n_names):
-                        feature_names.append(f'cluster_{i}')
                 
+                # ========== 导出全局特征重要性 ==========
                 feature_importance_df = pd.DataFrame({
-                    'feature_index': np.arange(n_importance),
-                    'feature_name': feature_names[:n_importance],
+                    'feature_index': np.arange(len(feature_names)),
+                    'feature_name': feature_names,
                     'importance': joint_results['feature_importance']
                 })
                 feature_importance_df = feature_importance_df.sort_values('importance', ascending=False)
@@ -334,9 +327,35 @@ class SpatialAudioPerceptualSystem:
                     self.output_dir / 'feature_importance.csv',
                     index=False
                 )
-                logger.info("已保存特征重要性（注意力权重）")
+                logger.info("已保存全局特征重要性（注意力权重）")
                 
-                summary_stats['feature_importance_computed'] = True
+                # ========== 【新增】导出维度级特征重要性 ==========
+                if 'dimension_feature_importance' in joint_results:
+                    dim_importance = joint_results['dimension_feature_importance']  # (n_dims, n_features)
+                    dimension_names = joint_results.get('dimension_names', [f'dim_{i}' for i in range(dim_importance.shape[0])])
+                    
+                    # 创建维度×特征的矩阵
+                    dim_feature_importance_df = pd.DataFrame(
+                        dim_importance,
+                        columns=feature_names,
+                        index=dimension_names
+                    )
+                    dim_feature_importance_df.to_csv(
+                        self.output_dir / 'dimension_feature_importance.csv'
+                    )
+                    logger.info(f"已保存维度级特征重要性（{dim_importance.shape[0]}×{dim_importance.shape[1]}矩阵）")
+            
+            # 导出每个信号的所有客观特征值
+            if 'matrix' in self.features:
+                features_df = pd.DataFrame(
+                    self.features['matrix'],
+                    columns=self.features.get('feature_names', [f'feature_{i}' for i in range(self.features['matrix'].shape[1])])
+                )
+                features_df.to_csv(
+                    self.output_dir / 'objective_features_all_samples.csv',
+                    index=False
+                )
+                logger.info(f"已导出客观特征值：{features_df.shape[0]} 个样本 × {features_df.shape[1]} 个特征")
             
             with open(self.output_dir / 'mlp_summary.json', 'w') as f:
                 json.dump(summary_stats, f, indent=2)
@@ -410,13 +429,50 @@ class SpatialAudioPerceptualSystem:
         # 生成特征重要性图（如果有注意力权重）
         if 'feature_importance' in joint:
             logger.info("生成特征重要性可视化...")
-            # 创建figures输出目录的可视化器
-            figures_visualizer = VisualizationSystem(self.output_dir / 'figures')
-            figures_visualizer.plot_feature_importance_attention(
+            visualizer.plot_feature_importance_attention(
                 feature_importance=joint['feature_importance'],
                 feature_names=feature_names,
                 top_k=min(20, len(feature_names)),
                 save_name='feature_importance.pdf'
+            )
+            
+            # 生成每个维度的注意力权重可视化（11张）
+            logger.info("生成11个主观维度的注意力权重可视化...")
+            visualizer.plot_per_dimension_attention_weights(
+                attention_weights=joint.get('attention_weights', np.ones((len(predictions), len(feature_names)))),
+                feature_names=feature_names,
+                dimension_names=dimension_names,
+                top_k=15,
+                figsize=(14, 10)
+            )
+            
+            # 【新增 V3.2.0】生成维度级特征重要性可视化（如果存在独立的维度级注意力权重）
+            if 'dimension_feature_importance' in joint:
+                logger.info("【V3.2.0】生成维度级独立特征重要性可视化（11张）...")
+                visualizer.plot_dimension_wise_feature_importance(
+                    dimension_feature_importance=joint['dimension_feature_importance'],
+                    feature_names=feature_names,
+                    dimension_names=dimension_names,
+                    top_k=15,
+                    save_prefix='dimension_wise_importance'
+                )
+                
+                logger.info("【V3.2.0】生成维度级特征重要性热图...")
+                visualizer.plot_dimension_feature_heatmap(
+                    dimension_feature_importance=joint['dimension_feature_importance'],
+                    feature_names=feature_names,
+                    dimension_names=dimension_names,
+                    top_k_features=20,
+                    save_name='dimension_wise_importance_heatmap.pdf'
+                )
+            
+            # 生成所有维度特征重要性热图
+            logger.info("生成维度特征重要性热图...")
+            visualizer.plot_all_dimensions_heatmap(
+                feature_importance=joint['feature_importance'],
+                feature_names=feature_names,
+                dimension_names=dimension_names,
+                save_name='dimensions_feature_importance_heatmap.pdf'
             )
             logger.info("✓ 特征重要性图已生成")
         

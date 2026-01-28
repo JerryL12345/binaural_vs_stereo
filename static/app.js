@@ -523,9 +523,13 @@ async function displayAttentionVisualization() {
         }
         
         const files = response.data.files;
+        const dimensionFiles = response.data.dimension_files || {};  // 【V3.2.0】
+        const version = response.data.version || 'V3.0.0';
+        
+        // === 全局特征重要性显示 ===
         let html = `
             <div class="mt-4">
-                <h6>🎯 注意力可视化（特征重要性）</h6>
+                <h6>🎯 全局特征重要性</h6>
                 <p class="text-muted small">${response.data.description}</p>
         `;
         
@@ -574,12 +578,110 @@ async function displayAttentionVisualization() {
         html += '</div></div>';
         
         // Append to results container
-        document.getElementById('results-container').innerHTML += html;
+        document.getElementById('attention-viz-content').innerHTML = html;
+        
+        // === 【V3.2.0】维度级特征重要性显示 ===
+        if (Object.keys(dimensionFiles).length > 0) {
+            displayDimensionWiseFeatureImportance(dimensionFiles);
+        }
         
     } catch (error) {
         console.error('Error loading attention visualization:', error);
         // Don't show alert, just silently fail
     }
+}
+
+/**
+ * 【V3.2.0】Display dimension-wise feature importance
+ */
+function displayDimensionWiseFeatureImportance(dimensionFiles) {
+    const card = document.getElementById('dimension-viz-card');
+    const content = document.getElementById('dimension-viz-content');
+    
+    card.style.display = 'block';
+    
+    let html = '';
+    
+    // 显示描述信息
+    if (dimensionFiles.description) {
+        html += `
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> ${dimensionFiles.description}
+            </div>
+        `;
+    }
+    
+    // 显示热图预览
+    if (dimensionFiles.heatmap_png) {
+        html += `
+            <div class="card mb-3">
+                <div class="card-header">
+                    <strong>维度×特征热图矩阵</strong>
+                    <small class="text-muted">(11个主观维度 × TOP-20客观特征)</small>
+                </div>
+                <div class="card-body">
+                    <img src="${dimensionFiles.heatmap_png.preview_url}" 
+                         class="img-fluid" 
+                         alt="Dimension-wise Feature Importance Heatmap"
+                         style="max-width: 100%; height: auto; border: 1px solid #dee2e6; border-radius: 4px;">
+                </div>
+            </div>
+        `;
+    }
+    
+    // 下载按钮组
+    html += '<div class="mt-3"><h6>📥 下载维度级数据</h6>';
+    html += '<div class="d-flex gap-2 flex-wrap">';
+    
+    if (dimensionFiles.csv) {
+        html += `
+            <a href="${dimensionFiles.csv.download_url}" 
+               class="btn btn-sm btn-success" 
+               download>
+                <i class="fas fa-table"></i> 下载矩阵CSV (${formatFileSize(dimensionFiles.csv.size)})
+            </a>
+        `;
+    }
+    
+    if (dimensionFiles.heatmap_pdf) {
+        html += `
+            <a href="${dimensionFiles.heatmap_pdf.download_url}" 
+               class="btn btn-sm btn-primary" 
+               download>
+                <i class="fas fa-file-pdf"></i> 下载热图PDF (${formatFileSize(dimensionFiles.heatmap_pdf.size)})
+            </a>
+        `;
+    }
+    
+    if (dimensionFiles.heatmap_png) {
+        html += `
+            <a href="${dimensionFiles.heatmap_png.download_url}" 
+               class="btn btn-sm btn-info" 
+               download>
+                <i class="fas fa-file-image"></i> 下载热图PNG (${formatFileSize(dimensionFiles.heatmap_png.size)})
+            </a>
+        `;
+    }
+    
+    html += '</div>';
+    
+    // 显示各维度独立特征图信息
+    if (dimensionFiles.per_dimension_count > 0) {
+        html += `
+            <div class="alert alert-success mt-3">
+                <i class="fas fa-chart-bar"></i> 
+                <strong>已生成 ${dimensionFiles.per_dimension_count} 个独立维度特征排序图</strong>
+                <br>
+                <small class="text-muted">
+                    每个主观维度的TOP-15重要特征可视化（包含在完整结果包中）
+                </small>
+            </div>
+        `;
+    }
+    
+    html += '</div>';
+    
+    content.innerHTML = html;
 }
 
 /**

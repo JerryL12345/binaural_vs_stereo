@@ -684,6 +684,11 @@ def get_attention_visualization(session_id):
     
     csv_file = results_dir / 'example_feature_importance.csv'
     
+    # 【V3.2.0】检查维度级特征重要性文件
+    dim_csv_file = results_dir / 'dimension_feature_importance.csv'
+    dim_heatmap_pdf = figures_dir / 'dimension_wise_importance_heatmap.pdf'
+    dim_heatmap_png = figures_dir / 'dimension_wise_importance_heatmap.png'
+    
     files = {}
     if pdf_file.exists():
         files['pdf'] = {
@@ -705,13 +710,50 @@ def get_attention_visualization(session_id):
             'download_url': f'/api/session/{session_id}/download-results?format=zip'
         }
     
-    if not files:
+    # 【V3.2.0】添加维度级特征重要性文件
+    dimension_files = {}
+    if dim_csv_file.exists():
+        dimension_files['csv'] = {
+            'name': 'dimension_feature_importance.csv',
+            'size': dim_csv_file.stat().st_size,
+            'download_url': f'/api/session/{session_id}/download-dimension-importance/csv',
+            'description': '维度级特征重要性矩阵 (11维度 × 63特征)'
+        }
+    if dim_heatmap_pdf.exists():
+        dimension_files['heatmap_pdf'] = {
+            'name': 'dimension_wise_importance_heatmap.pdf',
+            'size': dim_heatmap_pdf.stat().st_size,
+            'download_url': f'/api/session/{session_id}/download-dimension-importance/heatmap_pdf'
+        }
+    if dim_heatmap_png.exists():
+        dimension_files['heatmap_png'] = {
+            'name': 'dimension_wise_importance_heatmap.png',
+            'size': dim_heatmap_png.stat().st_size,
+            'download_url': f'/api/session/{session_id}/download-dimension-importance/heatmap_png',
+            'preview_url': f'/api/session/{session_id}/dimension-heatmap-preview'
+        }
+    
+    # 【V3.2.0】统计各维度的独立特征图数量
+    dim_figure_count = 0
+    for dim_idx in range(11):
+        dim_pdf = figures_dir / f'dimension_wise_importance_dim{dim_idx:02d}_*.pdf'
+        import glob
+        if list(figures_dir.glob(f'dimension_wise_importance_dim{dim_idx:02d}_*.pdf')):
+            dim_figure_count += 1
+    
+    if dimension_files:
+        dimension_files['per_dimension_count'] = dim_figure_count
+        dimension_files['description'] = f'维度级注意力机制 (V3.2.0): {dim_figure_count}个独立维度特征图 + 热图矩阵'
+    
+    if not files and not dimension_files:
         return jsonify({'available': False, 'message': 'Attention visualization not generated yet'})
     
     return jsonify({
         'available': True,
         'files': files,
-        'description': 'Feature importance based on attention weights from Attention MLP'
+        'dimension_files': dimension_files,  # 【V3.2.0】新增
+        'description': 'Feature importance based on attention weights from Dimension-wise Attention MLP (V3.2.0)',
+        'version': 'V3.2.0'
     })
 
 
@@ -731,6 +773,48 @@ def get_attention_preview(session_id):
     
     if not png_file.exists():
         return jsonify({'error': 'Preview image not found'}), 404
+    
+    return send_file(png_file, mimetype='image/png')
+
+
+@app.route('/api/session/<session_id>/download-dimension-importance/<file_type>', methods=['GET'])
+def download_dimension_importance(session_id, file_type):
+    """【V3.2.0】Download dimension-wise feature importance files"""
+    if session_id not in SESSIONS:
+        return jsonify({'error': 'Session not found'}), 404
+    
+    session = SESSIONS[session_id]
+    results_dir = session.work_dir / 'results'
+    figures_dir = results_dir / 'figures'
+    
+    file_map = {
+        'csv': results_dir / 'dimension_feature_importance.csv',
+        'heatmap_pdf': figures_dir / 'dimension_wise_importance_heatmap.pdf',
+        'heatmap_png': figures_dir / 'dimension_wise_importance_heatmap.png'
+    }
+    
+    if file_type not in file_map:
+        return jsonify({'error': 'Invalid file type'}), 400
+    
+    file_path = file_map[file_type]
+    if not file_path.exists():
+        return jsonify({'error': f'File not found: {file_path.name}'}), 404
+    
+    return send_file(file_path, as_attachment=True)
+
+
+@app.route('/api/session/<session_id>/dimension-heatmap-preview', methods=['GET'])
+def get_dimension_heatmap_preview(session_id):
+    """【V3.2.0】Get dimension-wise heatmap PNG for preview"""
+    if session_id not in SESSIONS:
+        return jsonify({'error': 'Session not found'}), 404
+    
+    session = SESSIONS[session_id]
+    figures_dir = session.work_dir / 'results' / 'figures'
+    png_file = figures_dir / 'dimension_wise_importance_heatmap.png'
+    
+    if not png_file.exists():
+        return jsonify({'error': 'Heatmap preview not found'}), 404
     
     return send_file(png_file, mimetype='image/png')
 
