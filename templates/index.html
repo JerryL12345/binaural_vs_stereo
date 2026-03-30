@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>空间音频感知建模系统</title>
+    <title>空间音频感知增量预测系统</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.0.0/dist/chart.min.js"></script>
@@ -20,6 +20,7 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
         }
         
         .navbar-custom {
@@ -30,6 +31,11 @@
         .container-main {
             margin-top: 2rem;
             margin-bottom: 2rem;
+        }
+
+        .page-shell {
+            width: min(100% - 2rem, 1400px);
+            margin: 0 auto;
         }
         
         .card-custom {
@@ -48,7 +54,8 @@
         .header-section {
             text-align: center;
             color: white;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
+            padding: 1.25rem 1rem 0.5rem;
         }
         
         .header-section h1 {
@@ -85,10 +92,110 @@
             height: 30px;
             border-radius: 15px;
             background-color: #e9ecef;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
         }
         
         .progress-bar-custom {
             background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            background-size: 200% 100%;
+            position: relative;
+            transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: width, background-position;
+        }
+
+        .progress-bar-custom::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.30) 0,
+                rgba(255, 255, 255, 0.30) 12px,
+                rgba(255, 255, 255, 0.10) 12px,
+                rgba(255, 255, 255, 0.10) 24px
+            );
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .progress-bar-custom.progress-running {
+            animation: progress-gradient-shift 2.2s linear infinite, progress-fill-breathe 1.8s ease-in-out infinite;
+        }
+
+        .progress-bar-custom.progress-running::after {
+            opacity: 1;
+            animation: progress-stripes 1.1s linear infinite;
+        }
+
+        .progress-bar-custom.progress-complete {
+            background: linear-gradient(90deg, #198754, #20c997);
+        }
+
+        .progress-bar-custom.progress-failed {
+            background: linear-gradient(90deg, #dc3545, #fd7e14);
+        }
+
+        .progress-status-running {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .progress-status-running::before {
+            content: "";
+            width: 0.7rem;
+            height: 0.7rem;
+            border-radius: 50%;
+            background: #0d6efd;
+            box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.45);
+            animation: progress-pulse 1.5s ease-out infinite;
+        }
+
+        @keyframes progress-gradient-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 200% 50%;
+            }
+        }
+
+        @keyframes progress-stripes {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(36px);
+            }
+        }
+
+        @keyframes progress-pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.45);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 10px rgba(13, 110, 253, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(13, 110, 253, 0);
+            }
+        }
+
+        @keyframes progress-fill-breathe {
+            0% {
+                filter: saturate(0.95) brightness(0.95);
+            }
+            50% {
+                filter: saturate(1.08) brightness(1.06);
+            }
+            100% {
+                filter: saturate(0.95) brightness(0.95);
+            }
         }
         
         .metric-card {
@@ -98,6 +205,10 @@
             padding: 1.5rem;
             text-align: center;
             margin-bottom: 1rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
         
         .metric-card h6 {
@@ -151,6 +262,46 @@
             height: 300px;
             margin-top: 1rem;
         }
+
+        .session-grid > [class*="col-"] {
+            display: flex;
+        }
+
+        .session-panel {
+            width: 100%;
+            height: 100%;
+        }
+
+        .session-id-panel {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 123px;
+        }
+
+        @media (max-width: 768px) {
+            .page-shell {
+                width: min(100% - 1rem, 1400px);
+            }
+
+            .header-section {
+                padding-left: 0.25rem;
+                padding-right: 0.25rem;
+            }
+
+            .header-section h1 {
+                font-size: 2.2rem;
+            }
+
+            .session-id-panel,
+            .metric-card {
+                min-height: auto;
+                margin-bottom: 0;
+            }
+        }
     </style>
 </head>
 <body>
@@ -158,50 +309,50 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
         <div class="container-fluid">
             <a class="navbar-brand" href="#">
-                <i class="fas fa-music"></i> 空间音频感知建模系统
+                <i class="fas fa-music"></i> 空间音频感知增量预测系统
             </a>
             <span class="navbar-text text-white">
-                v3.0.0 - Attention MLP 架构
+                v3.3.0 - Pairwise Differential + Attention MLP
             </span>
         </div>
     </nav>
     
-    <!-- Header -->
-    <div class="header-section">
-        <h1>🎵 音频感知分析平台</h1>
-        <p>使用 Bradley-Terry 模型、音频特征提取和 Attention MLP 进行空间感知建模</p>
-    </div>
-    
     <!-- Main Container -->
     <div class="container-main">
-        <div class="container-fluid">
+        <div class="page-shell">
+            <!-- Header -->
+            <div class="header-section">
+                <h1>🎵 感知增量分析平台</h1>
+                <p>基于成对差分策略（Perceptual Gains）与 Attention MLP 的空间音频预测</p>
+            </div>
+
             <!-- Session Info -->
             <div class="row mb-4">
                 <div class="col-md-12">
                     <div class="card card-custom">
                         <div class="card-body">
                             <h5 class="card-title">📋 当前会话</h5>
-                            <div class="row">
+                            <div class="row g-3 session-grid">
                                 <div class="col-md-3">
-                                    <div id="session-id-display" style="background: #f8f9fa; padding: 1rem; border-radius: 8px;">
+                                    <div id="session-id-display" class="session-panel session-id-panel">
                                         <small style="color: #6c757d;">会话 ID</small>
                                         <div id="session-id" style="font-family: monospace; font-size: 0.9rem; margin-top: 0.5rem;">-</div>
                                     </div>
                                 </div>
                                 <div class="col-md-3">
-                                    <div class="metric-card">
+                                    <div class="metric-card session-panel">
                                         <h6>已上传音频文件</h6>
                                         <h3 id="file-count">0</h3>
                                     </div>
                                 </div>
                                 <div class="col-md-3">
-                                    <div class="metric-card" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                                    <div class="metric-card session-panel" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
                                         <h6>比较数据记录</h6>
                                         <h3 id="comparison-count">0</h3>
                                     </div>
                                 </div>
                                 <div class="col-md-3">
-                                    <div class="metric-card" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                                    <div class="metric-card session-panel" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
                                         <h6>分析状态</h6>
                                         <span id="status-badge" class="status-badge">就绪</span>
                                     </div>
@@ -245,6 +396,16 @@
                                 <div id="tab-audio" class="tab-pane fade show active">
                                     <h5 class="mt-4">🎙️ 音频文件管理</h5>
                                     <p class="text-muted">支持格式: WAV, MP3, FLAC | 推荐采样率: 44.1 kHz 或 48 kHz</p>
+
+                                    <div class="alert alert-secondary d-flex justify-content-between align-items-center" role="alert">
+                                        <div>
+                                            <strong>客观特征 CSV 上传入口：</strong>
+                                            在“运行分析管道”页可上传你自己的特征文件用于复用。
+                                        </div>
+                                        <button id="btn-go-feature-upload" class="btn btn-outline-primary btn-sm ms-3">
+                                            <i class="fas fa-arrow-right"></i> 前往上传
+                                        </button>
+                                    </div>
                                     
                                     <div class="mb-3">
                                         <label for="audio-input" class="form-label">选择音频文件</label>
@@ -344,7 +505,7 @@
                                     </div>
                                     
                                     <div class="row">
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label for="device-select" class="form-label">计算设备</label>
                                                 <select id="device-select" class="form-select">
@@ -353,7 +514,7 @@
                                                 </select>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label for="sr-select" class="form-label">采样率</label>
                                                 <select id="sr-select" class="form-select">
@@ -362,7 +523,92 @@
                                                 </select>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
+                                            <div class="mb-3">
+                                                <label for="strategy-select" class="form-label">建模策略</label>
+                                                <select id="strategy-select" class="form-select">
+                                                    <option value="pairwise_differential" selected>成对差分增量建模（固定）</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="mb-3">
+                                                <label class="form-label">差分策略选项</label>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="all-dims-diff-check" checked disabled>
+                                                    <label class="form-check-label" for="all-dims-diff-check">
+                                                        全维度差分（固定）
+                                                    </label>
+                                                </div>
+                                                <small class="text-muted">当前版本统一对11个维度进行差分建模</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 【V4.0+】特征选择策略选项 (新增) -->
+                                    <hr class="my-3">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="mb-3">
+                                                <label class="form-label">✨ 特征选择策略</label>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="feature-selection-strategy" id="strategy-domain-knowledge" value="domain_knowledge" checked>
+                                                    <label class="form-check-label" for="strategy-domain-knowledge">
+                                                        <strong>✅ 领域知识路由</strong>
+                                                        <br><small class="text-success">(推荐 - 基于物理先验)</small>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="mb-3">
+                                                <label class="form-label">&nbsp;</label>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="feature-selection-strategy" id="strategy-top-k" value="top_k">
+                                                    <label class="form-check-label" for="strategy-top-k">
+                                                        <strong>📊 动态 Top-K 相关性</strong>
+                                                        <br><small class="text-info">(数据驱动方法)</small>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="mb-3">
+                                                <label for="top-k-slider" class="form-label">Top-K 特征数</label>
+                                                <div class="input-group">
+                                                    <input type="range" id="top-k-slider" class="form-range" min="3" max="20" value="8" disabled>
+                                                </div>
+                                                <small class="text-muted">值: <span id="top-k-value">8</span></small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="mb-3">
+                                                <label class="form-label">特征提取模式</label>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="reuse-features-check">
+                                                    <label class="form-check-label" for="reuse-features-check">
+                                                        复用已提取客观特征
+                                                    </label>
+                                                </div>
+                                                <small class="text-muted">启用后将优先读取当前会话 results/feature_matrix.npy 与 feature_names.csv</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3" id="objective-feature-uploader-card">
+                                            <div class="mb-3">
+                                                <label class="form-label">上传客观特征 CSV（可选）</label>
+                                                <input type="file" class="form-control" id="objective-features-file" accept=".csv">
+                                                <div class="d-flex mt-2 gap-2">
+                                                    <button id="btn-upload-objective-features" class="btn btn-outline-primary btn-sm">
+                                                        <i class="fas fa-upload"></i> 上传特征
+                                                    </button>
+                                                    <button id="btn-download-objective-features" class="btn btn-outline-secondary btn-sm">
+                                                        <i class="fas fa-download"></i> 下载已上传特征
+                                                    </button>
+                                                </div>
+                                                <small id="objective-features-status" class="text-muted">未上传</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">&nbsp;</label>
                                                 <button id="btn-start-analysis" class="btn btn-success btn-custom w-100">
@@ -374,10 +620,11 @@
                                     
                                     <div id="analysis-progress-container" style="display: none;">
                                         <div class="progress-custom mt-4">
-                                            <div id="progress-bar" class="progress-bar progress-bar-custom" style="width: 0%;"></div>
+                                            <div id="progress-bar" class="progress-bar progress-bar-custom" style="width: 0%;" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
                                         </div>
                                         <p class="mt-2"><strong>进度:</strong> <span id="progress-text">0%</span></p>
                                         <p id="status-text" class="text-muted">准备中...</p>
+                                        <p id="feature-reuse-status-text" class="text-muted small mb-0"></p>
                                     </div>
                                 </div>
                                 
@@ -420,7 +667,7 @@
     
     <!-- Footer -->
     <footer class="text-center text-white mt-5 mb-3">
-        <p>空间音频感知建模系统 v3.2.0 | Powered by Dimension-wise Attention MLP</p>
+        <p>空间音频感知增量预测系统 v3.3.0 | Pairwise Differential + Dimension-wise Attention MLP</p>
     </footer>
     
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

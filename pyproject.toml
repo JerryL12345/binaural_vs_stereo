@@ -51,7 +51,6 @@ spatial-audio-pipeline = "main_pipeline:main"
 
 [tool.setuptools]
 py-modules = [
-    "davidson_bt_model",
     "audio_features", 
     "perceptual_mlp",
     "visualization",

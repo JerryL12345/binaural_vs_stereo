@@ -78,10 +78,10 @@ class AudioFeatureExtractor:
         # 频带划分（Hz）
         self.freqs = librosa.fft_frequencies(sr=sr, n_fft=n_fft)
         self.freq_bands = [
-            (0, 200),           # 低频
-            (200, 1500),        # 低中频
-            (1500, 4000),       # 中高频
-            (4000, sr/2)        # 高频
+            (20, 200),          # Band 0
+            (200, 1500),        # Band 1
+            (1500, 4000),       # Band 2
+            (4000, 20000)       # Band 3
         ]
         
         # 生成特征名称
@@ -132,6 +132,10 @@ class AudioFeatureExtractor:
             names.append(f'psy_iacc_band_{band_idx}')
         for band_idx in range(4):
             names.append(f'psy_ild_band_{band_idx}')
+        for band_idx in range(4):
+            names.append(f'psy_itd_band_{band_idx}')
+        for band_idx in range(4):
+            names.append(f'psy_msc_band_{band_idx}')
         
         # 6. 其他统计特征
         names.extend([
@@ -164,10 +168,16 @@ class AudioFeatureExtractor:
             y = np.array([y, y])
         
         y_left, y_right = y[0], y[1]
+
+        # 先执行全局 A-加权校准，再进行频带划分与心理声学线索提取
+        y_left = self._apply_global_a_weighting(y_left)
+        y_right = self._apply_global_a_weighting(y_right)
         
-        # 计算频谱
-        S_left = np.abs(librosa.stft(y_left, n_fft=self.n_fft, hop_length=self.hop_length))
-        S_right = np.abs(librosa.stft(y_right, n_fft=self.n_fft, hop_length=self.hop_length))
+        # 计算一次 STFT 并复用幅度谱，避免后续特征重复变换
+        stft_left = librosa.stft(y_left, n_fft=self.n_fft, hop_length=self.hop_length)
+        stft_right = librosa.stft(y_right, n_fft=self.n_fft, hop_length=self.hop_length)
+        S_left, _ = librosa.magphase(stft_left)
+        S_right, _ = librosa.magphase(stft_right)
         
         # 计算功率谱
         P_left = S_left ** 2
@@ -229,6 +239,44 @@ class AudioFeatureExtractor:
         
         return np.array(features_list)
     
+    def _compute_iacc_max(self, y_left: np.ndarray, y_right: np.ndarray) -> float:
+        """计算最大 IACC（搜索不同延迟）。
+        
+        参数
+        -----
+        y_left, y_right : np.ndarray
+            左右声道信号
+            
+        返回
+        -----
+        float
+            最大互相关系数
+        """
+        max_delay = min(self.max_delay_samples, len(y_left) // 2)
+        
+        if max_delay < 1 or len(y_left) < 10:
+            # 信号太短，直接返回零延迟相关性
+            if len(y_left) >= 2:
+                corr = np.corrcoef(y_left, y_right)[0, 1]
+                return np.nan_to_num(float(np.abs(corr)), nan=0.0)
+            return 0.0
+        
+        correlations = []
+        for d in range(-max_delay, max_delay + 1):
+            if d == 0:
+                corr = np.corrcoef(y_left, y_right)[0, 1]
+            elif d > 0:
+                corr = np.corrcoef(y_left[d:], y_right[:-d])[0, 1]
+            else:
+                corr = np.corrcoef(y_left[:d], y_right[-d:])[0, 1]
+            correlations.append(corr)
+        
+        correlations = np.array(correlations)
+        correlations = np.nan_to_num(np.asarray(correlations), nan=0.0, copy=False)
+        abs_correlations = np.abs(correlations)
+
+        return float(np.max(abs_correlations))
+    
     def _compute_iacc_stats(self, y_left: np.ndarray, y_right: np.ndarray) -> Dict[str, float]:
         """计算 IACC 统计特征。"""
         features = {}
@@ -249,11 +297,15 @@ class AudioFeatureExtractor:
         
         correlations = np.array(correlations)
         correlations = np.nan_to_num(np.asarray(correlations), nan=0.0, copy=False)
-        
-        features['iacc_max'] = np.max(correlations)
-        features['iacc_at_0'] = correlations[max_delay]
-        features['iacc_avg'] = np.mean(correlations)
-        features['iacc_center'] = delays[np.argmax(correlations)]
+
+        # ISO 3382: IACC 使用互相关绝对值，负相关同样表示高度空间相干。
+        abs_correlations = np.abs(correlations)
+        max_idx = np.argmax(abs_correlations)
+
+        features['iacc_max'] = np.max(abs_correlations)
+        features['iacc_at_0'] = abs_correlations[max_delay]
+        features['iacc_avg'] = np.mean(abs_correlations)
+        features['iacc_center'] = delays[max_idx]
         
         return features
     
@@ -333,16 +385,13 @@ class AudioFeatureExtractor:
             y_left_filt = self._bandpass_filter(y_left, f_min, f_max)
             y_right_filt = self._bandpass_filter(y_right, f_min, f_max)
             
-            # 分频 IACC
-            corr_band = np.corrcoef(y_left_filt, y_right_filt)[0, 1]
-            features[f'iacc_band_{band_idx}'] = np.nan_to_num(np.asarray(corr_band), nan=0.0, copy=False)
+            # 分频 IACC（搜索最大值）
+            iacc_max = self._compute_iacc_max(y_left_filt, y_right_filt)
+            features[f'iacc_band_{band_idx}'] = iacc_max
             
-            # 分频 ITD（仅中高频有意义）
-            if band_idx >= 2:  # 中高频
-                itd_ms = self._compute_itd_ms(y_left_filt, y_right_filt)
-                features[f'itd_band_{band_idx}'] = itd_ms
-            else:
-                features[f'itd_band_{band_idx}'] = 0.0
+            # 分频 ITD（所有频段）
+            itd_ms = self._compute_itd_ms(y_left_filt, y_right_filt)
+            features[f'itd_band_{band_idx}'] = itd_ms
             
             # 分频 ILD
             energy_left = np.sum(np.abs(y_left_filt))
@@ -385,16 +434,17 @@ class AudioFeatureExtractor:
         
         features['late_energy'] = late_energy
         
-        # 晚期 IACC
+        # 晚期 IACC（搜索最大值）
         if len(y_left[early_samples:]) > 10:
-            late_corr = np.corrcoef(y_left[early_samples:], y_right[early_samples:])[0, 1]
-            features['late_iacc'] = np.nan_to_num(np.asarray(late_corr), nan=0.0, copy=False)
+            features['late_iacc'] = self._compute_iacc_max(y_left[early_samples:], y_right[early_samples:])
         else:
             features['late_iacc'] = 0.0
         
-        # IACC 衰减
-        early_corr = np.corrcoef(y_left[:early_samples], y_right[:early_samples])[0, 1]
-        early_corr = np.nan_to_num(np.asarray(early_corr), nan=0.0, copy=False)
+        # IACC 衰减（早期也使用最大值）
+        if len(y_left[:early_samples]) > 10:
+            early_corr = self._compute_iacc_max(y_left[:early_samples], y_right[:early_samples])
+        else:
+            early_corr = 0.0
         features['iacc_decline'] = early_corr - features['late_iacc']
         
         return features
@@ -410,17 +460,17 @@ class AudioFeatureExtractor:
         features = {}
         freqs = librosa.fft_frequencies(sr=self.sr, n_fft=self.n_fft)
         
-        # 谱质心
-        sc_left = np.sum(freqs[:, np.newaxis] * S_left) / np.sum(S_left)
-        sc_right = np.sum(freqs[:, np.newaxis] * S_right) / np.sum(S_right)
+        # 使用预计算的 S，避免 librosa 在内部重复 STFT
+        sc_left = float(np.mean(librosa.feature.spectral_centroid(S=S_left, sr=self.sr)))
+        sc_right = float(np.mean(librosa.feature.spectral_centroid(S=S_right, sr=self.sr)))
         
         features['spectral_centroid_left'] = np.nan_to_num(np.asarray(sc_left), nan=0.0, copy=False)
         features['spectral_centroid_right'] = np.nan_to_num(np.asarray(sc_right), nan=0.0, copy=False)
         features['spectral_centroid_diff'] = abs(sc_left - sc_right)
         
-        # 谱平坦度
-        sf_left = np.exp(np.mean(np.log(S_left + 1e-10))) / np.mean(S_left)
-        sf_right = np.exp(np.mean(np.log(S_right + 1e-10))) / np.mean(S_right)
+        # 使用预计算的 S 计算平坦度，避免重复频谱计算
+        sf_left = float(np.mean(librosa.feature.spectral_flatness(S=S_left)))
+        sf_right = float(np.mean(librosa.feature.spectral_flatness(S=S_right)))
         
         features['spectral_flatness_left'] = np.clip(sf_left, 0, 1)
         features['spectral_flatness_right'] = np.clip(sf_right, 0, 1)
@@ -462,57 +512,60 @@ class AudioFeatureExtractor:
         P_left: np.ndarray,
         P_right: np.ndarray
     ) -> Dict[str, float]:
-        """计算心理声学特征（A-加权分频能量和相关性）。"""
+        """计算心理声学特征（A-加权后按频带提取 IACC/ILD/ITD/MSC）。"""
         features = {}
-        
-        # A-加权曲线（常见标准值）
-        freq_ref = np.array([31.5, 63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000])
-        a_weight = np.array([-39.4, -26.2, -16.1, -8.6, -3.2, 0, 1.2, 1.0, -1.1, -6.6])
-        
-        freqs = librosa.fft_frequencies(sr=self.sr, n_fft=self.n_fft)
-        
-        # 插值获得所有频率的 A-加权
-        a_curve = np.interp(freqs, freq_ref, a_weight, left=-100, right=-100)
-        a_curve_linear = 10 ** (a_curve / 20.0)  # 转换为线性
-        
-        # 分频处理（4 个心理声学频带）
+
         for band_idx, (f_min, f_max) in enumerate(self.freq_bands):
-            mask = (freqs >= f_min) & (freqs < f_max)
-            
-            if np.any(mask):
-                # A-加权能量（正确处理广播）
-                a_weights_band = a_curve_linear[mask]  # (n_freqs_in_band,)
-                
-                # 确保正确的广播：P 是 (n_freqs, n_frames)，需要 (n_freqs_in_band, 1)
-                a_weights_squared = (a_weights_band[:, np.newaxis] ** 2)  # (n_freqs_in_band, 1)
-                
-                P_left_band = P_left[mask] * a_weights_squared  # 广播 (n_freqs_in_band, n_frames)
-                P_right_band = P_right[mask] * a_weights_squared
-                
-                energy = (np.mean(P_left_band) + np.mean(P_right_band)) / 2
-                features[f'psy_energy_band_{band_idx}'] = np.log10(energy + 1e-10)
-                
-                # 分频 IACC（加权）
-                y_left_filt = self._bandpass_filter(y_left, f_min, f_max)
-                y_right_filt = self._bandpass_filter(y_right, f_min, f_max)
-                
-                iacc_band = np.corrcoef(y_left_filt, y_right_filt)[0, 1]
-                features[f'psy_iacc_band_{band_idx}'] = np.nan_to_num(np.asarray(iacc_band), nan=0.0, copy=False)
-                
-                # 分频 ILD（加权）
-                energy_left = np.sum(np.abs(y_left_filt))
-                energy_right = np.sum(np.abs(y_right_filt))
-                if energy_left > 1e-10 and energy_right > 1e-10:
-                    ild_band = 20 * np.log10(energy_left / energy_right)
-                    features[f'psy_ild_band_{band_idx}'] = np.nan_to_num(np.asarray(ild_band), nan=0.0, copy=False)
-                else:
-                    features[f'psy_ild_band_{band_idx}'] = 0.0
+            y_left_filt = self._bandpass_filter(y_left, f_min, f_max)
+            y_right_filt = self._bandpass_filter(y_right, f_min, f_max)
+
+            # 能量
+            energy_left = float(np.mean(y_left_filt ** 2))
+            energy_right = float(np.mean(y_right_filt ** 2))
+            energy = (energy_left + energy_right) / 2.0
+            features[f'psy_energy_band_{band_idx}'] = np.log10(energy + 1e-10)
+
+            # IACC
+            features[f'psy_iacc_band_{band_idx}'] = self._compute_iacc_max(y_left_filt, y_right_filt)
+
+            # ILD
+            if energy_left > 1e-12 and energy_right > 1e-12:
+                ild_band = 10.0 * np.log10(energy_left / energy_right)
+                features[f'psy_ild_band_{band_idx}'] = float(np.nan_to_num(ild_band, nan=0.0))
             else:
-                features[f'psy_energy_band_{band_idx}'] = -100.0
-                features[f'psy_iacc_band_{band_idx}'] = 0.0
                 features[f'psy_ild_band_{band_idx}'] = 0.0
+
+            # ITD
+            features[f'psy_itd_band_{band_idx}'] = self._compute_itd_ms(y_left_filt, y_right_filt)
+
+            # MSC（该带平均相干）
+            nperseg = min(1024, len(y_left_filt), len(y_right_filt))
+            if nperseg >= 16:
+                freqs_coh, coh = signal.coherence(y_left_filt, y_right_filt, fs=self.sr, nperseg=nperseg)
+                band_mask = (freqs_coh >= f_min) & (freqs_coh < min(f_max, self.sr / 2.0))
+                if np.any(band_mask):
+                    features[f'psy_msc_band_{band_idx}'] = float(np.mean(coh[band_mask]))
+                else:
+                    features[f'psy_msc_band_{band_idx}'] = 0.0
+            else:
+                features[f'psy_msc_band_{band_idx}'] = 0.0
         
         return features
+
+    def _apply_global_a_weighting(self, y: np.ndarray) -> np.ndarray:
+        """应用 IEC 61672-1 A-加权数字滤波器。"""
+        f1 = 20.598997
+        f2 = 107.65265
+        f3 = 737.86223
+        f4 = 12194.217
+        a1000 = 1.9997
+
+        nums = [(2 * np.pi * f4) ** 2 * (10 ** (a1000 / 20.0)), 0.0, 0.0, 0.0, 0.0]
+        dens = np.polymul([1.0, 4 * np.pi * f4, (2 * np.pi * f4) ** 2], [1.0, 4 * np.pi * f1, (2 * np.pi * f1) ** 2])
+        dens = np.polymul(np.polymul(dens, [1.0, 2 * np.pi * f3]), [1.0, 2 * np.pi * f2])
+
+        b, a = signal.bilinear(nums, dens, self.sr)
+        return signal.lfilter(b, a, y)
     
     def _compute_other_features(
         self,

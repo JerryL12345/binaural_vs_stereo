@@ -6,9 +6,135 @@
 let sessionId = null;
 let audioFiles = [];
 let comparisonData = [];
+let progressPollTimer = null;
+let progressAnimationFrame = null;
+let renderedProgress = 0;
 
 // API Base URL
 const API_BASE = '/api';
+
+function stopProgressAnimation() {
+    if (progressAnimationFrame !== null) {
+        cancelAnimationFrame(progressAnimationFrame);
+        progressAnimationFrame = null;
+    }
+}
+
+function smoothProgressTo(targetProgress) {
+    const progressBar = document.getElementById('progress-bar');
+    const progressText = document.getElementById('progress-text');
+
+    if (!progressBar || !progressText) {
+        return;
+    }
+
+    const boundedTarget = Math.max(0, Math.min(100, Number(targetProgress) || 0));
+    stopProgressAnimation();
+
+    const startProgress = renderedProgress;
+    const delta = boundedTarget - startProgress;
+    const duration = Math.min(1200, Math.max(420, Math.abs(delta) * 22));
+    const startTime = performance.now();
+
+    const animate = (timestamp) => {
+        const elapsed = timestamp - startTime;
+        const ratio = duration === 0 ? 1 : Math.min(elapsed / duration, 1);
+        const easedRatio = 1 - Math.pow(1 - ratio, 3);
+        renderedProgress = startProgress + delta * easedRatio;
+
+        progressBar.style.width = `${renderedProgress.toFixed(1)}%`;
+        progressBar.setAttribute('aria-valuenow', Math.round(renderedProgress));
+        progressText.textContent = `${Math.round(renderedProgress)}%`;
+
+        if (ratio < 1) {
+            progressAnimationFrame = requestAnimationFrame(animate);
+        } else {
+            renderedProgress = boundedTarget;
+            progressBar.style.width = `${boundedTarget}%`;
+            progressBar.setAttribute('aria-valuenow', Math.round(boundedTarget));
+            progressText.textContent = `${Math.round(boundedTarget)}%`;
+            progressAnimationFrame = null;
+        }
+    };
+
+    progressAnimationFrame = requestAnimationFrame(animate);
+}
+
+function setProgressVisualState(state, message = '') {
+    const progressBar = document.getElementById('progress-bar');
+    const statusText = document.getElementById('status-text');
+
+    if (!progressBar || !statusText) {
+        return;
+    }
+
+    progressBar.classList.remove(
+        'progress-running',
+        'progress-complete',
+        'progress-failed',
+        'progress-bar-striped',
+        'progress-bar-animated'
+    );
+    statusText.classList.remove('progress-status-running');
+
+    if (state === 'processing') {
+        progressBar.classList.add('progress-running');
+        progressBar.classList.add('progress-bar-striped', 'progress-bar-animated');
+        statusText.classList.add('progress-status-running');
+        statusText.textContent = message || '处理中...';
+        return;
+    }
+
+    stopProgressAnimation();
+
+    if (state === 'completed') {
+        progressBar.classList.add('progress-complete');
+        statusText.textContent = message || '✅ 分析完成！';
+        return;
+    }
+
+    if (state === 'failed') {
+        progressBar.classList.add('progress-failed');
+        statusText.textContent = message || '❌ 分析失败';
+        return;
+    }
+
+    statusText.textContent = message || '准备中...';
+}
+
+function resetProgressUI(initialProgress = 0) {
+    renderedProgress = Math.max(0, Math.min(100, Number(initialProgress) || 0));
+    smoothProgressTo(renderedProgress);
+}
+
+function buildProgressStatusMessage(sessionData) {
+    if (!sessionData) {
+        return '处理中...';
+    }
+
+    if (sessionData.status_message) {
+        return sessionData.status_message;
+    }
+
+    if (sessionData.stage === 'feature_extraction' && Number.isFinite(sessionData.files_total) && sessionData.files_total > 0) {
+        const processed = Number.isFinite(sessionData.files_processed) ? sessionData.files_processed : 0;
+        return `提取音频特征中（已处理 ${processed}/${sessionData.files_total} 个文件）`;
+    }
+
+    const stageMessages = {
+        preparing: '正在准备分析任务...',
+        system_initialized: '已初始化分析环境，开始读取比较数据...',
+        comparison_loaded: '正在读取比较数据...',
+        labels_built: '正在构建差分标签...',
+        training_mlp: '正在训练 Attention MLP...',
+        saving_results: '正在整理结果...',
+        generating_visualizations: '正在生成可视化...',
+        completed: '分析完成',
+        failed: '分析失败'
+    };
+
+    return stageMessages[sessionData.stage] || '处理中...';
+}
 
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', function() {
@@ -32,21 +158,208 @@ async function initializeSession() {
     }
 }
 
+function isSessionNotFoundError(error) {
+    return error?.response?.status === 404 && error?.response?.data?.error === 'Session not found';
+}
+
+function resetUiForNewSession() {
+    audioFiles = [];
+    comparisonData = [];
+
+    const audioContainer = document.getElementById('audio-file-list');
+    if (audioContainer) {
+        audioContainer.innerHTML = '<p class="text-muted">还没有上传任何音频文件</p>';
+    }
+
+    const comparisonContainer = document.getElementById('comparison-data-display');
+    if (comparisonContainer) {
+        comparisonContainer.innerHTML = '<p class="text-muted">当前会话还没有比较数据</p>';
+    }
+
+    const objectiveStatus = document.getElementById('objective-features-status');
+    if (objectiveStatus) {
+        objectiveStatus.textContent = '未上传';
+        objectiveStatus.className = 'text-muted';
+    }
+
+    const reuseStatus = document.getElementById('feature-reuse-status-text');
+    if (reuseStatus) {
+        reuseStatus.textContent = '';
+    }
+
+    const reuseCheckbox = document.getElementById('reuse-features-check');
+    if (reuseCheckbox) {
+        reuseCheckbox.checked = false;
+    }
+}
+
+async function recoverExpiredSession(actionLabel = '当前操作') {
+    resetUiForNewSession();
+    await initializeSession();
+    showAlert(`原会话已失效，系统已自动创建新会话。请重新上传所需数据后再执行${actionLabel}。`, 'warning');
+}
+
 /**
  * Setup event listeners
  */
 function setupEventListeners() {
     // Audio upload
     document.getElementById('btn-upload-audio').addEventListener('click', uploadAudio);
+
+    const goFeatureUploadBtn = document.getElementById('btn-go-feature-upload');
+    if (goFeatureUploadBtn) {
+        goFeatureUploadBtn.addEventListener('click', gotoObjectiveFeatureUpload);
+    }
     
     // Comparison upload
     document.getElementById('btn-upload-comparison').addEventListener('click', uploadComparison);
+
+    // Objective features upload (optional)
+    const uploadFeaturesBtn = document.getElementById('btn-upload-objective-features');
+    if (uploadFeaturesBtn) {
+        uploadFeaturesBtn.addEventListener('click', uploadObjectiveFeatures);
+    }
+
+    const downloadFeaturesBtn = document.getElementById('btn-download-objective-features');
+    if (downloadFeaturesBtn) {
+        downloadFeaturesBtn.addEventListener('click', downloadObjectiveFeatures);
+    }
     
     // Add comparison manually
     document.getElementById('btn-add-comparison').addEventListener('click', addComparisonManual);
     
+    // 【V4.0+】特征选择策略单选按钮 (新增)
+    const strategyRadios = document.querySelectorAll('input[name="feature-selection-strategy"]');
+    strategyRadios.forEach(radio => {
+        radio.addEventListener('change', function() {
+            const topKSlider = document.getElementById('top-k-slider');
+            if (this.value === 'top_k') {
+                topKSlider.disabled = false;
+            } else {
+                topKSlider.disabled = true;
+            }
+        });
+    });
+    
+    // Top-K 滑块值显示 (新增)
+    const topKSlider = document.getElementById('top-k-slider');
+    if (topKSlider) {
+        topKSlider.addEventListener('input', function() {
+            document.getElementById('top-k-value').textContent = this.value;
+        });
+    }
+    
     // Start analysis
     document.getElementById('btn-start-analysis').addEventListener('click', startAnalysis);
+    
+    // 成对差分策略为固定方案，界面保留只读提示
+}
+
+function gotoObjectiveFeatureUpload() {
+    const analysisTabLink = document.querySelector('a.nav-link[href="#tab-analysis"]');
+    if (analysisTabLink) {
+        if (window.bootstrap && bootstrap.Tab) {
+            const tab = new bootstrap.Tab(analysisTabLink);
+            tab.show();
+        } else {
+            analysisTabLink.click();
+        }
+    }
+
+    // Delay to ensure tab content becomes visible before scrolling/focus.
+    setTimeout(() => {
+        const uploaderCard = document.getElementById('objective-feature-uploader-card');
+        if (uploaderCard) {
+            uploaderCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            uploaderCard.classList.add('border', 'border-primary', 'rounded', 'p-2');
+            setTimeout(() => uploaderCard.classList.remove('border', 'border-primary', 'rounded', 'p-2'), 1600);
+        }
+
+        const input = document.getElementById('objective-features-file');
+        if (input) {
+            input.focus();
+        }
+    }, 120);
+}
+
+/**
+ * Upload objective features CSV (optional)
+ */
+async function uploadObjectiveFeatures() {
+    const fileInput = document.getElementById('objective-features-file');
+    const file = fileInput ? fileInput.files[0] : null;
+
+    if (!file) {
+        showAlert('请选择客观特征 CSV 文件', 'warning');
+        return;
+    }
+
+    try {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const response = await axios.post(
+            `${API_BASE}/session/${sessionId}/objective-features`,
+            formData,
+            { headers: { 'Content-Type': 'multipart/form-data' } }
+        );
+
+        const rows = response.data.rows;
+        const featureCount = response.data.feature_count;
+        const statusEl = document.getElementById('objective-features-status');
+        const reuseCheckbox = document.getElementById('reuse-features-check');
+        if (statusEl) {
+            statusEl.textContent = `已上传: ${rows} 行 × ${featureCount} 个特征（分析时将直接使用）`;
+            statusEl.className = 'text-success small';
+        }
+        if (reuseCheckbox) {
+            reuseCheckbox.checked = true;
+        }
+
+        showAlert(`客观特征上传成功: ${rows} 行 × ${featureCount} 列，后续分析将直接使用上传特征`, 'success');
+        fileInput.value = '';
+        updateSessionInfo();
+    } catch (error) {
+        if (isSessionNotFoundError(error)) {
+            await recoverExpiredSession('客观特征上传');
+            return;
+        }
+        const msg = error?.response?.data?.error || error.message;
+        console.error('Objective feature upload error:', error);
+        showAlert('客观特征上传失败: ' + msg, 'danger');
+    }
+}
+
+/**
+ * Download uploaded objective features CSV for current session
+ */
+async function downloadObjectiveFeatures() {
+    if (!sessionId) {
+        showAlert('会话未初始化', 'danger');
+        return;
+    }
+
+    try {
+        const response = await axios.get(
+            `${API_BASE}/session/${sessionId}/download-objective-features`,
+            { responseType: 'blob' }
+        );
+
+        const url = window.URL.createObjectURL(new Blob([response.data]));
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', `uploaded_objective_features_${sessionId}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        link.parentElement.removeChild(link);
+    } catch (error) {
+        if (isSessionNotFoundError(error)) {
+            await recoverExpiredSession('特征下载');
+            return;
+        }
+        const msg = error?.response?.data?.error || error.message;
+        showAlert('下载特征 CSV 失败: ' + msg, 'danger');
+    }
 }
 
 /**
@@ -85,7 +398,12 @@ async function uploadAudio() {
         fileInput.value = '';
     } catch (error) {
         console.error('Upload error:', error);
-        showAlert('上传失败: ' + error.message, 'danger');
+        if (isSessionNotFoundError(error)) {
+            await recoverExpiredSession('音频上传');
+            return;
+        }
+        const msg = error?.response?.data?.error || error.message;
+        showAlert('上传失败: ' + msg, 'danger');
     }
 }
 
@@ -152,7 +470,12 @@ async function uploadComparison() {
         fileInput.value = '';
     } catch (error) {
         console.error('Upload error:', error);
-        showAlert('上传失败: ' + error.response?.data?.error || error.message, 'danger');
+        if (isSessionNotFoundError(error)) {
+            await recoverExpiredSession('比较数据上传');
+            return;
+        }
+        const msg = error?.response?.data?.error || error.message;
+        showAlert('上传失败: ' + msg, 'danger');
     }
 }
 
@@ -182,6 +505,10 @@ async function addComparisonManual() {
         showAlert('已添加', 'success');
     } catch (error) {
         console.error('Error adding comparison:', error);
+        if (isSessionNotFoundError(error)) {
+            await recoverExpiredSession('手动添加比较数据');
+            return;
+        }
         showAlert('添加失败: ' + error.message, 'danger');
     }
 }
@@ -241,10 +568,12 @@ async function startAnalysis() {
         showAlert('请先上传音频文件', 'warning');
         return;
     }
+
+    let sessionInfo;
     
     // Check if comparison data exists (either locally or from server)
     try {
-        const sessionInfo = await axios.get(
+        sessionInfo = await axios.get(
             `${API_BASE}/session/${sessionId}`
         );
         
@@ -253,37 +582,74 @@ async function startAnalysis() {
             return;
         }
     } catch (error) {
+        if (isSessionNotFoundError(error)) {
+            await recoverExpiredSession('分析启动');
+            return;
+        }
         showAlert('无法验证比较数据', 'danger');
         return;
     }
     
     try {
+        if (progressPollTimer) {
+            clearInterval(progressPollTimer);
+            progressPollTimer = null;
+        }
+
         const device = document.getElementById('device-select').value;
         const sr = parseInt(document.getElementById('sr-select').value);
+        const strategy = document.getElementById('strategy-select').value;
+        const use_hybrid_strategy = true;
+        const use_differential_for_all_dims = true;
+        
+        // 【V4.0+】特征选择策略和 Top-K 参数 (新增)
+        const featureSelectionStrategy = document.querySelector('input[name="feature-selection-strategy"]:checked').value;
+        const topK = parseInt(document.getElementById('top-k-slider').value);
+        const manualReuseChecked = document.getElementById('reuse-features-check').checked;
+        const objectiveFeaturesUploaded = Boolean(sessionInfo.data.objective_features_uploaded);
+        const reuseCachedFeatures = manualReuseChecked || objectiveFeaturesUploaded;
+        const reuseStatusEl = document.getElementById('feature-reuse-status-text');
+        if (reuseStatusEl) {
+            reuseStatusEl.textContent = objectiveFeaturesUploaded
+                ? '特征复用状态: 已检测到上传特征，分析时将直接使用'
+                : (reuseCachedFeatures
+                    ? '特征复用状态: 已开启，等待检查缓存...'
+                    : '特征复用状态: 已关闭，将重新提取特征');
+        }
         
         // Show progress container and give immediate visual feedback
         const progressBar = document.getElementById('progress-bar');
-        const progressText = document.getElementById('progress-text');
-        const statusText = document.getElementById('status-text');
         document.getElementById('analysis-progress-container').style.display = 'block';
-        progressBar.style.width = '5%';
-        progressText.textContent = '5%';
-        statusText.textContent = 'processing';
+        progressBar.style.width = '0%';
+        progressBar.setAttribute('aria-valuenow', '0');
+        resetProgressUI(5);
+        setProgressVisualState('processing', '处理中...');
         
         // Start analysis
-        const response = await axios.post(
+        await axios.post(
             `${API_BASE}/session/${sessionId}/run-analysis`,
-            { device, sr }
+            {
+                device,
+                sr,
+                use_hybrid_strategy,
+                use_differential_for_all_dims,
+                feature_selection_strategy: featureSelectionStrategy,
+                top_k: topK,
+                reuse_cached_features: reuseCachedFeatures
+            }
         );
         
-        showAlert('分析已开始', 'info');
+        let strategyText = (strategy === 'pairwise_differential')
+            ? '成对差分增量建模'
+            : '成对差分增量建模';
+        showAlert(`分析已开始（${strategyText}）`, 'info');
         
         // Poll for progress
         let checkCount = 0;
         const pollIntervalMs = 2000; // tighter polling for smoother UI
         const maxChecks = Math.ceil((30 * 60 * 1000) / pollIntervalMs); // 30 minutes
         
-        const progressInterval = setInterval(async () => {
+        progressPollTimer = setInterval(async () => {
             checkCount++;
             
             try {
@@ -292,35 +658,65 @@ async function startAnalysis() {
                 );
                 
                 const progress = statusResponse.data.progress;
-                progressBar.style.width = progress + '%';
-                progressText.textContent = progress + '%';
+                smoothProgressTo(progress);
+
+                const reuseStatus = statusResponse.data.feature_reuse_status;
+                if (reuseStatusEl) {
+                    if (reuseStatus === 'hit') {
+                        reuseStatusEl.textContent = '特征复用状态: 已命中缓存，跳过特征提取';
+                    } else if (reuseStatus === 'miss_fallback_extract') {
+                        reuseStatusEl.textContent = '特征复用状态: 未命中缓存，已回退为重新提取';
+                    } else if (reuseStatus === 'requested') {
+                        reuseStatusEl.textContent = '特征复用状态: 已开启，正在检查缓存...';
+                    } else {
+                        reuseStatusEl.textContent = '特征复用状态: 已关闭，将重新提取特征';
+                    }
+                }
                 
+                const statusMessage = buildProgressStatusMessage(statusResponse.data);
+
                 if (statusResponse.data.status === 'completed') {
-                    clearInterval(progressInterval);
-                    statusText.textContent = '✅ 分析完成！';
+                    clearInterval(progressPollTimer);
+                    progressPollTimer = null;
+                    smoothProgressTo(100);
+                    setProgressVisualState('completed', `✅ ${statusMessage}`);
                     showAlert('分析完成', 'success');
                     displayResults();
                 } else if (statusResponse.data.status === 'failed') {
-                    clearInterval(progressInterval);
-                    statusText.textContent = '❌ 分析失败: ' + statusResponse.data.error;
+                    clearInterval(progressPollTimer);
+                    progressPollTimer = null;
+                    setProgressVisualState('failed', `❌ ${statusMessage}`);
                     showAlert('分析失败: ' + statusResponse.data.error, 'danger');
                 } else {
-                    statusText.textContent = statusResponse.data.status;
+                    setProgressVisualState('processing', statusMessage);
                 }
             } catch (error) {
+                if (isSessionNotFoundError(error)) {
+                    clearInterval(progressPollTimer);
+                    progressPollTimer = null;
+                    await recoverExpiredSession('分析进度查询');
+                    return;
+                }
                 console.error('Error checking progress:', error);
             }
             
             if (checkCount > maxChecks) {
-                clearInterval(progressInterval);
+                clearInterval(progressPollTimer);
+                progressPollTimer = null;
+                setProgressVisualState('failed', '⚠️ 分析超时');
                 showAlert('分析超时', 'warning');
             }
         }, pollIntervalMs);
         
         updateSessionInfo();
     } catch (error) {
+        if (isSessionNotFoundError(error)) {
+            await recoverExpiredSession('分析启动');
+            return;
+        }
         console.error('Error starting analysis:', error);
-        showAlert('启动分析失败: ' + error.message, 'danger');
+        showAlert('启动分析失败: ' + (error.response?.data?.error || error.message), 'danger');
+        setProgressVisualState('failed', '❌ 启动分析失败');
         document.getElementById('analysis-progress-container').style.display = 'none';
     }
 }
@@ -370,26 +766,84 @@ async function displayResults() {
             `;
         }
         
+        // Summary metrics (pairwise differential)
+        if (Number.isFinite(results.n_pairs) || Number.isFinite(results.mean_correlation) || Number.isFinite(results.mean_sign_accuracy)) {
+            html += '<h6 class="mt-4">📌 增量建模摘要</h6>';
+            html += '<div class="row">';
+            html += `
+                <div class="col-md-4">
+                    <div class="metric-card" style="background: linear-gradient(135deg, #43cea2, #185a9d);">
+                        <h6>Pair 数量</h6>
+                        <h3>${Number.isFinite(results.n_pairs) ? results.n_pairs : '—'}</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="metric-card" style="background: linear-gradient(135deg, #ff9966, #ff5e62);">
+                        <h6>平均相关系数 r</h6>
+                        <h3>${Number.isFinite(results.mean_correlation) ? results.mean_correlation.toFixed(3) : '—'}</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="metric-card" style="background: linear-gradient(135deg, #7f7fd5, #86a8e7);">
+                        <h6>平均符号一致率</h6>
+                        <h3>${Number.isFinite(results.mean_sign_accuracy) ? results.mean_sign_accuracy.toFixed(3) : '—'}</h3>
+                    </div>
+                </div>
+            `;
+            html += '</div>';
+        }
+
         // MLP metrics
         html += '<h6 class="mt-4">🧠 MLP 模型性能</h6>';
         if (results.mlp_metrics) {
             html += '<div class="table-responsive"><table class="table table-sm">';
-            html += '<thead><tr><th>维度</th><th>相关系数</th><th>RMSE</th><th>R²</th></tr></thead><tbody>';
+            html += '<thead><tr><th>维度</th><th>相关系数</th><th>RMSE</th><th>Sign_Accuracy</th><th>R²</th></tr></thead><tbody>';
             
             for (let dimension in results.mlp_metrics) {
                 const metrics = results.mlp_metrics[dimension];
                 const corr = metrics && Number.isFinite(metrics.correlation) ? metrics.correlation : null;
                 const rmse = metrics && Number.isFinite(metrics.rmse) ? metrics.rmse : null;
+                const signAcc = metrics && Number.isFinite(metrics.sign_accuracy) ? metrics.sign_accuracy : null;
                 const r2 = metrics && Number.isFinite(metrics.r_squared) ? metrics.r_squared : null;
                 html += `<tr>
                     <td>${dimension}</td>
                     <td>${corr === null ? '—' : corr.toFixed(3)}</td>
                     <td>${rmse === null ? '—' : rmse.toFixed(4)}</td>
+                    <td>${signAcc === null ? '—' : signAcc.toFixed(3)}</td>
                     <td>${r2 === null ? '—' : r2.toFixed(3)}</td>
                 </tr>`;
             }
             
             html += '</tbody></table></div>';
+        }
+
+        // Comprehensive baseline comparison
+        if (results.baseline_comparison) {
+            const baselineRows = Object.entries(results.baseline_comparison);
+            if (baselineRows.length > 0) {
+                const firstRow = baselineRows[0][1] || {};
+                const modelColumns = Object.keys(firstRow);
+
+                html += '<h6 class="mt-4">⚖️ 综合基线对比（Sign Accuracy）</h6>';
+                html += '<div class="table-responsive"><table class="table table-sm table-striped">';
+                html += '<thead><tr><th>维度</th>';
+                modelColumns.forEach((columnName) => {
+                    html += `<th>${columnName}</th>`;
+                });
+                html += '</tr></thead><tbody>';
+
+                baselineRows.forEach(([dimension, metrics]) => {
+                    const isAverage = dimension === 'Average';
+                    html += `<tr${isAverage ? ' class="table-primary fw-bold"' : ''}><td>${dimension}</td>`;
+                    modelColumns.forEach((columnName) => {
+                        const value = metrics[columnName];
+                        html += `<td>${Number.isFinite(value) ? Number(value).toFixed(3) : '—'}</td>`;
+                    });
+                    html += '</tr>';
+                });
+
+                html += '</tbody></table></div>';
+            }
         }
         
         // Download buttons (zip / tar.gz / rar)
@@ -460,9 +914,26 @@ async function updateSessionInfo() {
         );
         
         const data = response.data;
+
+        const objectiveFeatureStatusEl = document.getElementById('objective-features-status');
+        const reuseCheckbox = document.getElementById('reuse-features-check');
         
         document.getElementById('file-count').textContent = data.n_audio_files;
         document.getElementById('comparison-count').textContent = data.n_comparisons;
+
+        if (objectiveFeatureStatusEl) {
+            if (data.objective_features_uploaded) {
+                objectiveFeatureStatusEl.textContent = `已上传，可直接复用（${data.objective_feature_count || 0} 个特征）`;
+                objectiveFeatureStatusEl.className = 'text-success small';
+            } else {
+                objectiveFeatureStatusEl.textContent = '未上传';
+                objectiveFeatureStatusEl.className = 'text-muted';
+            }
+        }
+
+        if (reuseCheckbox && data.objective_features_uploaded) {
+            reuseCheckbox.checked = true;
+        }
         
         // Update status badge
         const statusBadge = document.getElementById('status-badge');
@@ -480,6 +951,10 @@ async function updateSessionInfo() {
             statusBadge.className = 'status-badge';
         }
     } catch (error) {
+        if (isSessionNotFoundError(error)) {
+            await recoverExpiredSession('当前会话操作');
+            return;
+        }
         console.error('Error updating session info:', error);
     }
 }
@@ -524,6 +999,7 @@ async function displayAttentionVisualization() {
         
         const files = response.data.files;
         const dimensionFiles = response.data.dimension_files || {};  // 【V3.2.0】
+        const baselineFiles = response.data.baseline_files || {};
         const version = response.data.version || 'V3.0.0';
         
         // === 全局特征重要性显示 ===
@@ -577,6 +1053,109 @@ async function displayAttentionVisualization() {
         }
         html += '</div></div>';
         
+        // === 综合基线对比柱状图显示 ===
+        if (Object.keys(baselineFiles).length > 0) {
+            html += `
+                <div class="mt-4">
+                    <h6>📈 综合基线对比柱状图（论文风格）</h6>
+                    <p class="text-muted small">显示各模型在 11 个维度上的平均 Sign Accuracy 与标准差误差线。</p>
+            `;
+
+            if (baselineFiles.png) {
+                html += `
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <img src="${baselineFiles.png.preview_url}" 
+                                 class="img-fluid" 
+                                 alt="Comprehensive Baseline Comparison Bar Chart"
+                                 style="max-width: 100%; height: auto; border: 1px solid #dee2e6; border-radius: 4px;">
+                        </div>
+                    </div>
+                `;
+            }
+
+            html += '<div class="d-flex gap-2 flex-wrap">';
+            if (baselineFiles.pdf) {
+                html += `
+                    <a href="${baselineFiles.pdf.download_url}" 
+                       class="btn btn-sm btn-outline-primary" 
+                       download>
+                        <i class="fas fa-file-pdf"></i> 下载彩色 PDF (${formatFileSize(baselineFiles.pdf.size)})
+                    </a>
+                `;
+            }
+            if (baselineFiles.gray_pdf) {
+                html += `
+                    <a href="${baselineFiles.gray_pdf.download_url}" 
+                       class="btn btn-sm btn-outline-dark" 
+                       download>
+                        <i class="fas fa-file-pdf"></i> 下载灰度 PDF (${formatFileSize(baselineFiles.gray_pdf.size)})
+                    </a>
+                `;
+            }
+            if (baselineFiles.png) {
+                html += `
+                    <a href="${baselineFiles.png.download_url}" 
+                       class="btn btn-sm btn-outline-info" 
+                       download>
+                        <i class="fas fa-file-image"></i> 下载 PNG (${formatFileSize(baselineFiles.png.size)})
+                    </a>
+                `;
+            }
+            html += '</div></div>';
+
+            if (baselineFiles.heatmap_png || baselineFiles.heatmap_pdf || baselineFiles.heatmap_gray_pdf) {
+                html += `
+                    <div class="mt-4">
+                        <h6>🧩 维度 × 模型 Sign Accuracy 热力图</h6>
+                        <p class="text-muted small">行为维度名称为行，模型名称为列，颜色（或灰度）表示符号正确率。</p>
+                `;
+
+                if (baselineFiles.heatmap_png) {
+                    html += `
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <img src="${baselineFiles.heatmap_png.preview_url}" 
+                                     class="img-fluid" 
+                                     alt="Baseline Comparison Heatmap"
+                                     style="max-width: 100%; height: auto; border: 1px solid #dee2e6; border-radius: 4px;">
+                            </div>
+                        </div>
+                    `;
+                }
+
+                html += '<div class="d-flex gap-2 flex-wrap">';
+                if (baselineFiles.heatmap_pdf) {
+                    html += `
+                        <a href="${baselineFiles.heatmap_pdf.download_url}" 
+                           class="btn btn-sm btn-outline-primary" 
+                           download>
+                            <i class="fas fa-file-pdf"></i> 下载热力图彩色 PDF (${formatFileSize(baselineFiles.heatmap_pdf.size)})
+                        </a>
+                    `;
+                }
+                if (baselineFiles.heatmap_gray_pdf) {
+                    html += `
+                        <a href="${baselineFiles.heatmap_gray_pdf.download_url}" 
+                           class="btn btn-sm btn-outline-dark" 
+                           download>
+                            <i class="fas fa-file-pdf"></i> 下载热力图灰度 PDF (${formatFileSize(baselineFiles.heatmap_gray_pdf.size)})
+                        </a>
+                    `;
+                }
+                if (baselineFiles.heatmap_png) {
+                    html += `
+                        <a href="${baselineFiles.heatmap_png.download_url}" 
+                           class="btn btn-sm btn-outline-info" 
+                           download>
+                            <i class="fas fa-file-image"></i> 下载热力图 PNG (${formatFileSize(baselineFiles.heatmap_png.size)})
+                        </a>
+                    `;
+                }
+                html += '</div></div>';
+            }
+        }
+
         // Append to results container
         document.getElementById('attention-viz-content').innerHTML = html;
         

@@ -11,7 +11,9 @@ import matplotlib
 matplotlib.use('Agg')  # Use Agg backend (non-interactive, no GUI)
 
 import matplotlib.pyplot as plt
+import matplotlib.colors as mcolors
 import seaborn as sns
+from matplotlib.lines import Line2D
 from pathlib import Path
 from typing import Dict, List, Optional
 import logging
@@ -48,6 +50,130 @@ class AESVisualization:
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
         logger.info(f"可视化输出目录: {self.output_dir}")
+
+    def _save_figure_with_gray(self, save_name: str, dpi: int = 300, bbox_inches: str = 'tight') -> None:
+        """保存彩色PDF + 灰度PDF（矢量）。"""
+        save_path = self.output_dir / save_name
+        plt.savefig(save_path, dpi=dpi, bbox_inches=bbox_inches, format='pdf')
+
+        gray_path = save_path.with_name(save_path.stem + '_gray.pdf')
+        fig = plt.gcf()
+
+        # 先渲染一次，确保 heatmap/quadmesh 等图元的 facecolors 已经展开，灰度转换才会生效。
+        try:
+            fig.canvas.draw()
+        except Exception:
+            pass
+
+        restore_ops = self._apply_grayscale_to_figure(fig)
+        try:
+            plt.savefig(gray_path, dpi=dpi, bbox_inches=bbox_inches, format='pdf')
+        finally:
+            self._restore_figure_styles(restore_ops)
+
+    def _to_gray_color(self, color):
+        """将任意 matplotlib 颜色转换为灰度 RGBA。"""
+        try:
+            r, g, b, a = mcolors.to_rgba(color)
+        except Exception:
+            return color
+        luminance = 0.299 * r + 0.587 * g + 0.114 * b
+        return (luminance, luminance, luminance, a)
+
+    def _to_gray_rgba_array(self, rgba_array):
+        """将 RGBA 数组转换为灰度数组（保持 alpha）。"""
+        arr = np.asarray(rgba_array)
+        if arr.size == 0:
+            return arr
+        gray = arr.copy()
+        lum = 0.299 * gray[:, 0] + 0.587 * gray[:, 1] + 0.114 * gray[:, 2]
+        gray[:, 0] = lum
+        gray[:, 1] = lum
+        gray[:, 2] = lum
+        return gray
+
+    def _apply_grayscale_to_figure(self, fig):
+        """将当前 figure 中可见元素临时转换为灰度，并返回恢复操作列表。"""
+        restore_ops = []
+
+        def remember_setter(setter, old_value):
+            restore_ops.append((setter, old_value))
+
+        def try_set(getter, setter, transform):
+            try:
+                old_value = getter()
+                new_value = transform(old_value)
+                setter(new_value)
+                remember_setter(setter, old_value)
+            except Exception:
+                pass
+
+        for ax in fig.axes:
+            for line in ax.lines:
+                try_set(line.get_color, line.set_color, self._to_gray_color)
+                try_set(line.get_markerfacecolor, line.set_markerfacecolor, self._to_gray_color)
+                try_set(line.get_markeredgecolor, line.set_markeredgecolor, self._to_gray_color)
+
+            for patch in ax.patches:
+                try_set(patch.get_facecolor, patch.set_facecolor, self._to_gray_color)
+                try_set(patch.get_edgecolor, patch.set_edgecolor, self._to_gray_color)
+
+            for collection in ax.collections:
+                try_set(collection.get_facecolor, collection.set_facecolor, self._to_gray_rgba_array)
+                try_set(collection.get_edgecolor, collection.set_edgecolor, self._to_gray_rgba_array)
+
+                # 对依赖 colormap 的对象（如 seaborn heatmap 的 QuadMesh）显式改为灰度 cmap。
+                if hasattr(collection, 'get_cmap') and hasattr(collection, 'set_cmap'):
+                    try:
+                        old_cmap = collection.get_cmap()
+                        collection.set_cmap('gray')
+                        remember_setter(collection.set_cmap, old_cmap)
+                    except Exception:
+                        pass
+
+            for spine in ax.spines.values():
+                try_set(spine.get_edgecolor, spine.set_edgecolor, self._to_gray_color)
+
+            for text_obj in [ax.title, ax.xaxis.label, ax.yaxis.label, *ax.texts]:
+                try_set(text_obj.get_color, text_obj.set_color, self._to_gray_color)
+
+            for tick in ax.get_xticklabels() + ax.get_yticklabels():
+                try_set(tick.get_color, tick.set_color, self._to_gray_color)
+
+            legend = ax.get_legend()
+            if legend is not None:
+                for text in legend.get_texts():
+                    try_set(text.get_color, text.set_color, self._to_gray_color)
+                frame = legend.get_frame()
+                if frame is not None:
+                    try_set(frame.get_facecolor, frame.set_facecolor, self._to_gray_color)
+                    try_set(frame.get_edgecolor, frame.set_edgecolor, self._to_gray_color)
+
+            for image in ax.images:
+                try:
+                    old_cmap = image.get_cmap()
+                    image.set_cmap('gray')
+                    remember_setter(image.set_cmap, old_cmap)
+                except Exception:
+                    pass
+
+        for text_obj in fig.texts:
+            try_set(text_obj.get_color, text_obj.set_color, self._to_gray_color)
+
+        return restore_ops
+
+    def _restore_figure_styles(self, restore_ops):
+        """恢复 figure 在灰度导出前的样式。"""
+        for setter, old_value in reversed(restore_ops):
+            try:
+                setter(old_value)
+            except Exception:
+                pass
+
+    def _split_interleaved_binaural_stereo_scores(self, scores: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """按交错顺序切分 BT 分值：偶数索引为 Binaural，奇数索引为 Stereo。"""
+        scores = np.asarray(scores)
+        return scores[0::2], scores[1::2]
     
     def plot_bt_scores_comparison(
         self,
@@ -82,10 +208,7 @@ class AESVisualization:
                 else:
                     scores = scores_dict
                 
-                # 模拟双耳和立体声的差异（实际应用中从数据中提取）
-                n_samples = len(scores)
-                binaural_scores = scores[:n_samples//2]
-                stereo_scores = scores[n_samples//2:]
+                binaural_scores, stereo_scores = self._split_interleaved_binaural_stereo_scores(scores)
                 
                 ax = axes[idx]
                 positions = [1, 2]
@@ -106,7 +229,7 @@ class AESVisualization:
                 ax.set_ylim([0, 105])
         
         plt.tight_layout()
-        plt.savefig(self.output_dir / save_name, format='pdf')
+        self._save_figure_with_gray(save_name)
         logger.info(f"已保存: {save_name}")
         plt.close()
     
@@ -187,7 +310,7 @@ class AESVisualization:
         plt.yticks(rotation=0)
         
         plt.tight_layout()
-        plt.savefig(self.output_dir / save_name, format='pdf', dpi=150)
+        self._save_figure_with_gray(save_name, dpi=150, bbox_inches='tight')
         logger.info(f"已保存: {save_name} (特征数: {n_features})")
         plt.close()
         
@@ -261,16 +384,17 @@ class AESVisualization:
                            xticklabels=sub_names_x,
                            yticklabels=sub_names_y,
                            cbar=False,
+                           annot_kws={'size': 6},
                            ax=ax)
-                
-                ax.tick_params(axis='both', labelsize=8)
+
+                ax.tick_params(axis='both', labelsize=7)
                 ax.set_title(f'Block [{i},{j}]', fontsize=10, pad=5)
                 plt.setp(ax.get_xticklabels(), rotation=45, ha='right')
         
         fig.suptitle('Audio Feature Correlation Matrix (Block View)', 
                     fontsize=14, fontweight='bold', y=0.995)
         plt.tight_layout()
-        plt.savefig(self.output_dir / save_name, format='pdf', dpi=150, bbox_inches='tight')
+        self._save_figure_with_gray(save_name, dpi=150, bbox_inches='tight')
         logger.info(f"已保存分块视图: {save_name}")
         plt.close()
     
@@ -331,7 +455,7 @@ class AESVisualization:
             ax.legend(loc='lower right')
         
         plt.tight_layout()
-        plt.savefig(self.output_dir / save_name, format='pdf')
+        self._save_figure_with_gray(save_name)
         logger.info(f"已保存: {save_name}")
         plt.close()
 
@@ -394,7 +518,7 @@ class AESVisualization:
         fig.suptitle('Perceptual Mapping: Predictions vs Actuals (Grid)', fontsize=12)
         fig.tight_layout(rect=[0, 0.03, 1, 0.97])
 
-        plt.savefig(self.output_dir / save_name, format='pdf')
+        self._save_figure_with_gray(save_name)
         logger.info(f"已保存: {save_name}")
         plt.close()
     
@@ -451,8 +575,242 @@ class AESVisualization:
         ax2.grid(axis='y', alpha=0.3, linestyle='--')
         
         plt.tight_layout()
-        plt.savefig(self.output_dir / save_name, format='pdf')
+        self._save_figure_with_gray(save_name)
         logger.info(f"已保存: {save_name}")
+        plt.close()
+
+    def plot_perceptual_gains_bar_chart(
+        self,
+        actuals: np.ndarray,
+        predictions: np.ndarray,
+        dimension_names: list,
+        save_name: str = 'perceptual_gains_comparison.pdf'
+    ):
+        """
+        绘制 Binaural 相比 Stereo 的感知提升分组柱状图。
+
+        参数:
+        -----------
+        actuals : np.ndarray
+            人类真实感知增量，形状 (n_samples, n_dimensions)，范围 [-1, 1]
+        predictions : np.ndarray
+            模型预测感知增量，形状 (n_samples, n_dimensions)，范围 [-1, 1]
+        dimension_names : list
+            维度名称列表
+        save_name : str
+            保存文件名
+        """
+        actuals = np.asarray(actuals)
+        predictions = np.asarray(predictions)
+
+        if actuals.ndim != 2 or predictions.ndim != 2:
+            raise ValueError("actuals 和 predictions 必须是二维数组 (n_samples, n_dimensions)")
+        if actuals.shape[1] != predictions.shape[1]:
+            raise ValueError("actuals 与 predictions 的维度数不一致")
+
+        n_dims = actuals.shape[1]
+        if len(dimension_names) != n_dims:
+            logger.warning("dimension_names 数量与数据维度不一致，将使用占位维度名")
+            dimension_names = [f'Dim {i+1}' for i in range(n_dims)]
+
+        actual_mean = np.mean(actuals, axis=0)
+        actual_std = np.std(actuals, axis=0)
+        pred_mean = np.mean(predictions, axis=0)
+
+        x = np.arange(n_dims)
+        width = 0.38
+
+        fig, ax = plt.subplots(figsize=(14, 7), dpi=150)
+
+        bars_actual = ax.bar(
+            x - width / 2,
+            actual_mean,
+            width,
+            yerr=actual_std,
+            color='#7AA6D8',
+            edgecolor='black',
+            linewidth=0.8,
+            capsize=4,
+            label='Actual Mean Gain (Human)'
+        )
+        bars_pred = ax.bar(
+            x + width / 2,
+            pred_mean,
+            width,
+            color='#F4A259',
+            edgecolor='black',
+            linewidth=0.8,
+            label='Predicted Mean Gain (Model)'
+        )
+
+        # 感知增量语义参考线：0 以上偏好 Binaural，0 以下偏好 Stereo
+        zero_line = ax.axhline(0, color='black', linestyle='--', linewidth=1.6)
+
+        ax.set_xticks(x)
+        ax.set_xticklabels(dimension_names, rotation=45, ha='right')
+        ax.set_ylabel('Perceptual Gain (Delta in [-1, 1])', fontweight='bold')
+        ax.set_xlabel('Perceptual Dimensions', fontweight='bold')
+        ax.set_title('Perceptual Gains: Binaural vs Stereo (Actual vs Predicted)', fontweight='bold', pad=12)
+        ax.set_ylim([-1.0, 1.0])
+        ax.grid(axis='y', alpha=0.3, linestyle='--')
+        ax.set_axisbelow(True)
+
+        # 双图例：主图例 + 语义说明图例
+        legend_main = ax.legend(loc='upper left', frameon=True)
+        ax.add_artist(legend_main)
+
+        pref_handles = [
+            Line2D([0], [0], color='black', linestyle='--', linewidth=1.6, label='Y > 0: Binaural Preferred'),
+            Line2D([0], [0], color='black', linestyle='--', linewidth=1.6, label='Y < 0: Stereo Preferred')
+        ]
+        ax.legend(handles=pref_handles, loc='upper right', frameon=True)
+
+        # 轻量数值标注，便于论文阅读
+        for bar in list(bars_actual) + list(bars_pred):
+            height = bar.get_height()
+            va = 'bottom' if height >= 0 else 'top'
+            y_offset = 0.02 if height >= 0 else -0.02
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                height + y_offset,
+                f'{height:.2f}',
+                ha='center',
+                va=va,
+                fontsize=8
+            )
+
+        plt.tight_layout()
+        self._save_figure_with_gray(save_name)
+        logger.info(f"已保存: {save_name}")
+        plt.close()
+
+    def plot_baseline_comparison_bar_chart(
+        self,
+        baseline_comparison_df: pd.DataFrame,
+        save_name: str = 'baseline_comparison_bar.pdf',
+        png_name: str = 'baseline_comparison_bar.png'
+    ):
+        """
+        绘制综合基线对比柱状图（论文风格）。
+
+        展示各模型在 11 个维度上的平均 Sign Accuracy，并带标准差误差线。
+        """
+        if baseline_comparison_df is None or baseline_comparison_df.empty:
+            raise ValueError('baseline_comparison_df 为空，无法绘制基线对比图')
+
+        df_plot = baseline_comparison_df.copy()
+
+        if 'Average' in df_plot.index:
+            model_means = df_plot.loc['Average']
+            df_dims = df_plot.drop(index='Average')
+        else:
+            model_means = df_plot.mean(axis=0)
+            df_dims = df_plot
+
+        model_stds = df_dims.std(axis=0)
+
+        model_names = list(model_means.index)
+        means = model_means.values.astype(float)
+        stds = model_stds.reindex(model_names).values.astype(float)
+
+        x = np.arange(len(model_names))
+        colors = ['#F4A259' if name == 'MLP (Ours)' else '#7AA6D8' for name in model_names]
+
+        fig, ax = plt.subplots(figsize=(11, 6), dpi=150)
+        bars = ax.bar(
+            x,
+            means,
+            yerr=stds,
+            capsize=4,
+            color=colors,
+            edgecolor='black',
+            linewidth=0.8,
+            alpha=0.92
+        )
+
+        # 突出我们的方法
+        for idx, name in enumerate(model_names):
+            if name == 'MLP (Ours)':
+                bars[idx].set_linewidth(1.6)
+
+        ax.set_xticks(x)
+        ax.set_xticklabels(model_names, rotation=20, ha='right')
+        ax.set_ylim(0, 1.0)
+        ax.set_ylabel('Sign Accuracy', fontweight='bold')
+        ax.set_xlabel('Models', fontweight='bold')
+        ax.set_title('Comprehensive Baseline Comparison (LOOCV)', fontweight='bold', pad=10)
+        ax.grid(axis='y', alpha=0.3, linestyle='--')
+        ax.set_axisbelow(True)
+
+        for bar, value in zip(bars, means):
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                value + 0.015,
+                f'{value:.3f}',
+                ha='center',
+                va='bottom',
+                fontsize=8
+            )
+
+        plt.tight_layout()
+        self._save_figure_with_gray(save_name)
+
+        png_path = self.output_dir / png_name
+        plt.savefig(png_path, dpi=200, bbox_inches='tight', format='png')
+
+        logger.info(f'已保存: {save_name} 和 {png_name}')
+        plt.close()
+
+    def plot_baseline_comparison_heatmap(
+        self,
+        baseline_comparison_df: pd.DataFrame,
+        save_name: str = 'baseline_comparison_heatmap.pdf',
+        png_name: str = 'baseline_comparison_heatmap.png'
+    ):
+        """
+        绘制综合基线对比热力图（行为维度 × 模型，值为 Sign Accuracy）。
+        """
+        if baseline_comparison_df is None or baseline_comparison_df.empty:
+            raise ValueError('baseline_comparison_df 为空，无法绘制热力图')
+
+        df_plot = baseline_comparison_df.copy()
+
+        # 保留 Average 行，放在最下方，便于论文阅读
+        if 'Average' in df_plot.index:
+            avg_row = df_plot.loc[['Average']]
+            df_dims = df_plot.drop(index='Average')
+            df_plot = pd.concat([df_dims, avg_row], axis=0)
+
+        fig_w = max(11, 0.55 * len(df_plot.columns) + 5)
+        fig_h = max(6, 0.42 * len(df_plot.index) + 2)
+        fig, ax = plt.subplots(figsize=(fig_w, fig_h), dpi=160)
+
+        sns.heatmap(
+            df_plot,
+            ax=ax,
+            cmap='YlGnBu',
+            vmin=0.0,
+            vmax=1.0,
+            annot=True,
+            fmt='.3f',
+            linewidths=0.5,
+            linecolor='white',
+            cbar_kws={'label': 'Sign Accuracy'}
+        )
+
+        ax.set_title('Sign Accuracy Heatmap: Dimensions vs Baseline Models', fontweight='bold', pad=10)
+        ax.set_xlabel('Models', fontweight='bold')
+        ax.set_ylabel('Perceptual Dimensions', fontweight='bold')
+        ax.set_xticklabels(ax.get_xticklabels(), rotation=35, ha='right')
+        ax.set_yticklabels(ax.get_yticklabels(), rotation=0)
+
+        plt.tight_layout()
+        self._save_figure_with_gray(save_name)
+
+        png_path = self.output_dir / png_name
+        plt.savefig(png_path, dpi=200, bbox_inches='tight', format='png')
+
+        logger.info(f'已保存: {save_name} 和 {png_name}')
         plt.close()
     
     def plot_feature_distribution(
@@ -496,7 +854,7 @@ class AESVisualization:
         ax.axhline(y=0, color='red', linestyle='--', linewidth=1, alpha=0.5)
         
         plt.tight_layout()
-        plt.savefig(self.output_dir / save_name, format='pdf')
+        self._save_figure_with_gray(save_name)
         logger.info(f"已保存: {save_name}")
         plt.close()
     
@@ -532,7 +890,7 @@ class AESVisualization:
         ax.grid(True, alpha=0.3, linestyle='--')
         
         plt.tight_layout()
-        plt.savefig(self.output_dir / save_name, format='pdf')
+        self._save_figure_with_gray(save_name)
         logger.info(f"已保存: {save_name}")
         plt.close()
     
@@ -565,8 +923,8 @@ class AESVisualization:
                 scores = scores_dict['beta_scores']
             else:
                 scores = scores_dict
-            n_samples = len(scores)
-            data = [scores[:n_samples//2], scores[n_samples//2:]]
+            binaural_scores, stereo_scores = self._split_interleaved_binaural_stereo_scores(scores)
+            data = [binaural_scores, stereo_scores]
             ax1.boxplot(data, labels=['Binaural', 'Stereo'],
                        patch_artist=True,
                        boxprops=dict(facecolor='lightblue', alpha=0.7))
@@ -704,6 +1062,8 @@ class AESVisualization:
             self.plot_prediction_grid(predictions, actuals, dimension_names)
             # 兼容保留：代表性维度精细散点图
             self.plot_prediction_vs_actual(predictions, actuals, dimension_names)
+            # 新增：感知增量对比（实际均值±标准差 vs 预测均值）
+            self.plot_perceptual_gains_bar_chart(actuals, predictions, dimension_names)
         
         if correlations is not None and rmse_values is not None and dimension_names:
             self.plot_dimension_performance_bar(correlations, rmse_values, dimension_names)
@@ -771,15 +1131,14 @@ class AESVisualization:
                    va='center', fontsize=8)
         
         plt.tight_layout()
-        plt.savefig(save_path, dpi=300, bbox_inches='tight')
-        
-        # 同时保存PNG版本用于Web显示
-        png_path = save_path.with_suffix('.png')
-        plt.savefig(png_path, dpi=300, bbox_inches='tight')
+        plt.savefig(save_path, dpi=300, bbox_inches='tight', format='pdf')
+        gray_path = save_path.with_name(save_path.stem + '_gray.pdf')
+        with plt.rc_context({'image.cmap': 'gray', 'axes.prop_cycle': plt.cycler(color=['0.2'])}):
+            plt.savefig(gray_path, dpi=300, bbox_inches='tight', format='pdf')
         plt.close()
-        
+
         logger.info(f"特征重要性可视化已保存: {save_path}")
-        logger.info(f"PNG版本已保存: {png_path}")    
+        logger.info(f"灰度PDF已保存: {gray_path}")    
     def plot_per_dimension_attention_weights(
         self,
         attention_weights: np.ndarray,
@@ -849,12 +1208,12 @@ class AESVisualization:
             
             plt.tight_layout()
             
-            # 保存PDF和PNG版本
+            # 保存PDF和彩色/灰度版本
             pdf_path = self.output_dir / f'dimension_{dim_idx:02d}_{dim_name.replace("/", "_").replace(" ", "_")}.pdf'
-            png_path = pdf_path.with_suffix('.png')
-            
             plt.savefig(pdf_path, dpi=300, bbox_inches='tight', format='pdf')
-            plt.savefig(png_path, dpi=300, bbox_inches='tight', format='png')
+            gray_path = pdf_path.with_name(pdf_path.stem + '_gray.pdf')
+            with plt.rc_context({'image.cmap': 'gray', 'axes.prop_cycle': plt.cycler(color=['0.2'])}):
+                plt.savefig(gray_path, dpi=300, bbox_inches='tight', format='pdf')
             plt.close()
             
             logger.info(f"维度 {dim_idx + 1} ({dim_name}) 可视化已保存: {pdf_path}")
@@ -912,8 +1271,9 @@ class AESVisualization:
         
         plt.tight_layout()
         plt.savefig(save_path, dpi=300, bbox_inches='tight', format='pdf')
-        png_path = save_path.with_suffix('.png')
-        plt.savefig(png_path, dpi=300, bbox_inches='tight', format='png')
+        gray_path = save_path.with_name(save_path.stem + '_gray.pdf')
+        with plt.rc_context({'image.cmap': 'gray', 'axes.prop_cycle': plt.cycler(color=['0.2'])}):
+            plt.savefig(gray_path, dpi=300, bbox_inches='tight', format='pdf')
         plt.close()
         
         logger.info(f"维度热图已保存: {save_path}")
@@ -982,13 +1342,13 @@ class AESVisualization:
             
             plt.tight_layout()
             
-            # 保存PDF和PNG版本
+            # 保存PDF和彩色/灰度版本
             dim_name_clean = dimension_names[dim_idx].replace('/', '_').replace(' ', '_')
             pdf_path = self.output_dir / f'{save_prefix}_dim{dim_idx:02d}_{dim_name_clean}.pdf'
-            png_path = pdf_path.with_suffix('.png')
-            
             plt.savefig(pdf_path, dpi=300, bbox_inches='tight', format='pdf')
-            plt.savefig(png_path, dpi=300, bbox_inches='tight', format='png')
+            gray_path = pdf_path.with_name(pdf_path.stem + '_gray.pdf')
+            with plt.rc_context({'image.cmap': 'gray', 'axes.prop_cycle': plt.cycler(color=['0.2'])}):
+                plt.savefig(gray_path, dpi=300, bbox_inches='tight', format='pdf')
             plt.close()
             
             logger.info(f"维度 {dim_idx + 1} ({dimension_names[dim_idx]}) "
@@ -1000,7 +1360,8 @@ class AESVisualization:
         feature_names: List[str],
         dimension_names: List[str],
         top_k_features: int = 20,
-        save_name: str = 'dimension_wise_importance_heatmap.pdf'
+        save_name: str = 'dimension_wise_importance_heatmap.pdf',
+        png_name: str = 'dimension_wise_importance_heatmap.png'
     ):
         """
         绘制维度级特征重要性热图（每个维度的特征排序矩阵）
@@ -1051,8 +1412,12 @@ class AESVisualization:
         
         plt.tight_layout()
         plt.savefig(save_path, dpi=300, bbox_inches='tight', format='pdf')
-        png_path = save_path.with_suffix('.png')
-        plt.savefig(png_path, dpi=300, bbox_inches='tight', format='png')
+        gray_path = save_path.with_name(save_path.stem + '_gray.pdf')
+        with plt.rc_context({'image.cmap': 'gray', 'axes.prop_cycle': plt.cycler(color=['0.2'])}):
+            plt.savefig(gray_path, dpi=300, bbox_inches='tight', format='pdf')
+
+        png_path = self.output_dir / png_name
+        plt.savefig(png_path, dpi=200, bbox_inches='tight', format='png')
         plt.close()
         
         logger.info(f"维度级特征重要性热图已保存: {save_path}")

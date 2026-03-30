@@ -4,7 +4,7 @@
 交互式界面用于：
 1. 上传和管理音频文件
 2. 输入配对比较数据
-3. 运行完整分析管道
+3. 运行成对差分分析管道（Perceptual Gains）
 4. 可视化结果和特征重要性
 """
 
@@ -22,10 +22,13 @@ from PIL import Image
 import soundfile as sf
 
 # Import custom modules
-from main_pipeline import SpatialAudioPerceptualSystem
+from main_pipeline import (
+    SpatialAudioPerceptualSystem,
+    load_comparison_matrices,
+    build_pairwise_delta_labels,
+)
 from audio_features import AudioFeatureExtractor
 from perceptual_mlp import PerceptualMLPTrainer, PerceptualMLP
-from davidson_bt_model import DavidsonBTExtended
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -88,8 +91,8 @@ def main():
     st.markdown('<div class="header-title">🎵 空间音频感知建模系统</div>', 
                 unsafe_allow_html=True)
     st.markdown("""
-    这是一个集成的音频感知分析系统，用于比较双声道和双耳音频的感知特性。
-    系统使用 Bradley-Terry 模型、音频特征提取和 Attention MLP 神经网络。
+    这是一个集成的音频感知分析系统，用于比较双声道和双耳音频的感知增量。
+    系统使用成对差分标签、音频特征提取和 Attention MLP 神经网络。
     """)
     
     # Sidebar for navigation
@@ -157,8 +160,8 @@ def show_home():
     4. **📈 结果查看** - 查看模型结果和特征重要性
     
     ### 主要功能
-    
-    - **Bradley-Terry 模型**: 从配对比较计算主观分值
+
+    - **Pairwise Differential 标签**: 从配对比较直接计算主观增量
     - **音频特征提取**: 提取 60+ 维客观特征（IACC、ILD、频谱等）
     - **Attention MLP**: 非线性感知模型，具有特征注意力机制
     - **特征重要性分析**: 识别影响感知的关键特征
@@ -245,20 +248,19 @@ def show_comparison_data():
     st.markdown('<div class="section-header">📝 比较数据管理</div>', 
                 unsafe_allow_html=True)
     
-    # PERCEPTUAL DIMENSIONS
+    # PERCEPTUAL DIMENSIONS (11)
     DIMENSIONS = [
         "Brightness (亮度)",
         "Fullness/Thickness (饱满度)",
         "Clarity (清晰度)",
         "Spectral Balance (频谱平衡)",
         "Localization Precision (定位精度)",
-        "Movement Continuity (运动连续性)",
         "Source Width (声源宽度)",
         "Source Depth (声源深度)",
         "Envelopment/Immersion (包围感)",
         "Externalization (外化感)",
         "Reverberation Quality (混响质量)",
-        "Spatial Depth (空间深度)"
+        "Reverberation Energy (混响能量)"
     ]
     
     tab1, tab2 = st.tabs(["上传 CSV", "手动输入"])
@@ -383,12 +385,36 @@ def show_pipeline():
     with col1:
         device = st.selectbox("计算设备", ["cpu", "cuda"], key="device_select")
         sr = st.selectbox("采样率", [44100, 48000], key="sr_select")
+        strategy = st.selectbox(
+            "建模策略",
+            ["成对差分增量建模（固定）"],
+            key="strategy_select"
+        )
+        use_hybrid_strategy = True
+        
+        # 【V4.0+】特征选择策略选择 (新增)
+        st.markdown("---")
+        st.markdown("**特征选择策略**")
+        feature_selection_strategy = st.radio(
+            "选择特征选择方法:",
+            ["domain_knowledge", "top_k"],
+            format_func=lambda x: {
+                'domain_knowledge': '✅ 领域知识路由 (推荐)',
+                'top_k': '📊 动态 Top-K 相关性'
+            }[x],
+            key="feature_strategy"
+        )
+        if feature_selection_strategy == 'top_k':
+            top_k = st.slider("Top-K 特征数", min_value=3, max_value=20, value=8, key="top_k_slider")
+        else:
+            top_k = 8
     
     with col2:
         st.markdown("**系统配置**")
         st.text("- 特征维度: 60+ 维")
         st.text("- 模型: Attention MLP")
         st.text("- 评估方法: Leave-One-Out Cross-Validation")
+        st.text(f"- 特征选择: {feature_selection_strategy}")
     
     # Run pipeline button
     if st.button("🚀 开始分析 (预计耗时 2-5 分钟)", use_container_width=True):
@@ -418,36 +444,83 @@ def show_pipeline():
                     audio_dir=str(audio_dir),
                     output_dir=str(output_dir),
                     sr=sr,
-                    device=device
+                    device=device,
+                    use_hybrid_strategy=use_hybrid_strategy
                 )
                 
                 # Create progress bar
                 progress_bar = st.progress(0)
                 status_text = st.empty()
                 
-                # Step 1: Load data
-                status_text.text("步骤 1/4: 加载数据...")
+                # Step 1: Load comparison matrices
+                status_text.text("步骤 1/5: 加载比较矩阵...")
                 progress_bar.progress(20)
-                
-                system.load_comparison_data(str(comparison_file))
-                
-                # Step 2: Extract BT scores
-                status_text.text("步骤 2/4: 计算 BT 分值...")
-                progress_bar.progress(40)
-                
-                system.fit_all_bt_models()
-                
-                # Step 3: Extract features
-                status_text.text("步骤 3/4: 提取音频特征...")
-                progress_bar.progress(60)
-                
-                system.extract_all_features()
-                
-                # Step 4: Train and evaluate MLP
-                status_text.text("步骤 4/4: 训练 Attention MLP 模型...")
-                progress_bar.progress(80)
-                
-                system.train_mlp_models()
+
+                n_items = len(st.session_state.audio_files)
+                if n_items % 2 != 0:
+                    raise ValueError(f"音频文件数量必须为偶数（Binaural/Stereo成对），当前为 {n_items}")
+                n_pairs = n_items // 2
+
+                comparison_data = load_comparison_matrices(str(comparison_file), n_items)
+
+                # Step 2: Build pairwise differential labels
+                status_text.text("步骤 2/5: 构建感知增量标签 Delta_Y...")
+                progress_bar.progress(35)
+                Y_diff = build_pairwise_delta_labels(comparison_data, n_pairs=n_pairs)
+
+                # Step 3: Extract audio features
+                status_text.text("步骤 3/5: 提取客观特征...")
+                progress_bar.progress(55)
+                audio_file_paths = [Path(af['path']) for af in st.session_state.audio_files]
+                X_features = system.extract_audio_features(audio_file_paths, is_binaural=True)
+
+                # Step 4: Build differential features
+                status_text.text("步骤 4/5: 构建差分特征 Delta_X...")
+                progress_bar.progress(70)
+                X_diff = system.compute_pairwise_feature_deltas(X_features)
+
+                # 与主流程对齐：仅剔除毒性特征；特征选择在 LOOCV 折内执行
+                feature_names = system.features.get('feature_names', [])
+                if not feature_names or len(feature_names) != X_diff.shape[1]:
+                    logger.warning(
+                        "feature_names 缺失或与 Delta_X 维度不一致，使用占位特征名继续流程"
+                    )
+                    feature_names = [f"feature_{i}" for i in range(X_diff.shape[1])]
+                original_feature_names = list(feature_names)
+
+                toxic_features = ['late_energy', 'early_to_late_ratio']
+                valid_indices = [
+                    i for i, name in enumerate(feature_names)
+                    if name not in toxic_features
+                ]
+
+                if len(valid_indices) < len(feature_names):
+                    removed = [name for name in feature_names if name in toxic_features]
+                    X_diff = X_diff[:, valid_indices]
+                    feature_names = [feature_names[i] for i in valid_indices]
+                    logger.info(
+                        f"已剔除毒性特征 {removed}，剩余特征数: {len(feature_names)}"
+                    )
+                else:
+                    logger.info("未检测到需剔除的毒性特征（late_energy / early_to_late_ratio）")
+
+                system.features['feature_names'] = original_feature_names
+                system.features['selected_feature_names'] = list(feature_names)
+
+                # Step 5: Train model
+                status_text.text("步骤 5/5: 训练 Pairwise Differential Attention MLP...")
+                progress_bar.progress(85)
+                system.train_perceptual_mlp(
+                    X=X_diff,
+                    Y=Y_diff,
+                    hidden_dim=16,
+                    learning_rate=0.001,
+                    max_epochs=300,
+                    train_single_dims=True,
+                    feature_names=feature_names,
+                    feature_selection_strategy=feature_selection_strategy,
+                    top_k=top_k
+                )
                 
                 progress_bar.progress(100)
                 status_text.text("✅ 分析完成！")
@@ -455,7 +528,9 @@ def show_pipeline():
                 # Store results
                 st.session_state.pipeline_results = {
                     'system': system,
-                    'output_dir': str(output_dir)
+                    'output_dir': str(output_dir),
+                    'X_diff_shape': X_diff.shape,
+                    'Y_diff_shape': Y_diff.shape,
                 }
                 
                 st.success("✅ 分析管道执行成功！")
@@ -477,52 +552,50 @@ def show_results():
     
     system = st.session_state.pipeline_results['system']
     
-    tab1, tab2, tab3, tab4 = st.tabs(["模型性能", "BT 分值", "特征提取", "特征重要性"])
+    tab1, tab2, tab3, tab4 = st.tabs(["模型性能", "增量标签", "特征提取", "特征重要性"])
     
     with tab1:
         st.markdown("### MLP 模型性能")
         
         if hasattr(system, 'mlp_results') and system.mlp_results:
-            for dimension, results in system.mlp_results.items():
-                if 'metrics' in results:
-                    metrics = results['metrics']
-                    col1, col2, col3 = st.columns(3)
-                    
-                    with col1:
-                        st.metric(
-                            f"相关系数 ({dimension})",
-                            f"{metrics.get('correlation', 0):.3f}"
-                        )
-                    
-                    with col2:
-                        st.metric(
-                            f"RMSE ({dimension})",
-                            f"{metrics.get('rmse', 0):.3f}"
-                        )
-                    
-                    with col3:
-                        st.metric(
-                            f"R² ({dimension})",
-                            f"{metrics.get('r_squared', 0):.3f}"
-                        )
+            joint = system.mlp_results.get('joint', {})
+            summary = joint.get('summary', {})
+            col1, col2, col3 = st.columns(3)
+            with col1:
+                st.metric("平均相关系数 r", f"{summary.get('mean_r', 0):.3f}")
+            with col2:
+                st.metric("平均 RMSE", f"{summary.get('mean_rmse', 0):.3f}")
+            with col3:
+                st.metric("平均符号一致率", f"{summary.get('mean_sign_accuracy', 0):.3f}")
+
+            metrics_rows = []
+            diff_results = joint.get('differential_results', {})
+            for dim, m in diff_results.items():
+                metrics_rows.append({
+                    'dimension': dim,
+                    'correlation': m.get('r'),
+                    'rmse': m.get('rmse'),
+                    'mae': m.get('mae'),
+                    'sign_accuracy': m.get('sign_accuracy'),
+                })
+            if metrics_rows:
+                st.dataframe(pd.DataFrame(metrics_rows), use_container_width=True)
         else:
             st.info("模型性能数据不可用")
     
     with tab2:
-        st.markdown("### Bradley-Terry 分值")
-        
-        if hasattr(system, 'bt_scores') and system.bt_scores:
-            for dimension, scores in system.bt_scores.items():
-                if 'bt_values' in scores:
-                    bt_vals = scores['bt_values']
-                    
-                    fig = px.bar(
-                        x=range(len(bt_vals)),
-                        y=bt_vals,
-                        labels={'x': '样本 ID', 'y': 'BT 分值'},
-                        title=f"BT 分值 - {dimension}"
-                    )
-                    st.plotly_chart(fig, use_container_width=True)
+        st.markdown("### 感知增量标签（Delta_Y）")
+        if st.session_state.pipeline_results is not None:
+            x_shape = st.session_state.pipeline_results.get('X_diff_shape', None)
+            y_shape = st.session_state.pipeline_results.get('Y_diff_shape', None)
+            if x_shape and y_shape:
+                col1, col2 = st.columns(2)
+                with col1:
+                    st.metric("Delta_X 形状", f"{x_shape[0]} × {x_shape[1]}")
+                with col2:
+                    st.metric("Delta_Y 形状", f"{y_shape[0]} × {y_shape[1]}")
+            else:
+                st.info("增量标签信息不可用")
     
     with tab3:
         st.markdown("### 提取的音频特征")
@@ -557,23 +630,36 @@ def show_results():
     
     with tab4:
         st.markdown("### 特征重要性分析")
-        
-        if hasattr(system, 'feature_importance') and system.feature_importance:
-            for dimension, importance in system.feature_importance.items():
-                if 'attention_weights' in importance:
-                    weights = importance['attention_weights']
-                    
-                    fig = px.bar(
-                        x=range(len(weights)),
-                        y=weights,
-                        labels={'x': '特征 ID', 'y': '注意力权重'},
-                        title=f"特征重要性 - {dimension}",
-                        color=weights,
-                        color_continuous_scale='Viridis'
-                    )
-                    st.plotly_chart(fig, use_container_width=True)
+
+        joint_results = system.mlp_results.get('joint', {}) if hasattr(system, 'mlp_results') else {}
+        feature_importance = joint_results.get('feature_importance', None)
+        feature_names = system.features.get('feature_names', []) if hasattr(system, 'features') else []
+
+        if feature_importance is not None and len(feature_names) > 0:
+            feature_importance = np.asarray(feature_importance)
+            top_k = min(20, len(feature_importance), len(feature_names))
+            sorted_idx = np.argsort(feature_importance)[::-1][:top_k]
+
+            plot_names = [feature_names[i] for i in sorted_idx]
+            plot_values = feature_importance[sorted_idx]
+
+            fig = px.bar(
+                x=plot_values[::-1],
+                y=plot_names[::-1],
+                orientation='h',
+                labels={'x': '注意力权重', 'y': '特征名称'},
+                title=f"Top {top_k} 特征重要性（全局注意力）",
+                color=plot_values[::-1],
+                color_continuous_scale='Viridis'
+            )
+            st.plotly_chart(fig, use_container_width=True)
+
+            dimension_feature_importance = joint_results.get('dimension_feature_importance', None)
+            dimension_names = joint_results.get('dimension_names', [])
+            if dimension_feature_importance is not None and len(dimension_names) > 0:
+                st.caption("已检测到维度级注意力权重，可在导出结果中查看完整矩阵（dimension_feature_importance.csv）。")
         else:
-            st.info("特征重要性数据不可用")
+            st.info("特征重要性数据不可用（请确认当前运行策略会输出 attention 权重）。")
 
 
 def show_help():
@@ -630,27 +716,26 @@ def show_help():
         Fullness/Thickness,0,1,win
         ```
         
-        **维度列表 (12 个感知维度)**:
+        **维度列表 (11 个感知维度)**:
         - Brightness (亮度)
         - Fullness/Thickness (饱满度)
         - Clarity (清晰度)
         - Spectral Balance (频谱平衡)
         - Localization Precision (定位精度)
-        - Movement Continuity (运动连续性)
         - Source Width (声源宽度)
         - Source Depth (声源深度)
         - Envelopment/Immersion (包围感)
         - Externalization (外化感)
         - Reverberation Quality (混响质量)
-        - Spatial Depth (空间深度)
+        - Reverberation Energy (混响能量)
         """)
     
     with tab3:
         st.markdown("""
         ### 系统技术架构
         
-        #### 1. Bradley-Terry (BT) 模型
-        从配对比较计算每个维度的主观分值
+        #### 1. Pairwise Differential 标签构建
+        从配对比较直接计算每个维度的主观增量 Delta_Y
         
         #### 2. 音频特征提取
         - **IACC** (Interaural Cross-Correlation): 8 个特征
@@ -666,7 +751,7 @@ def show_help():
           - 128 维 → BatchNorm → ReLU → Dropout
           - 64 维 → BatchNorm → ReLU → Dropout
           - 32 维 → BatchNorm → ReLU → Dropout
-        - 输出层: 12 维 (12 个感知维度预测)
+        - 输出层: 11 维 (11 个感知维度增量预测)
         - 总参数: 23,656
         
         #### 4. 评估方法
